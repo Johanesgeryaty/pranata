@@ -253,4 +253,331 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get authMockHint => 'Mode demo: gunakan data apa saja yang valid.';
+
+  @override
+  String get letterBadge => '100% Gratis • Format Surat Resmi';
+
+  @override
+  String get letterHeroTitle =>
+      'Buat Surat Resmi Tanpa Pusing Format & Bahasa Hukum';
+
+  @override
+  String get letterHeroBody =>
+      'Cukup isi formulir singkat 4 pertanyaan, surat langsung jadi dan siap dicetak.';
+
+  @override
+  String get letterBannerTitle => 'Informasi Bantuan Hukum';
+
+  @override
+  String get letterBannerBody =>
+      'Posbakum dapat menjadi tempat untuk menanyakan pilihan bantuan hukum. Syarat dan layanan dapat berbeda di tiap daerah.';
+
+  @override
+  String get letterChooseType => 'Pilih Jenis Surat';
+
+  @override
+  String get letterSwipe => 'Geser pilihan';
+
+  @override
+  String get letterTypePosbakum => 'Permohonan Pengacara Gratis (Posbakum)';
+
+  @override
+  String get letterTypePosbakumSubtitle =>
+      'Format resmi Pengadilan Negeri / LBH';
+
+  @override
+  String get letterTypePosbakumDescription =>
+      'Digunakan saat menghadapi panggilan polisi, gugatan sidang, atau sengketa dan tidak memiliki biaya pengacara.';
+
+  @override
+  String get letterTypeSalary => 'Pengaduan Pemotongan Gaji / PHK';
+
+  @override
+  String get letterTypeSalarySubtitle =>
+      'Tujuan Pimpinan Perusahaan & Disnaker';
+
+  @override
+  String get letterTypeSalaryDescription =>
+      'Untuk menyampaikan masalah pemotongan gaji atau PHK kepada pihak terkait.';
+
+  @override
+  String get letterTypeLoan => 'Penolakan Penagihan Ilegal Pinjol';
+
+  @override
+  String get letterTypeLoanSubtitle => 'Merujuk UU PDP & Aturan Resmi POJK';
+
+  @override
+  String get letterTypeLoanDescription =>
+      'Untuk mencatat keberatan atas cara penagihan. Isi template ini masih berupa draf.';
+
+  @override
+  String get letterTypeFamily => 'Surat Kuasa Dokumen Keluarga';
+
+  @override
+  String get letterTypeFamilySubtitle => 'Format bermeterai untuk urusan sipil';
+
+  @override
+  String get letterTypeFamilyDescription =>
+      'Untuk memberi kuasa pengurusan dokumen keluarga kepada orang yang Anda percaya.';
+
+  @override
+  String get letterStep1Title => 'Data Diri & Cerita Masalah';
+
+  @override
+  String get letterStep1Help =>
+      'Jangan panik, ceritakan dengan tenang agar kami bisa membantu Anda!';
+
+  @override
+  String get letterName => 'Nama Lengkap (Sesuai KTP)';
+
+  @override
+  String get letterPhone => 'Nomor WhatsApp / HP yang Aktif';
+
+  @override
+  String get letterStory => 'Ceritakan Masalah Anda Secara Singkat';
+
+  @override
+  String get letterNameExample => 'Siti Rahmawati';
+
+  @override
+  String get letterPhoneExample => '085712349876';
+
+  @override
+  String get letterStoryExample =>
+      'Saya pedagang kaki lima di pasar kemis. Kemarin barang dagangan disita tanpa surat tugas resmi dan diminta tebusan 2 juta rupiah oleh oknum. Saya butuh bantuan';
+
+  @override
+  String get letterSktmQuestion => 'Apakah Anda memiliki SKTM dari Kelurahan?';
+
+  @override
+  String get letterSktmHelper =>
+      'SKTM dapat diminta sebagai salah satu dokumen pendukung. Persyaratan dapat berbeda di tiap Posbakum.';
+
+  @override
+  String get letterSktmYes => 'Sudah Punya SKTM';
+
+  @override
+  String get letterSktmNo => 'Belum Punya / Baru Mau Buat';
+
+  @override
+  String get letterSktmHelp => 'Bantu Saya Buat Surat Pengantar RT/RW';
+
+  @override
+  String get letterGuideTitle => 'Panduan Mengurus SKTM di Kelurahan';
+
+  @override
+  String get letterGuideDisclaimer =>
+      'Persyaratan dan biaya dapat berbeda di tiap daerah. Tanyakan kembali ke kelurahan setempat.';
+
+  @override
+  String get letterGuide1Title => 'Surat Pengantar RT & RW';
+
+  @override
+  String get letterGuide1Body =>
+      'Tanyakan kepada RT/RW dokumen pendukung dan surat pengantar yang perlu disiapkan.';
+
+  @override
+  String get letterGuide2Title => 'Bawa ke Kantor Kelurahan';
+
+  @override
+  String get letterGuide2Body =>
+      'Tanyakan kepada kelurahan setempat tentang alur pengajuan SKTM dan dokumen yang dibutuhkan.';
+
+  @override
+  String get letterGuide3Title => 'Lampirkan Bersama Surat Ini';
+
+  @override
+  String get letterGuide3Body =>
+      'Tanyakan kepada Posbakum setempat cara menyerahkan permohonan dan syarat pendampingan.';
+
+  @override
+  String get letterPreviewTitle => 'Pratinjau Draf Surat Otomatis';
+
+  @override
+  String get letterDraftWarning =>
+      'DRAF — Contoh ini belum ditinjau praktisi hukum dan tidak menjamin diterima oleh instansi tujuan.';
+
+  @override
+  String get letterDraftFooter => 'Draf — rujukan hukum belum diverifikasi';
+
+  @override
+  String get letterPreviewDocumentTitle =>
+      'SURAT PERMOHONAN BANTUAN HUKUM CUMA-CUMA';
+
+  @override
+  String get letterDateCity => 'Jakarta';
+
+  @override
+  String get letterRecipient =>
+      'Kepada Yth.\nKetua Pos Bantuan Hukum (Posbakum)\nPengadilan Negeri Setempat';
+
+  @override
+  String get letterOpening => 'Saya yang bertanda tangan di bawah ini:';
+
+  @override
+  String get letterStatusEconomy =>
+      'Berpenghasilan Tidak Tetap (Melampirkan SKTM)';
+
+  @override
+  String get letterRequest =>
+      'Dengan ini memohon penunjukan advokat pendampingan secara cuma-cuma demi terwujudnya keadilan yang seadil-adilnya…';
+
+  @override
+  String get letterNameLabel => 'Nama';
+
+  @override
+  String get letterPhoneLabel => 'No. HP';
+
+  @override
+  String get letterEconomyLabel => 'Status Ekonomi';
+
+  @override
+  String get letterSignatureBadge => 'Tinggal Tanda Tangan';
+
+  @override
+  String get letterContinue => 'Lanjutkan & Lihat Surat Siap Unduh →';
+
+  @override
+  String get letterHelpLink => 'Butuh Bantuan Mengisi? Hubungi Pendamping LBH';
+
+  @override
+  String get letterStep2Title => 'Detail Tambahan';
+
+  @override
+  String get letterStep2Help => 'Lengkapi informasi surat dan kota penulisan.';
+
+  @override
+  String get letterCity => 'Kota Surat';
+
+  @override
+  String get letterCompany => 'Nama Perusahaan';
+
+  @override
+  String get letterPosition => 'Jabatan Anda';
+
+  @override
+  String get letterDuration => 'Lama Bekerja';
+
+  @override
+  String get letterIncidentType => 'Jenis Masalah';
+
+  @override
+  String get letterIncidentDate => 'Tanggal Kejadian';
+
+  @override
+  String get letterCollector => 'Nama Aplikasi / Penagih';
+
+  @override
+  String get letterCollectionDate => 'Tanggal Penagihan';
+
+  @override
+  String get letterThreatType => 'Bentuk Penagihan yang Dipermasalahkan';
+
+  @override
+  String get letterGrantor => 'Nama Pemberi Kuasa';
+
+  @override
+  String get letterGrantee => 'Nama Penerima Kuasa';
+
+  @override
+  String get letterPurpose => 'Urusan yang Dikuasakan';
+
+  @override
+  String get letterRelationship => 'Hubungan Keluarga';
+
+  @override
+  String get letterLeader => 'Nama Pimpinan Perusahaan';
+
+  @override
+  String get letterMeetingDate => 'Tanggal dan Waktu Usulan';
+
+  @override
+  String get letterMeetingPlace => 'Tempat Usulan';
+
+  @override
+  String get letterStep3Title => 'Periksa & Edit Surat';
+
+  @override
+  String get letterStep3Help =>
+      'Baca kembali draf dan sesuaikan bagian yang perlu diperbaiki.';
+
+  @override
+  String get letterStep4Title => 'Unduh & Cetak';
+
+  @override
+  String get letterStep4Help =>
+      'Simpan atau cetak draf Anda. Periksa kembali sebelum digunakan.';
+
+  @override
+  String get letterEditDraft => 'Edit isi surat';
+
+  @override
+  String get letterDownloadPdf => 'Unduh PDF';
+
+  @override
+  String get letterPrint => 'Cetak Surat';
+
+  @override
+  String get letterBack => 'Kembali';
+
+  @override
+  String get letterNext => 'Lanjut';
+
+  @override
+  String get letterValidation =>
+      'Lengkapi nama (minimal 3 huruf), nomor HP, dan cerita masalah.';
+
+  @override
+  String get letterPhoneValidation =>
+      'Masukkan nomor HP 9–14 angka, diawali 08 atau +62.';
+
+  @override
+  String get letterSaved => 'Draf tersimpan di perangkat ini.';
+
+  @override
+  String get letterPdfError => 'PDF belum dapat dibuat. Coba lagi.';
+
+  @override
+  String get letterDraftStatus =>
+      'Draf untuk tinjauan — belum untuk penggunaan resmi.';
+
+  @override
+  String get letterDisclaimer =>
+      'Draf ini dibuat otomatis berdasarkan data yang Anda isi. Periksa kembali isinya sebelum digunakan; sesuaikan bila perlu dengan bantuan LBH/Posbakum.';
+
+  @override
+  String get letterSaving => 'Menyimpan…';
+
+  @override
+  String get letterHelpUnavailable =>
+      'Informasi kontak pendamping belum tersedia.';
+
+  @override
+  String get letterDraftLoadError =>
+      'Draf belum dapat dimuat. Perubahan baru tetap bisa Anda isi.';
+
+  @override
+  String get letterSaveError => 'Draf belum berhasil disimpan. Coba lagi.';
+
+  @override
+  String get letterAuthorityLimits => 'Rincian dan batas kuasa';
+
+  @override
+  String get letterAuthorityLimitsHelp =>
+      'Tuliskan apa yang boleh dan tidak boleh dilakukan penerima kuasa.';
+
+  @override
+  String get letterAuthorityLimitsReminder =>
+      'Beberapa urusan bisa mensyaratkan bentuk kuasa tertentu. Tanyakan ke instansi tujuan.';
+
+  @override
+  String get letterAuthorityLimitsValidation =>
+      'Isi rincian dan batas kuasa sebelum melanjutkan.';
+
+  @override
+  String get letterRetry => 'Coba lagi';
+
+  @override
+  String get startupLoadError =>
+      'Aplikasi belum dapat memuat sesi akun. Periksa koneksi atau coba lagi.';
 }

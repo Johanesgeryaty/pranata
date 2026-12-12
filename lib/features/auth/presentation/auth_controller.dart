@@ -15,14 +15,34 @@ class AuthController extends ChangeNotifier {
   AuthSession? session;
   bool onboardingDone = false;
   bool ready = false;
+  bool startupFailed = false;
+  bool startupRetrying = false;
+  bool _initializing = false;
 
   bool get isSignedIn => session != null;
 
-  Future<void> initialize() async {
-    onboardingDone = await _repository.onboardingDone;
-    session = await _repository.restore();
-    ready = true;
-    notifyListeners();
+  Future<void> initialize({bool notifyOnStart = true}) async {
+    if (_initializing) return;
+    _initializing = true;
+    ready = false;
+    startupFailed = false;
+    startupRetrying = true;
+    if (notifyOnStart) notifyListeners();
+    try {
+      onboardingDone = await _repository.onboardingDone.timeout(
+        const Duration(seconds: 15),
+      );
+      session = await _repository.restore().timeout(
+        const Duration(seconds: 15),
+      );
+    } catch (_) {
+      startupFailed = true;
+    } finally {
+      ready = true;
+      _initializing = false;
+      startupRetrying = false;
+      notifyListeners();
+    }
   }
 
   Future<void> completeOnboarding() async {

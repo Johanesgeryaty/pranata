@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "notice": "Semua template berstatus draft dan belum diverifikasi praktisi hukum.",
+  "templates": [
+    {
+      "id": "posbakum_request",
+      "status": "draft",
+      "reviewer": null,
+      "verified_at": null,
+      "source_url": null,
+      "body": "SURAT PERMOHONAN BANTUAN HUKUM CUMA-CUMA\n\n[KOTA], [TANGGAL]\n\nKepada Yth.\nKetua Pos Bantuan Hukum (Posbakum)\nPengadilan Negeri Setempat\n\nSaya yang bertanda tangan di bawah ini:\nNama: [NAMA]\nNo. HP: [NOMOR HP]\nStatus Ekonomi: [STATUS EKONOMI]\n\nDengan ini memohon penunjukan advokat pendampingan secara cuma-cuma demi terwujudnya keadilan yang seadil-adilnya…\n\nCerita masalah: [CERITA MASALAH]\n\n[TEMPAT DAN TANGGAL]\n\n[TANDA TANGAN PEMOHON]"
+    },
+    {
+      "id": "salary_phk_complaint",
+      "status": "draft",
+      "reviewer": null,
+      "verified_at": null,
+      "source_url": null,
+      "body": "DRAF PENGADUAN PEMOTONGAN GAJI / PHK\n\n[KOTA], [TANGGAL]\n\nKepada: [TUJUAN]\n\nNama: [NAMA]\nPerusahaan: [NAMA PERUSAHAAN]\nJabatan: [JABATAN]\nLama bekerja: [LAMA BEKERJA]\nJenis masalah: [JENIS MASALAH]\nTanggal kejadian: [TANGGAL KEJADIAN]\n\nCerita masalah:\n[CERITA MASALAH]\n\n[ISI DAN PERMOHONAN PEMOHON — PERIKSA DAN LENGKAPI]\n\n[TANDA TANGAN PEMOHON]"
+    },
+    {
+      "id": "loan_collection_rejection",
+      "status": "draft",
+      "reviewer": null,
+      "verified_at": null,
+      "source_url": null,
+      "body": "DRAF SURAT PENOLAKAN PENAGIHAN\n\n[KOTA], [TANGGAL]\n\nKepada: [NAMA APLIKASI / PENAGIH]\n\nNama: [NAMA]\nNomor HP: [NOMOR HP]\nTanggal penagihan: [TANGGAL PENAGIHAN]\nBentuk penagihan yang dipermasalahkan: [BENTUK PENAGIHAN]\n\nSaya menyampaikan keberatan atas hal yang saya ceritakan berikut:\n[CERITA MASALAH]\n\n[ISI DAN PERMOHONAN PEMOHON — PERIKSA DAN LENGKAPI]\n\n[TANDA TANGAN PEMOHON]"
+    },
+    {
+      "id": "family_power_of_attorney",
+      "status": "draft",
+      "reviewer": null,
+      "verified_at": null,
+      "source_url": null,
+      "body": "DRAF SURAT KUASA DOKUMEN KELUARGA\n\n[KOTA], [TANGGAL]\n\nPemberi kuasa: [NAMA PEMBERI KUASA]\nPenerima kuasa: [NAMA PENERIMA KUASA]\nHubungan keluarga: [HUBUNGAN KELUARGA]\nUrusan yang dikuasakan: [URUSAN]\n\nRincian dan batas kuasa: [RINCIAN DAN BATAS KUASA]\n\n[TANDA TANGAN PEMBERI KUASA]     [TANDA TANGAN PENERIMA KUASA]"
+    },
+    {
+      "id": "bipartite_invitation",
+      "status": "draft",
+      "reviewer": null,
+      "verified_at": null,
+      "source_url": null,
+      "body": "DRAF SURAT UNDANGAN PERUNDINGAN BIPARTIT\n\n[KOTA], [TANGGAL]\n\nKepada: [NAMA PIMPINAN]\nPerusahaan: [NAMA PERUSAHAAN]\n\nDengan ini mengundang untuk membahas hal berikut:\n[CERITA / HAL YANG INGIN DIBAHAS]\n\nUsulan waktu: [TANGGAL DAN WAKTU]\nUsulan tempat: [TEMPAT]\n\n[PERIKSA DAN LENGKAPI TUJUAN SURAT]\n\n[TANDA TANGAN PEMOHON]"
+    }
+  ]
+}

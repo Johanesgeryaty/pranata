@@ -229,7 +229,7 @@ Satu halaman scroll panjang.
 | `posbakum_request` | SKTM (radio) |
 | `salary_phk_complaint` | Nama perusahaan, jabatan, lama bekerja, jenis masalah (potong gaji/PHK), tanggal kejadian |
 | `loan_collection_rejection` | Nama aplikasi/penagih, tanggal penagihan, bentuk teror (pilih banyak) |
-| `family_power_of_attorney` | Nama pemberi & penerima kuasa, urusan, hubungan keluarga |
+| `family_power_of_attorney` | Nama pemberi & penerima kuasa, urusan, hubungan keluarga, **Rincian dan batas kuasa** (wajib, teks multi-baris): tulis apa yang boleh dan tidak boleh dilakukan penerima kuasa. Ingatkan bahwa beberapa urusan bisa mensyaratkan bentuk kuasa tertentu; tanyakan ke instansi tujuan. |
 | `bipartite_invitation` | Nama perusahaan, nama pimpinan, tanggal/jam/tempat usulan |
 
 **Langkah 2–4 (asumsi A2 — belum ada tangkapan layar):** *Langkah 2: Detail tambahan* (field khusus jenis surat di tabel atas, kota/alamat) · *Langkah 3: Periksa & edit surat* (draf lengkap bisa diedit; `[ISI: …]` disorot) · *Langkah 4: Unduh & Cetak* (PDF A4, cetak, catatan "Tinggal tanda tangan"; **tanpa** kirim WhatsApp). Progres: 25% → 50% → 75% → 100%. Minta persetujuan pemilik proyek sebelum mendesain visualnya.

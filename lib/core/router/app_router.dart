@@ -8,18 +8,22 @@ import '../../features/cases/presentation/screens/case_detail_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/auth_screens.dart';
+import '../../features/letters/presentation/letters_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/placeholder_tab_screen.dart';
 import '../widgets/pranata_bottom_nav.dart';
 
 final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
   final auth = ref.read(authControllerProvider);
-  unawaited(auth.initialize());
+  unawaited(auth.initialize(notifyOnStart: false));
   final router = GoRouter(
     refreshListenable: auth,
     initialLocation: '/splash',
     redirect: (context, state) {
       if (!auth.ready) {
+        return state.matchedLocation == '/splash' ? null : '/splash';
+      }
+      if (auth.startupFailed) {
         return state.matchedLocation == '/splash' ? null : '/splash';
       }
       final path = state.matchedLocation;
@@ -42,8 +46,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
     routes: <RouteBase>[
       GoRoute(
         path: '/splash',
-        builder: (context, state) =>
-            const Scaffold(body: Center(child: CircularProgressIndicator())),
+        builder: (context, state) => _StartupScreen(auth: auth),
       ),
       GoRoute(
         path: '/onboarding',
@@ -113,10 +116,8 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/letters',
                 builder: (BuildContext context, GoRouterState state) {
-                  final AppLocalizations strings = AppLocalizations.of(context);
-                  return PlaceholderTabScreen(
-                    title: strings.navLetters,
-                    icon: Icons.edit_document,
+                  return LettersScreen(
+                    initialType: state.uri.queryParameters['type'],
                   );
                 },
               ),
@@ -145,3 +146,37 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+class _StartupScreen extends StatelessWidget {
+  const _StartupScreen({required this.auth});
+  final AuthController auth;
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: auth,
+    builder: (context, _) => Scaffold(
+      body: Center(
+        child: auth.startupFailed && !auth.startupRetrying
+            ? Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      AppLocalizations.of(context).startupLoadError,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: auth.initialize,
+                      icon: const Icon(Icons.refresh),
+                      label: Text(AppLocalizations.of(context).letterRetry),
+                    ),
+                  ],
+                ),
+              )
+            : const CircularProgressIndicator(),
+      ),
+    ),
+  );
+}

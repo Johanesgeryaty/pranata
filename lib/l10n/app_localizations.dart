@@ -555,6 +555,594 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Mode demo: gunakan data apa saja yang valid.'**
   String get authMockHint;
+
+  /// No description provided for @letterBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'100% Gratis • Format Surat Resmi'**
+  String get letterBadge;
+
+  /// No description provided for @letterHeroTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat Surat Resmi Tanpa Pusing Format & Bahasa Hukum'**
+  String get letterHeroTitle;
+
+  /// No description provided for @letterHeroBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Cukup isi formulir singkat 4 pertanyaan, surat langsung jadi dan siap dicetak.'**
+  String get letterHeroBody;
+
+  /// No description provided for @letterBannerTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Informasi Bantuan Hukum'**
+  String get letterBannerTitle;
+
+  /// No description provided for @letterBannerBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Posbakum dapat menjadi tempat untuk menanyakan pilihan bantuan hukum. Syarat dan layanan dapat berbeda di tiap daerah.'**
+  String get letterBannerBody;
+
+  /// No description provided for @letterChooseType.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Jenis Surat'**
+  String get letterChooseType;
+
+  /// No description provided for @letterSwipe.
+  ///
+  /// In id, this message translates to:
+  /// **'Geser pilihan'**
+  String get letterSwipe;
+
+  /// No description provided for @letterTypePosbakum.
+  ///
+  /// In id, this message translates to:
+  /// **'Permohonan Pengacara Gratis (Posbakum)'**
+  String get letterTypePosbakum;
+
+  /// No description provided for @letterTypePosbakumSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Format resmi Pengadilan Negeri / LBH'**
+  String get letterTypePosbakumSubtitle;
+
+  /// No description provided for @letterTypePosbakumDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Digunakan saat menghadapi panggilan polisi, gugatan sidang, atau sengketa dan tidak memiliki biaya pengacara.'**
+  String get letterTypePosbakumDescription;
+
+  /// No description provided for @letterTypeSalary.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengaduan Pemotongan Gaji / PHK'**
+  String get letterTypeSalary;
+
+  /// No description provided for @letterTypeSalarySubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tujuan Pimpinan Perusahaan & Disnaker'**
+  String get letterTypeSalarySubtitle;
+
+  /// No description provided for @letterTypeSalaryDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk menyampaikan masalah pemotongan gaji atau PHK kepada pihak terkait.'**
+  String get letterTypeSalaryDescription;
+
+  /// No description provided for @letterTypeLoan.
+  ///
+  /// In id, this message translates to:
+  /// **'Penolakan Penagihan Ilegal Pinjol'**
+  String get letterTypeLoan;
+
+  /// No description provided for @letterTypeLoanSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Merujuk UU PDP & Aturan Resmi POJK'**
+  String get letterTypeLoanSubtitle;
+
+  /// No description provided for @letterTypeLoanDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk mencatat keberatan atas cara penagihan. Isi template ini masih berupa draf.'**
+  String get letterTypeLoanDescription;
+
+  /// No description provided for @letterTypeFamily.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat Kuasa Dokumen Keluarga'**
+  String get letterTypeFamily;
+
+  /// No description provided for @letterTypeFamilySubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Format bermeterai untuk urusan sipil'**
+  String get letterTypeFamilySubtitle;
+
+  /// No description provided for @letterTypeFamilyDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk memberi kuasa pengurusan dokumen keluarga kepada orang yang Anda percaya.'**
+  String get letterTypeFamilyDescription;
+
+  /// No description provided for @letterStep1Title.
+  ///
+  /// In id, this message translates to:
+  /// **'Data Diri & Cerita Masalah'**
+  String get letterStep1Title;
+
+  /// No description provided for @letterStep1Help.
+  ///
+  /// In id, this message translates to:
+  /// **'Jangan panik, ceritakan dengan tenang agar kami bisa membantu Anda!'**
+  String get letterStep1Help;
+
+  /// No description provided for @letterName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Lengkap (Sesuai KTP)'**
+  String get letterName;
+
+  /// No description provided for @letterPhone.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor WhatsApp / HP yang Aktif'**
+  String get letterPhone;
+
+  /// No description provided for @letterStory.
+  ///
+  /// In id, this message translates to:
+  /// **'Ceritakan Masalah Anda Secara Singkat'**
+  String get letterStory;
+
+  /// No description provided for @letterNameExample.
+  ///
+  /// In id, this message translates to:
+  /// **'Siti Rahmawati'**
+  String get letterNameExample;
+
+  /// No description provided for @letterPhoneExample.
+  ///
+  /// In id, this message translates to:
+  /// **'085712349876'**
+  String get letterPhoneExample;
+
+  /// No description provided for @letterStoryExample.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya pedagang kaki lima di pasar kemis. Kemarin barang dagangan disita tanpa surat tugas resmi dan diminta tebusan 2 juta rupiah oleh oknum. Saya butuh bantuan'**
+  String get letterStoryExample;
+
+  /// No description provided for @letterSktmQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Apakah Anda memiliki SKTM dari Kelurahan?'**
+  String get letterSktmQuestion;
+
+  /// No description provided for @letterSktmHelper.
+  ///
+  /// In id, this message translates to:
+  /// **'SKTM dapat diminta sebagai salah satu dokumen pendukung. Persyaratan dapat berbeda di tiap Posbakum.'**
+  String get letterSktmHelper;
+
+  /// No description provided for @letterSktmYes.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah Punya SKTM'**
+  String get letterSktmYes;
+
+  /// No description provided for @letterSktmNo.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum Punya / Baru Mau Buat'**
+  String get letterSktmNo;
+
+  /// No description provided for @letterSktmHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Bantu Saya Buat Surat Pengantar RT/RW'**
+  String get letterSktmHelp;
+
+  /// No description provided for @letterGuideTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Panduan Mengurus SKTM di Kelurahan'**
+  String get letterGuideTitle;
+
+  /// No description provided for @letterGuideDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Persyaratan dan biaya dapat berbeda di tiap daerah. Tanyakan kembali ke kelurahan setempat.'**
+  String get letterGuideDisclaimer;
+
+  /// No description provided for @letterGuide1Title.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat Pengantar RT & RW'**
+  String get letterGuide1Title;
+
+  /// No description provided for @letterGuide1Body.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanyakan kepada RT/RW dokumen pendukung dan surat pengantar yang perlu disiapkan.'**
+  String get letterGuide1Body;
+
+  /// No description provided for @letterGuide2Title.
+  ///
+  /// In id, this message translates to:
+  /// **'Bawa ke Kantor Kelurahan'**
+  String get letterGuide2Title;
+
+  /// No description provided for @letterGuide2Body.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanyakan kepada kelurahan setempat tentang alur pengajuan SKTM dan dokumen yang dibutuhkan.'**
+  String get letterGuide2Body;
+
+  /// No description provided for @letterGuide3Title.
+  ///
+  /// In id, this message translates to:
+  /// **'Lampirkan Bersama Surat Ini'**
+  String get letterGuide3Title;
+
+  /// No description provided for @letterGuide3Body.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanyakan kepada Posbakum setempat cara menyerahkan permohonan dan syarat pendampingan.'**
+  String get letterGuide3Body;
+
+  /// No description provided for @letterPreviewTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pratinjau Draf Surat Otomatis'**
+  String get letterPreviewTitle;
+
+  /// No description provided for @letterDraftWarning.
+  ///
+  /// In id, this message translates to:
+  /// **'DRAF — Contoh ini belum ditinjau praktisi hukum dan tidak menjamin diterima oleh instansi tujuan.'**
+  String get letterDraftWarning;
+
+  /// No description provided for @letterDraftFooter.
+  ///
+  /// In id, this message translates to:
+  /// **'Draf — rujukan hukum belum diverifikasi'**
+  String get letterDraftFooter;
+
+  /// No description provided for @letterPreviewDocumentTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'SURAT PERMOHONAN BANTUAN HUKUM CUMA-CUMA'**
+  String get letterPreviewDocumentTitle;
+
+  /// No description provided for @letterDateCity.
+  ///
+  /// In id, this message translates to:
+  /// **'Jakarta'**
+  String get letterDateCity;
+
+  /// No description provided for @letterRecipient.
+  ///
+  /// In id, this message translates to:
+  /// **'Kepada Yth.\nKetua Pos Bantuan Hukum (Posbakum)\nPengadilan Negeri Setempat'**
+  String get letterRecipient;
+
+  /// No description provided for @letterOpening.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya yang bertanda tangan di bawah ini:'**
+  String get letterOpening;
+
+  /// No description provided for @letterStatusEconomy.
+  ///
+  /// In id, this message translates to:
+  /// **'Berpenghasilan Tidak Tetap (Melampirkan SKTM)'**
+  String get letterStatusEconomy;
+
+  /// No description provided for @letterRequest.
+  ///
+  /// In id, this message translates to:
+  /// **'Dengan ini memohon penunjukan advokat pendampingan secara cuma-cuma demi terwujudnya keadilan yang seadil-adilnya…'**
+  String get letterRequest;
+
+  /// No description provided for @letterNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama'**
+  String get letterNameLabel;
+
+  /// No description provided for @letterPhoneLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'No. HP'**
+  String get letterPhoneLabel;
+
+  /// No description provided for @letterEconomyLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Status Ekonomi'**
+  String get letterEconomyLabel;
+
+  /// No description provided for @letterSignatureBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Tinggal Tanda Tangan'**
+  String get letterSignatureBadge;
+
+  /// No description provided for @letterContinue.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjutkan & Lihat Surat Siap Unduh →'**
+  String get letterContinue;
+
+  /// No description provided for @letterHelpLink.
+  ///
+  /// In id, this message translates to:
+  /// **'Butuh Bantuan Mengisi? Hubungi Pendamping LBH'**
+  String get letterHelpLink;
+
+  /// No description provided for @letterStep2Title.
+  ///
+  /// In id, this message translates to:
+  /// **'Detail Tambahan'**
+  String get letterStep2Title;
+
+  /// No description provided for @letterStep2Help.
+  ///
+  /// In id, this message translates to:
+  /// **'Lengkapi informasi surat dan kota penulisan.'**
+  String get letterStep2Help;
+
+  /// No description provided for @letterCity.
+  ///
+  /// In id, this message translates to:
+  /// **'Kota Surat'**
+  String get letterCity;
+
+  /// No description provided for @letterCompany.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Perusahaan'**
+  String get letterCompany;
+
+  /// No description provided for @letterPosition.
+  ///
+  /// In id, this message translates to:
+  /// **'Jabatan Anda'**
+  String get letterPosition;
+
+  /// No description provided for @letterDuration.
+  ///
+  /// In id, this message translates to:
+  /// **'Lama Bekerja'**
+  String get letterDuration;
+
+  /// No description provided for @letterIncidentType.
+  ///
+  /// In id, this message translates to:
+  /// **'Jenis Masalah'**
+  String get letterIncidentType;
+
+  /// No description provided for @letterIncidentDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal Kejadian'**
+  String get letterIncidentDate;
+
+  /// No description provided for @letterCollector.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Aplikasi / Penagih'**
+  String get letterCollector;
+
+  /// No description provided for @letterCollectionDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal Penagihan'**
+  String get letterCollectionDate;
+
+  /// No description provided for @letterThreatType.
+  ///
+  /// In id, this message translates to:
+  /// **'Bentuk Penagihan yang Dipermasalahkan'**
+  String get letterThreatType;
+
+  /// No description provided for @letterGrantor.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Pemberi Kuasa'**
+  String get letterGrantor;
+
+  /// No description provided for @letterGrantee.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Penerima Kuasa'**
+  String get letterGrantee;
+
+  /// No description provided for @letterPurpose.
+  ///
+  /// In id, this message translates to:
+  /// **'Urusan yang Dikuasakan'**
+  String get letterPurpose;
+
+  /// No description provided for @letterRelationship.
+  ///
+  /// In id, this message translates to:
+  /// **'Hubungan Keluarga'**
+  String get letterRelationship;
+
+  /// No description provided for @letterLeader.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama Pimpinan Perusahaan'**
+  String get letterLeader;
+
+  /// No description provided for @letterMeetingDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal dan Waktu Usulan'**
+  String get letterMeetingDate;
+
+  /// No description provided for @letterMeetingPlace.
+  ///
+  /// In id, this message translates to:
+  /// **'Tempat Usulan'**
+  String get letterMeetingPlace;
+
+  /// No description provided for @letterStep3Title.
+  ///
+  /// In id, this message translates to:
+  /// **'Periksa & Edit Surat'**
+  String get letterStep3Title;
+
+  /// No description provided for @letterStep3Help.
+  ///
+  /// In id, this message translates to:
+  /// **'Baca kembali draf dan sesuaikan bagian yang perlu diperbaiki.'**
+  String get letterStep3Help;
+
+  /// No description provided for @letterStep4Title.
+  ///
+  /// In id, this message translates to:
+  /// **'Unduh & Cetak'**
+  String get letterStep4Title;
+
+  /// No description provided for @letterStep4Help.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan atau cetak draf Anda. Periksa kembali sebelum digunakan.'**
+  String get letterStep4Help;
+
+  /// No description provided for @letterEditDraft.
+  ///
+  /// In id, this message translates to:
+  /// **'Edit isi surat'**
+  String get letterEditDraft;
+
+  /// No description provided for @letterDownloadPdf.
+  ///
+  /// In id, this message translates to:
+  /// **'Unduh PDF'**
+  String get letterDownloadPdf;
+
+  /// No description provided for @letterPrint.
+  ///
+  /// In id, this message translates to:
+  /// **'Cetak Surat'**
+  String get letterPrint;
+
+  /// No description provided for @letterBack.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali'**
+  String get letterBack;
+
+  /// No description provided for @letterNext.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjut'**
+  String get letterNext;
+
+  /// No description provided for @letterValidation.
+  ///
+  /// In id, this message translates to:
+  /// **'Lengkapi nama (minimal 3 huruf), nomor HP, dan cerita masalah.'**
+  String get letterValidation;
+
+  /// No description provided for @letterPhoneValidation.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan nomor HP 9–14 angka, diawali 08 atau +62.'**
+  String get letterPhoneValidation;
+
+  /// No description provided for @letterSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Draf tersimpan di perangkat ini.'**
+  String get letterSaved;
+
+  /// No description provided for @letterPdfError.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF belum dapat dibuat. Coba lagi.'**
+  String get letterPdfError;
+
+  /// No description provided for @letterDraftStatus.
+  ///
+  /// In id, this message translates to:
+  /// **'Draf untuk tinjauan — belum untuk penggunaan resmi.'**
+  String get letterDraftStatus;
+
+  /// No description provided for @letterDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Draf ini dibuat otomatis berdasarkan data yang Anda isi. Periksa kembali isinya sebelum digunakan; sesuaikan bila perlu dengan bantuan LBH/Posbakum.'**
+  String get letterDisclaimer;
+
+  /// No description provided for @letterSaving.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyimpan…'**
+  String get letterSaving;
+
+  /// No description provided for @letterHelpUnavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Informasi kontak pendamping belum tersedia.'**
+  String get letterHelpUnavailable;
+
+  /// No description provided for @letterDraftLoadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Draf belum dapat dimuat. Perubahan baru tetap bisa Anda isi.'**
+  String get letterDraftLoadError;
+
+  /// No description provided for @letterSaveError.
+  ///
+  /// In id, this message translates to:
+  /// **'Draf belum berhasil disimpan. Coba lagi.'**
+  String get letterSaveError;
+
+  /// No description provided for @letterAuthorityLimits.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian dan batas kuasa'**
+  String get letterAuthorityLimits;
+
+  /// No description provided for @letterAuthorityLimitsHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Tuliskan apa yang boleh dan tidak boleh dilakukan penerima kuasa.'**
+  String get letterAuthorityLimitsHelp;
+
+  /// No description provided for @letterAuthorityLimitsReminder.
+  ///
+  /// In id, this message translates to:
+  /// **'Beberapa urusan bisa mensyaratkan bentuk kuasa tertentu. Tanyakan ke instansi tujuan.'**
+  String get letterAuthorityLimitsReminder;
+
+  /// No description provided for @letterAuthorityLimitsValidation.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi rincian dan batas kuasa sebelum melanjutkan.'**
+  String get letterAuthorityLimitsValidation;
+
+  /// No description provided for @letterRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get letterRetry;
+
+  /// No description provided for @startupLoadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Aplikasi belum dapat memuat sesi akun. Periksa koneksi atau coba lagi.'**
+  String get startupLoadError;
 }
 
 class _AppLocalizationsDelegate

@@ -35,12 +35,12 @@ Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & a
 **Selesai jika:** alur onboarding → daftar/masuk (mock) → Beranda berjalan; tanpa sesi tab utama tidak bisa dibuka; tampilan cocok `app/06`–`10`.
 
 ## Fase 2 — Buat Surat (tanpa AI dulu)
-- [ ] Template surat (4 jenis di daftar + bipartit via deep link) di `assets/legal/letter_templates`
-- [ ] Layar pilih jenis (`LetterTypeCard`), `StepProgress`, form Langkah 1 (`LabeledTextField`, `RadioCard` SKTM), validasi
-- [ ] Field khusus per jenis surat (tabel di `SCREENS.md` §4), `GuideCard` panduan SKTM
-- [ ] `LetterPreview` realtime (font mesin tik, tanggal dinamis); autosave draf (drift)
-- [ ] Langkah 2 (detail tambahan per jenis surat + kota), Langkah 3 (periksa & edit) dan Langkah 4 (unduh/cetak) — asumsi A2
-- [ ] Generate PDF (`pdf`/`printing`) untuk unduh & cetak. **Jangan** buat tombol kirim WhatsApp (tidak ada di tampilan)
+- [x] Template surat empat jenis + bipartit via deep link di assets/legal/letter_templates; semua status draft, tanpa rujukan hukum yang belum diverifikasi
+- [x] Layar pilih jenis, StepProgress, form Langkah 1 (LabeledTextField, SKTM RadioCard), dan validasi
+- [x] Field khusus tiap jenis surat dan panduan SKTM dengan catatan persyaratan lokal dapat berbeda
+- [x] Pratinjau realtime memakai Courier Prime, tanggal dinamis, dan autosave draf lokal dengan Drift
+- [x] Langkah 2 (detail tambahan dan kota), Langkah 3 (periksa/edit), serta Langkah 4 (unduh/cetak)
+- [x] PDF A4 memakai Courier Prime untuk simpan/cetak; tanpa tombol WhatsApp
 **Selesai jika:** pengguna bisa membuat & mengunduh/mencetak PDF surat Posbakum tanpa internet; tampilan Langkah 1 sesuai `app/04-buat-surat-full.png`.
 
 ## Fase 3 — Supabase & integrasi AI
