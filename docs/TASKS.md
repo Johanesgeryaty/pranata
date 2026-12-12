@@ -4,17 +4,17 @@ Kerjakan **berurutan per fase**. Centang saat selesai. Setiap fase berakhir deng
 Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & asumsi: `AGENTS.md` §5).
 
 ## Fase 0 — Fondasi (±1–2 hari)
-- [ ] `flutter create pranata` (org `id.ac.bsi.pranata` atau sesuai tim), min SDK Android 26
-- [ ] Salin `AGENTS.md`, `CLAUDE.md`, `docs/` ke root repo; commit awal
-- [ ] Struktur folder sesuai `ARCHITECTURE.md` §3 (termasuk `env/`, `tool/`, `lib/l10n/`, `test/` mencerminkan `lib/`)
-- [ ] `.gitignore` aman (secret), `analysis_options.yaml` ketat, pre-commit secret scan
-- [ ] Tema: `colors.dart`, `typography.dart` (font), `ThemeData` Material 3 sesuai `DESIGN_SYSTEM.md`
-- [ ] `env.dart` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `USE_MOCK`) dibaca dari `--dart-define-from-file=env/dev.json`; commit `env/example.json`
-- [ ] Kunci & konfigurasi: pemilik proyek mengisi `env/dev.json` & `supabase/functions/.env` mengikuti `docs/SETUP_KEYS.md` (agent **tidak** diberi kunci asli)
-- [ ] Lokalisasi: `l10n.yaml` + `lib/l10n/app_id.arb` (gen-l10n)
-- [ ] `.github/workflows/ci.yaml` (analyze + test)
-- [ ] Aset: logo PRANATA (sudah ada: `docs/design/brand/logo-pranata.png` → salin ke `assets/images/brand/`), font CourierPrime ke `assets/fonts/`, ikon, foto pendampingan (ambil dari `docs/design/app/` bila file asli belum ada; minta file asli ke tim)
-- [ ] Salin gambar acuan ke `docs/design/` (sudah ada di paket)
+- [x] Fondasi Flutter `pranata`; applicationId `id.ac.bsi.pranata`, min SDK Android 26
+- [x] `AGENTS.md`, `CLAUDE.md`, dan `docs/` tersedia di root repo; repo sudah memiliki commit awal
+- [x] Struktur folder mengikuti `ARCHITECTURE.md` §3, termasuk `env/`, `tool/`, `lib/l10n/`, dan `test/` yang mencerminkan `lib/`
+- [x] `.gitignore` melindungi konfigurasi/secret lokal; `analysis_options.yaml` ketat; pre-commit secret scan aktif melalui `.githooks`
+- [x] Tema Material 3: `colors.dart`, `typography.dart`, dan `ThemeData` mengikuti `DESIGN_SYSTEM.md`
+- [x] `env.dart` membaca `SUPABASE_URL`, `SUPABASE_ANON_KEY`, dan `USE_MOCK`; `env/example.json` memakai `USE_MOCK: true`
+- [x] Lokalisasi: `l10n.yaml` + `lib/l10n/app_id.arb` dan kelas `gen-l10n`
+- [x] `.github/workflows/ci.yaml` menjalankan analyze dan test
+- [x] Aset logo, font Plus Jakarta Sans/Courier Prime, ikon Material, dan foto pendampingan sementara hasil potongan `docs/design/app/01-beranda-full.png` tersedia
+- [x] Gambar acuan sudah tersedia di `docs/design/`
+- [ ] Pemilik proyek mengisi `env/dev.json` dan `supabase/functions/.env` saat backend dipakai; file tersebut sengaja tidak dibuat atau diisi pada mode mock
 **Selesai jika:** app jalan, tema terpasang, `flutter analyze` bersih.
 
 ## Fase 1 — Kerangka navigasi & Beranda (UI statis)

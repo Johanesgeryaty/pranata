@@ -33,6 +33,21 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Local app and server configuration; only example files are committed.
+env/*.json
+!env/example.json
+.env*
+!.env.example
+!supabase/functions/.env.example
+supabase/functions/.env
+supabase/.env
+
+# Signing keys and service account credentials.
+*.jks
+*.keystore
+key.properties
+service-account*.json
+
 # Symbolication related
 app.*.symbols
 

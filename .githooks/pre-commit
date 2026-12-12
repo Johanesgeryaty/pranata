@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+dart tool/secret_scan.dart
