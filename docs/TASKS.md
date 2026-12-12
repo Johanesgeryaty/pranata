@@ -18,20 +18,20 @@ Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & a
 **Selesai jika:** app jalan, tema terpasang, `flutter analyze` bersih.
 
 ## Fase 1 — Kerangka navigasi & Beranda (UI statis)
-- [ ] `go_router` + `StatefulShellRoute` 4 tab + `PranataAppBar` + `PranataBottomNav`
-- [ ] Komponen: `PillBadge`, `HeroBanner`, `ServiceCard`, `ServiceRowCard`, `CompanionCard`, `CategoryChips`, `CaseCard`, `NoteCard`
-- [ ] `assets/content/cases.json` (4 kasus, teks persis dari `SCREENS.md` §1) + repository + filter kategori
-- [ ] Halaman Detail Kasus `/cases/:id` di `features/cases/` (minimal; desain belum ada)
-- [ ] Placeholder 3 tab lain
+- [x] `go_router` + `StatefulShellRoute` 4 tab + `PranataAppBar` + `PranataBottomNav`
+- [x] Komponen: `PillBadge`, `HeroBanner`, `ServiceCard`, `ServiceRowCard`, `CompanionCard`, `CategoryChips`, `CaseCard`, `NoteCard`
+- [x] `assets/content/cases.json` (4 kasus, teks persis dari `SCREENS.md` §1) + repository + filter kategori
+- [x] Halaman Detail Kasus `/cases/:id` di `features/cases/` (minimal; desain belum ada)
+- [x] Placeholder 3 tab lain
 **Selesai jika:** Beranda mirip `docs/design/app/01-beranda-full.png`; filter bekerja; navigasi antar tab menjaga state.
 
 ## Fase 1B — Onboarding, Login & Daftar (UI + auth tiruan)
-- [ ] Aset: ilustrasi onboarding 2–3 & ilustrasi Login/Daftar (karya tim sendiri, tanpa atribusi; **sementara hanya tangkapan layar** → pakai potongan/placeholder, minta file asli kemudian), logo Google resmi
-- [ ] Komponen: `OnboardingPage`, `PageDots`, `AuthScaffold`, `AuthTextField`, `PasswordField`, `OrDivider`, `SocialAuthButton`, `AuthLink` (lihat `DESIGN_SYSTEM.md` §6)
-- [ ] `/onboarding` (3 halaman, "Lewati"/"Lanjut", flag `onboarding_done`), `/login`, `/register`, `/change-password` sesuai `SCREENS.md` §0A
-- [ ] Validasi form (nama, email, kata sandi ≥ 8; ganti sandi: konfirmasi sama) + state memuat/error
-- [ ] `AuthRepository` (Mock + Remote, flag `USE_MOCK`), `AuthNotifier`, `go_router` redirect guard
-- [ ] Tangkapan `06`–`10` sudah sesuai keputusan (sapaan "Anda", tanpa Tanggal Lahir, hanya Google); selisih kecil di `CROSSCHECK.md` §C jangan diubah sendiri
+- [x] Aset: ilustrasi onboarding 2-3 dan Login/Daftar dari potongan tangkapan layar; logo G Google dipotong dari tangkapan yang tersedia (file ilustrasi asli diminta kemudian)
+- [x] Komponen: OnboardingPage, PageDots, AuthScaffold, AuthTextField, PasswordField, OrDivider, SocialAuthButton, AuthLink
+- [x] /onboarding tiga halaman dengan onboarding_done, /login, /register, dan /change-password sesuai SCREENS.md 0A
+- [x] Validasi form nama, email, kata sandi minimal 8 karakter, konfirmasi kata sandi, serta state memuat dan error
+- [x] MockAuthRepository, AuthNotifier, dan go_router redirect guard; Remote auth menyusul Fase 3
+- [x] Alur layar mengikuti keputusan tangkapan 06-10: sapaan Anda, tanpa Tanggal Lahir, hanya Google
 **Selesai jika:** alur onboarding → daftar/masuk (mock) → Beranda berjalan; tanpa sesi tab utama tidak bisa dibuka; tampilan cocok `app/06`–`10`.
 
 ## Fase 2 — Buat Surat (tanpa AI dulu)

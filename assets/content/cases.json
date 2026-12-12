@@ -1,0 +1,62 @@
+[
+  {
+    "id": "agraria-waris",
+    "category": "agraria_waris",
+    "categoryLabel": "Agraria & Waris",
+    "iconKey": "land",
+    "tone": "blue",
+    "legalChip": "Hukum Adat & Perdata",
+    "title": "Sengketa Batas Tanah & Hak Waris Keluarga",
+    "summary": "Hindari ribut fisik. Mintalah mediasi resmi di hadapan Kepala Desa/Lurah dan Badan Pertanahan Nasional (BPN) setempat.",
+    "detail": {"rights": [], "steps": []},
+    "verified_at": null,
+    "source_url": null,
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "pinjol-ilegal",
+    "category": "pinjol_utang",
+    "categoryLabel": "Ancaman Pinjol Ilegal",
+    "iconKey": "phone_disabled",
+    "tone": "red",
+    "legalChip": "UU PDP & OJK",
+    "title": "Pinjaman Online Menagih Kasar & Teror Kontak",
+    "summary": "Penagih dilarang menyebarkan data pribadi Anda ke nomor lain. Anda berhak menolak teror dan melapor ke Satgas Waspada Investasi.",
+    "detail": {"rights": [], "steps": []},
+    "verified_at": null,
+    "source_url": null,
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "ketenagakerjaan-phk",
+    "category": "ketenagakerjaan",
+    "categoryLabel": "Ketenagakerjaan",
+    "iconKey": "badge",
+    "tone": "yellow",
+    "legalChip": "UU Cipta Kerja",
+    "title": "Di-PHK Sepihak Tanpa Diberikan Uang Pesangon",
+    "summary": "Pekerja tetap dan kontrak memiliki hak atas pesangon atau uang kompensasi kerja. Perusahaan tidak boleh memecat tanpa alasan sah.",
+    "detail": {"rights": [], "steps": []},
+    "verified_at": null,
+    "source_url": null,
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "penipuan-digital",
+    "category": "penipuan_digital",
+    "categoryLabel": "Penipuan Digital",
+    "iconKey": "shopping_cart",
+    "tone": "blue",
+    "legalChip": "UU ITE & KUHP",
+    "title": "Tertipu Belanja Online atau Arisan Bodong",
+    "summary": "Rekening penipu bisa diblokir oleh pihak bank sebelum uang ditarik bila Anda segera membawa bukti percakapan dan transfer.",
+    "detail": {"rights": [], "steps": []},
+    "verified_at": null,
+    "source_url": null,
+    "reviewer": null,
+    "status": "draft"
+  }
+]

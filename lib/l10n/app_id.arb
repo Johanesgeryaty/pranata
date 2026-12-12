@@ -1,5 +1,80 @@
 {
   "@@locale": "id",
   "appTitle": "Pranata",
-  "appTagline": "Bantuan Hukum Terbuka & Ramah"
+  "appTagline": "Bantuan Hukum Terbuka & Ramah",
+  "navHome": "Beranda",
+  "navChat": "Tanya AI",
+  "navScan": "Cek Surat",
+  "navLetters": "Buat Surat",
+  "navProfile": "Profil",
+  "homeHeroBadge": "Bantuan Hukum Terbuka & Ramah",
+  "homeHeroTitle": "Halo Warga, Apa yang Sedang Membebani Pikiran Anda?",
+  "homeHeroDescription": "Semua orang berhak mengerti hukum tanpa rasa takut dan tanpa biaya mahal. Kami temani langkah Anda.",
+  "homeServicesTitle": "Layanan Bantuan Terbuka",
+  "homeLetterServiceTitle": "Bikin Surat Laporan",
+  "homeLetterServiceDescription": "Format aduan resmi, panduan isi mudah",
+  "homeScanServiceTitle": "Cek & Foto Surat",
+  "homeScanServiceDescription": "Analisis pasal & cek potensi jebakan",
+  "homeChatServiceTitle": "Tanya Hukum Santai",
+  "homeChatServiceDescription": "Ubah pasal rumit jadi obrolan santai & solusi cepat",
+  "homeStartAction": "Mulai",
+  "homeCompanionLabel": "Pendampingan Warga",
+  "homeCompanionTitle": "Hak Anda Sama di Hadapan Hukum",
+  "homeCompanionDescription": "Jangan biarkan oknum menakut-nakuti Anda dengan ancaman pasal palsu.",
+  "homeCasesTitle": "Masalah yang Sering Dialami",
+  "homeFilterAll": "Semua Masalah",
+  "homeFilterDebt": "Pinjol & Utang",
+  "homeFilterWork": "Kerja & Gaji",
+  "homeFilterLand": "Agraria & Waris",
+  "homeFilterScam": "Penipuan Digital",
+  "homeReadSolution": "Baca Solusi",
+  "homeEmptyCases": "Belum ada masalah untuk kategori ini.",
+  "homeLoadError": "Konten belum dapat dimuat.",
+  "homeRetry": "Coba Lagi",
+  "homeNoteTitle": "Catatan Penuh Kebaikan dari Tim Keadilan Terbuka",
+  "homeNoteDescription": "Aplikasi ini dibuat khusus untuk mempermudah pemahaman awal masalah hukum Anda secara mandiri. Kami meringankan beban pikiran Anda dengan pengetahuan dasar yang benar.",
+  "homeDisclaimer": "Untuk proses persidangan resmi di pengadilan, gunakan bantuan advokat resmi dari LBH terakreditasi.",
+  "placeholderDescription": "Fitur ini sedang disiapkan.",
+  "caseDetailTitle": "Ringkasan Masalah",
+  "caseDetailAskAi": "Tanya AI soal ini",
+  "caseDetailMakeLetter": "Buat surat terkait",
+  "legalDisclaimerShort": "Informasi ini adalah panduan dan pemahaman awal, bukan nasihat hukum profesional. Hasil AI bisa keliru — mohon periksa kembali melalui sumber resmi atau advokat/LBH.",
+  "back": "Kembali"
+  ,"onboardingWelcomeTitle": "Selamat Datang di Pranata!"
+  ,"onboardingWelcomeBody": "Anda kebingungan dengan cara kerja hukum di Indonesia? Ayo masuk aplikasi untuk memulai memahaminya!"
+  ,"onboardingHelpTitle": "Jangan pusing, ada kami!"
+  ,"onboardingHelpBody": "Kami bisa membantu Anda untuk membuat surat resmi serta menganalisis surat yang sudah ada!"
+  ,"onboardingLawTitle": "Pahami hukum Indonesia"
+  ,"onboardingLawBody": "Gunakan chatbot AI kami untuk memahami lebih lanjut mengenai hukum - hukum di Indonesia!"
+  ,"skip": "Lewati"
+  ,"next": "Lanjut"
+  ,"createAccount": "Buat Akun"
+  ,"alreadyAccount": "Sudah punya akun?"
+  ,"loginLink": "Masuk Akun!"
+  ,"loginTitle": "Sudah punya akun?\nAyo masuk ke aplikasi!"
+  ,"registerTitle": "Belum punya akun?\nAyo daftarkan sekarang!"
+  ,"email": "Email"
+  ,"name": "Nama"
+  ,"password": "Kata Sandi"
+  ,"enterEmail": "Masukkan Email Anda"
+  ,"enterName": "Masukkan Nama Anda"
+  ,"enterPassword": "Masukkan Kata Sandi Anda"
+  ,"rememberMe": "Ingat Saya"
+  ,"changePassword": "Ganti Kata Sandi"
+  ,"login": "Masuk"
+  ,"or": "Atau"
+  ,"noAccount": "Belum punya akun?"
+  ,"registerNow": "Daftar Sekarang!"
+  ,"changePasswordTitle": "Ganti Kata Sandi"
+  ,"oldPassword": "Kata Sandi Lama"
+  ,"newPassword": "Kata Sandi Baru"
+  ,"repeatNewPassword": "Ulangi Kata Sandi Baru"
+  ,"enterOldPassword": "Masukkan Kata Sandi Lama Anda"
+  ,"enterNewPassword": "Masukkan Kata Sandi Baru Anda"
+  ,"saveNewPassword": "Simpan Kata Sandi Baru"
+  ,"passwordChanged": "Kata sandi berhasil diganti. Silakan masuk kembali."
+  ,"invalidForm": "Periksa kembali data yang Anda masukkan."
+  ,"passwordMismatch": "Kata sandi baru belum sama."
+  ,"passwordSame": "Gunakan kata sandi baru yang berbeda."
+  ,"authMockHint": "Mode demo: gunakan data apa saja yang valid."
 }
