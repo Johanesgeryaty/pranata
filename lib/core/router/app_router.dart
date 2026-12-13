@@ -8,6 +8,7 @@ import '../../features/cases/presentation/screens/case_detail_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/auth_screens.dart';
+import '../../features/auth/presentation/profile_screen.dart';
 import '../../features/letters/presentation/letters_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/placeholder_tab_screen.dart';
@@ -132,14 +133,8 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/profile',
-        builder: (BuildContext context, GoRouterState state) {
-          final AppLocalizations strings = AppLocalizations.of(context);
-          return PlaceholderTabScreen(
-            title: strings.navProfile,
-            icon: Icons.person_outline_rounded,
-            showBack: true,
-          );
-        },
+        builder: (BuildContext context, GoRouterState state) =>
+            const ProfileScreen(),
       ),
     ],
   );

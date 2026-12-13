@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/errors/app_failure.dart';
 import '../../../core/theme/colors.dart';
 import '../../../l10n/app_localizations.dart';
 import 'auth_controller.dart';
@@ -257,8 +258,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           .read(authControllerProvider)
           .signIn(email.text, password.text, remember);
       if (context.mounted) context.go('/home');
-    } catch (_) {
-      _message(s.invalidForm);
+    } catch (error) {
+      _message(appFailureMessage(s, error));
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -266,9 +267,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _google(BuildContext context) async {
     setState(() => busy = true);
-    await ref.read(authControllerProvider).signInWithGoogle();
-    if (context.mounted) context.go('/home');
-    if (mounted) setState(() => busy = false);
+    try {
+      await ref.read(authControllerProvider).signInWithGoogle();
+      if (context.mounted) context.go('/home');
+    } catch (error) {
+      if (context.mounted) {
+        _message(appFailureMessage(AppLocalizations.of(context), error));
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 
   void _message(String text) =>
@@ -352,14 +360,34 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           .read(authControllerProvider)
           .signUp(name.text, email.text, password.text);
       if (context.mounted) context.go('/home');
+    } catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(appFailureMessage(s, error))));
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
   }
 
   Future<void> _google(BuildContext context) async {
-    await ref.read(authControllerProvider).signInWithGoogle();
-    if (context.mounted) context.go('/home');
+    setState(() => busy = true);
+    try {
+      await ref.read(authControllerProvider).signInWithGoogle();
+      if (context.mounted) context.go('/home');
+    } catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              appFailureMessage(AppLocalizations.of(context), error),
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 }
 
@@ -447,16 +475,32 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
       return;
     }
     setState(() => busy = true);
-    await ref
-        .read(authControllerProvider)
-        .changePassword(email.text, old.text, next.text);
-    if (context.mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(s.passwordChanged)));
-      context.go('/login');
+    try {
+      await ref
+          .read(authControllerProvider)
+          .changePassword(email.text, old.text, next.text);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(s.passwordChanged)));
+        context.go('/login');
+      }
+    } catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(_passwordChangeMessage(s, error))),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
     }
-    if (mounted) setState(() => busy = false);
   }
+}
+
+String _passwordChangeMessage(AppLocalizations strings, Object error) {
+  if (error is AppFailure && error.type == AppFailureType.invalidCredentials) {
+    return strings.authCredentialsError;
+  }
+  return appFailureMessage(strings, error);
 }
 
 class AuthPage extends StatelessWidget {

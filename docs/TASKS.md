@@ -30,7 +30,7 @@ Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & a
 - [x] Komponen: OnboardingPage, PageDots, AuthScaffold, AuthTextField, PasswordField, OrDivider, SocialAuthButton, AuthLink
 - [x] /onboarding tiga halaman dengan onboarding_done, /login, /register, dan /change-password sesuai SCREENS.md 0A
 - [x] Validasi form nama, email, kata sandi minimal 8 karakter, konfirmasi kata sandi, serta state memuat dan error
-- [x] MockAuthRepository, AuthNotifier, dan go_router redirect guard; Remote auth menyusul Fase 3
+- [x] MockAuthRepository, AuthNotifier, dan go_router redirect guard; integrasi auth remote di Fase 3
 - [x] Alur layar mengikuti keputusan tangkapan 06-10: sapaan Anda, tanpa Tanggal Lahir, hanya Google
 **Selesai jika:** alur onboarding → daftar/masuk (mock) → Beranda berjalan; tanpa sesi tab utama tidak bisa dibuka; tampilan cocok `app/06`–`10`.
 
@@ -44,8 +44,11 @@ Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & a
 **Selesai jika:** pengguna bisa membuat & mengunduh/mencetak PDF surat Posbakum tanpa internet; tampilan Langkah 1 sesuai `app/04-buat-surat-full.png`.
 
 ## Fase 3 — Supabase & integrasi AI
-- [ ] Buat project Supabase **Free**, aktifkan provider **Email & Google** (Anonymous sign-ins **dimatikan**); `supabase init`, migrasi `usage_counters` & `profiles` lewat `supabase migration new` (nama berawalan timestamp; ARCHITECTURE §5.4)
-- [ ] Auth: Redirect URLs + deep link Android, OAuth client Google, *Confirm email* dimatikan (demo), panjang kata sandi min. 8 (ARCHITECTURE §5.5)
+- [x] Migrasi lokal bertimestamp `usage_counters` & `profiles` lewat `supabase migration new`, RLS sesuai ARCHITECTURE §5.4
+- [ ] Pengaturan cloud Supabase Free: provider Email & Google aktif, Anonymous sign-ins mati, Redirect URLs, *Confirm email* mati (demo), dan panjang kata sandi min. 8 (ARCHITECTURE §5.5)
+- [x] App menjalankan email/Google Auth Supabase saat `USE_MOCK=false`; mock tetap aktif saat `USE_MOCK=true`; Ganti Kata Sandi dan Keluar tersambung
+- [x] Deep link Android `id.ac.bsi.pranata://login-callback`; error auth dipetakan ke pesan Bahasa Indonesia
+- [ ] OAuth client Google Android/Web disiapkan di Google Cloud dan Supabase
 - [ ] `_shared/`: `auth.ts`, `quota.ts`, `gemini.ts` (structured output), `ocr.ts` (provider `gemini` dulu), `schemas.ts` (zod), `errors.ts`
 - [ ] Functions: `health`, `chat`, `analyze-document`, `polish-letter`, `delete-account`; `supabase secrets set GEMINI_API_KEY GEMINI_MODEL OCR_PROVIDER`
 - [ ] Kuota per user + penanganan 429 Gemini; log tanpa isi

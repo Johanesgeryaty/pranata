@@ -580,4 +580,65 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get startupLoadError =>
       'Aplikasi belum dapat memuat sesi akun. Periksa koneksi atau coba lagi.';
+
+  @override
+  String get authNetworkError =>
+      'Tidak ada koneksi. Periksa internet Anda lalu coba lagi.';
+
+  @override
+  String get authTimeoutError => 'Layanan belum merespons. Coba lagi sebentar.';
+
+  @override
+  String get authServerError =>
+      'Layanan akun sedang bermasalah. Coba lagi nanti.';
+
+  @override
+  String get authCredentialsError => 'Email atau kata sandi lama salah.';
+
+  @override
+  String get authInvalidCredentialsError => 'Email atau kata sandi salah.';
+
+  @override
+  String get authEmailExistsError =>
+      'Email ini sudah terdaftar. Silakan masuk.';
+
+  @override
+  String get authEmailConfirmationError =>
+      'Akun belum dapat masuk. Pastikan konfirmasi email dimatikan untuk demo.';
+
+  @override
+  String get authWeakPasswordError =>
+      'Kata sandi terlalu mudah ditebak. Gunakan minimal 8 karakter.';
+
+  @override
+  String get authProviderError =>
+      'Masuk dengan Google belum tersedia. Coba lagi nanti.';
+
+  @override
+  String get authUnknownError =>
+      'Akun belum dapat diproses. Periksa data Anda lalu coba lagi.';
+
+  @override
+  String get authProfileUnavailable => 'Informasi akun tidak tersedia.';
+
+  @override
+  String get authSignOut => 'Keluar';
+
+  @override
+  String get profileAboutTitle => 'Tentang Pranata';
+
+  @override
+  String get profileAboutDisclaimer =>
+      'Pranata membantu Anda memahami masalah hukum secara awal dengan bahasa sederhana. Aplikasi ini tidak menggantikan advokat atau profesional hukum. Untuk proses di pengadilan, sebaiknya Anda didampingi advokat dari LBH terakreditasi atau Pos Bantuan Hukum (Posbakum).';
+
+  @override
+  String get profilePrivacyTitle => 'Kebijakan Privasi';
+
+  @override
+  String get profilePrivacySummary =>
+      'Nama dan email digunakan untuk akun. Kata sandi ditangani Supabase Auth. Draf surat tersimpan secara lokal di perangkat ini.';
+
+  @override
+  String get profileDeleteUnavailable =>
+      'Hapus akun & semua data (belum tersedia)';
 }

@@ -1,16 +1,23 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../domain/auth_repository.dart';
 import '../domain/auth_session.dart';
 
-class MockAuthRepository {
+class MockAuthRepository implements AuthRepository {
   static const _doneKey = 'onboarding_done';
   static const _emailKey = 'mock_session_email';
   static const _nameKey = 'mock_session_name';
   static const _rememberKey = 'mock_session_remember';
 
+  @override
+  Stream<AuthSession?> get authStateChanges =>
+      const Stream<AuthSession?>.empty();
+
+  @override
   Future<bool> get onboardingDone async =>
       (await SharedPreferences.getInstance()).getBool(_doneKey) ?? false;
 
+  @override
   Future<AuthSession?> restore() async {
     final prefs = await SharedPreferences.getInstance();
     if (!(prefs.getBool(_rememberKey) ?? false)) return null;
@@ -22,10 +29,12 @@ class MockAuthRepository {
     );
   }
 
+  @override
   Future<void> completeOnboarding() async {
     await (await SharedPreferences.getInstance()).setBool(_doneKey, true);
   }
 
+  @override
   Future<AuthSession> signIn(
     String email,
     String password,
@@ -40,6 +49,7 @@ class MockAuthRepository {
     return session;
   }
 
+  @override
   Future<AuthSession> signUp(String name, String email, String password) async {
     await Future<void>.delayed(const Duration(milliseconds: 250));
     final session = AuthSession(name: name.trim(), email: email.trim());
@@ -47,6 +57,7 @@ class MockAuthRepository {
     return session;
   }
 
+  @override
   Future<AuthSession> signInWithGoogle() async {
     final session = AuthSession(
       name: 'Warga Pranata',
@@ -56,6 +67,7 @@ class MockAuthRepository {
     return session;
   }
 
+  @override
   Future<void> changePassword(
     String email,
     String oldPassword,
@@ -65,6 +77,7 @@ class MockAuthRepository {
     await signOut();
   }
 
+  @override
   Future<void> signOut() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_emailKey);

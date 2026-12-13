@@ -14,6 +14,7 @@ class PranataApp extends ConsumerWidget {
       onGenerateTitle: (BuildContext context) =>
           AppLocalizations.of(context).appTitle,
       theme: AppTheme.light,
+      themeMode: ThemeMode.light,
       routerConfig: ref.watch(appRouterProvider),
       localizationsDelegates: <LocalizationsDelegate<dynamic>>[
         AppLocalizations.delegate,

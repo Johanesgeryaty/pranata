@@ -1143,6 +1143,108 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Aplikasi belum dapat memuat sesi akun. Periksa koneksi atau coba lagi.'**
   String get startupLoadError;
+
+  /// No description provided for @authNetworkError.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada koneksi. Periksa internet Anda lalu coba lagi.'**
+  String get authNetworkError;
+
+  /// No description provided for @authTimeoutError.
+  ///
+  /// In id, this message translates to:
+  /// **'Layanan belum merespons. Coba lagi sebentar.'**
+  String get authTimeoutError;
+
+  /// No description provided for @authServerError.
+  ///
+  /// In id, this message translates to:
+  /// **'Layanan akun sedang bermasalah. Coba lagi nanti.'**
+  String get authServerError;
+
+  /// No description provided for @authCredentialsError.
+  ///
+  /// In id, this message translates to:
+  /// **'Email atau kata sandi lama salah.'**
+  String get authCredentialsError;
+
+  /// No description provided for @authInvalidCredentialsError.
+  ///
+  /// In id, this message translates to:
+  /// **'Email atau kata sandi salah.'**
+  String get authInvalidCredentialsError;
+
+  /// No description provided for @authEmailExistsError.
+  ///
+  /// In id, this message translates to:
+  /// **'Email ini sudah terdaftar. Silakan masuk.'**
+  String get authEmailExistsError;
+
+  /// No description provided for @authEmailConfirmationError.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun belum dapat masuk. Pastikan konfirmasi email dimatikan untuk demo.'**
+  String get authEmailConfirmationError;
+
+  /// No description provided for @authWeakPasswordError.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi terlalu mudah ditebak. Gunakan minimal 8 karakter.'**
+  String get authWeakPasswordError;
+
+  /// No description provided for @authProviderError.
+  ///
+  /// In id, this message translates to:
+  /// **'Masuk dengan Google belum tersedia. Coba lagi nanti.'**
+  String get authProviderError;
+
+  /// No description provided for @authUnknownError.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun belum dapat diproses. Periksa data Anda lalu coba lagi.'**
+  String get authUnknownError;
+
+  /// No description provided for @authProfileUnavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Informasi akun tidak tersedia.'**
+  String get authProfileUnavailable;
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar'**
+  String get authSignOut;
+
+  /// No description provided for @profileAboutTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tentang Pranata'**
+  String get profileAboutTitle;
+
+  /// No description provided for @profileAboutDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Pranata membantu Anda memahami masalah hukum secara awal dengan bahasa sederhana. Aplikasi ini tidak menggantikan advokat atau profesional hukum. Untuk proses di pengadilan, sebaiknya Anda didampingi advokat dari LBH terakreditasi atau Pos Bantuan Hukum (Posbakum).'**
+  String get profileAboutDisclaimer;
+
+  /// No description provided for @profilePrivacyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebijakan Privasi'**
+  String get profilePrivacyTitle;
+
+  /// No description provided for @profilePrivacySummary.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama dan email digunakan untuk akun. Kata sandi ditangani Supabase Auth. Draf surat tersimpan secara lokal di perangkat ini.'**
+  String get profilePrivacySummary;
+
+  /// No description provided for @profileDeleteUnavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus akun & semua data (belum tersedia)'**
+  String get profileDeleteUnavailable;
 }
 
 class _AppLocalizationsDelegate
