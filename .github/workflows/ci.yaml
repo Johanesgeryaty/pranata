@@ -16,3 +16,10 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno lint supabase/functions
+      - run: deno check supabase/functions/health/index.ts supabase/functions/chat/index.ts supabase/functions/analyze-document/index.ts supabase/functions/polish-letter/index.ts supabase/functions/delete-account/index.ts
+      - run: deno test --allow-env --allow-net supabase/functions/tests
+      - run: dart run tool/sync_regulations.dart --check

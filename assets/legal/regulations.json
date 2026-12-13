@@ -1,0 +1,98 @@
+[
+  {
+    "id": "uu-16-2011",
+    "name": "Undang-Undang Nomor 16 Tahun 2011 tentang Bantuan Hukum",
+    "short": "",
+    "topic": [
+      "lainnya"
+    ],
+    "verified_at": "2026-12-13",
+    "source_url": "https://peraturan.go.id/glossaryabjad/U?page=113",
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "uu-27-2022",
+    "name": "Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+    "short": "",
+    "topic": [
+      "lainnya"
+    ],
+    "verified_at": "2026-12-13",
+    "source_url": "https://peraturan.go.id/files/Salinan%2BUU%2BNomor%2B27%2BTahun%2B2022.pdf",
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "uu-8-1999",
+    "name": "Undang-Undang Nomor 8 Tahun 1999 tentang Perlindungan Konsumen",
+    "short": "",
+    "topic": [
+      "perlindungan_konsumen"
+    ],
+    "verified_at": "2026-12-13",
+    "source_url": "https://peraturan.go.id/files/uu8-1999.pdf",
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "uu-1-2024",
+    "name": "Undang-Undang Nomor 1 Tahun 2024 tentang Perubahan Kedua atas Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik",
+    "short": "",
+    "topic": [
+      "penipuan_digital"
+    ],
+    "verified_at": "2026-12-13",
+    "source_url": "https://peraturan.go.id/files/uu-no-1-tahun-2024.pdf",
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "uu-13-2003",
+    "name": "Undang-Undang Nomor 13 Tahun 2003 tentang Ketenagakerjaan",
+    "short": "",
+    "topic": [
+      "ketenagakerjaan"
+    ],
+    "verified_at": "2026-12-13",
+    "source_url": "https://peraturan.go.id/uu?page=1&tahun=2003",
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "pojk-40-2024",
+    "name": "Peraturan Otoritas Jasa Keuangan Nomor 40 Tahun 2024 tentang Layanan Pendanaan Bersama Berbasis Teknologi Informasi",
+    "short": "",
+    "topic": [
+      "pinjol_utang"
+    ],
+    "verified_at": "2026-12-13",
+    "source_url": "https://www.peraturan.go.id/files/peraturan-ojk-no-40-tahun-2024.pdf",
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "uud-1945-28f",
+    "name": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945, Pasal 28F",
+    "short": "",
+    "topic": [
+      "lainnya"
+    ],
+    "verified_at": "2026-12-13",
+    "source_url": "https://www.peraturan.go.id/files/UUD%2B1945%2BPerubahan%2BKedua.pdf",
+    "reviewer": null,
+    "status": "draft"
+  },
+  {
+    "id": "uu-14-2008",
+    "name": "Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+    "short": "",
+    "topic": [
+      "lainnya"
+    ],
+    "verified_at": "2026-12-13",
+    "source_url": "https://peraturan.go.id/glossaryabjad/U?page=116",
+    "reviewer": null,
+    "status": "draft"
+  }
+]

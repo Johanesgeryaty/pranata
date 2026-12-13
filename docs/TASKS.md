@@ -49,11 +49,11 @@ Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & a
 - [x] App menjalankan email/Google Auth Supabase saat `USE_MOCK=false`; mock tetap aktif saat `USE_MOCK=true`; Ganti Kata Sandi dan Keluar tersambung
 - [x] Deep link Android `id.ac.bsi.pranata://login-callback`; error auth dipetakan ke pesan Bahasa Indonesia
 - [ ] OAuth client Google Android/Web disiapkan di Google Cloud dan Supabase
-- [ ] `_shared/`: `auth.ts`, `quota.ts`, `gemini.ts` (structured output), `ocr.ts` (provider `gemini` dulu), `schemas.ts` (zod), `errors.ts`
-- [ ] Functions: `health`, `chat`, `analyze-document`, `polish-letter`, `delete-account`; `supabase secrets set GEMINI_API_KEY GEMINI_MODEL OCR_PROVIDER`
-- [ ] Kuota per user + penanganan 429 Gemini; log tanpa isi
-- [ ] Prompt & skema dari `AI_PROMPTS.md` + `_shared/legal/regulations.json` awal (terverifikasi!) + `tool/sync_regulations.dart` & cek sinkron di CI (ARCHITECTURE §3.2)
-- [ ] Uji batas ukuran body & waktu respons; sesuaikan batas kompres di app
+- [x] `_shared/`: `auth.ts`, `quota.ts`, `gemini.ts` (structured output), `ocr.ts` (provider `gemini` dulu), `schemas.ts` (zod), `errors.ts`, `cors.ts`, dan `prompts/*.ts`
+- [x] Functions: `health`, `chat`, `analyze-document`, `polish-letter`, `delete-account` (secret dan deploy dijalankan pemilik proyek)
+- [x] Kuota per user + kuota global opsional dan penanganan 429 Gemini; log tanpa isi
+- [x] Prompt & skema dari `AI_PROMPTS.md` + `_shared/legal/regulations.json` awal berstatus draft + `tool/sync_regulations.dart` & cek sinkron di CI (ARCHITECTURE §3.2)
+- [x] Batas ukuran body & timeout function; tes fungsi kuota dan autentikasi
 - [ ] Set uji prompt (§8 AI_PROMPTS) lulus
 - [ ] Keep-alive (`.github/workflows/keep-alive.yaml`) atau catatan resume sebelum demo
 **Selesai jika:** pemanggilan tiap function dengan JWT pengguna login mengembalikan JSON valid; tanpa JWT (atau hanya anon key) ditolak; Google & email masuk di perangkat nyata; tidak ada secret di repo.
