@@ -38,126 +38,134 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return SafeArea(
       bottom: false,
-      child: CustomScrollView(
-        key: const PageStorageKey<String>('home-scroll'),
-        slivers: <Widget>[
-          const SliverToBoxAdapter(child: PranataAppBar()),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-            sliver: SliverList.list(
-              children: <Widget>[
-                const HeroBanner(),
-                const SizedBox(height: 30),
-                _SectionHeading(
-                  icon: Icons.apps_rounded,
-                  iconColor: PranataColors.primary,
-                  title: strings.homeServicesTitle,
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Expanded(
-                      child: ServiceCard(
-                        icon: Icons.edit_note_rounded,
-                        iconBackground: PranataColors.accentYellow,
-                        title: strings.homeLetterServiceTitle,
-                        description: strings.homeLetterServiceDescription,
-                        onTap: () => context.go('/letters'),
+      child: Column(
+        children: <Widget>[
+          const PranataAppBar(),
+          Expanded(
+            child: CustomScrollView(
+              key: const PageStorageKey<String>('home-scroll'),
+              slivers: <Widget>[
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                  sliver: SliverList.list(
+                    children: <Widget>[
+                      const HeroBanner(),
+                      const SizedBox(height: 30),
+                      _SectionHeading(
+                        icon: Icons.apps_rounded,
+                        iconColor: PranataColors.primary,
+                        title: strings.homeServicesTitle,
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: ServiceCard(
-                        icon: Icons.document_scanner_outlined,
-                        iconBackground: PranataColors.secondaryLight,
-                        title: strings.homeScanServiceTitle,
-                        description: strings.homeScanServiceDescription,
-                        onTap: () => context.go('/scan'),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                ServiceRowCard(
-                  title: strings.homeChatServiceTitle,
-                  description: strings.homeChatServiceDescription,
-                  onTap: () => context.go('/chat'),
-                ),
-                const SizedBox(height: 34),
-                CompanionCard(
-                  label: strings.homeCompanionLabel,
-                  title: strings.homeCompanionTitle,
-                  description: strings.homeCompanionDescription,
-                ),
-                const SizedBox(height: 30),
-                _SectionHeading(
-                  icon: Icons.query_stats_rounded,
-                  iconColor: PranataColors.noteAccent,
-                  title: strings.homeCasesTitle,
-                ),
-                const SizedBox(height: 12),
-                CategoryChips(
-                  categories: filters,
-                  selectedId: _selectedCategory,
-                  onSelected: (String category) {
-                    setState(() => _selectedCategory = category);
-                  },
-                ),
-                const SizedBox(height: 12),
-                casesAsync.when(
-                  data: (List<LegalCase> cases) {
-                    final List<LegalCase> visibleCases =
-                        _selectedCategory == 'all'
-                        ? cases
-                        : cases
-                              .where(
-                                (LegalCase item) =>
-                                    item.category == _selectedCategory,
-                              )
-                              .toList(growable: false);
-
-                    if (visibleCases.isEmpty) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 24),
-                        child: Text(
-                          strings.homeEmptyCases,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                      );
-                    }
-
-                    return Column(
-                      children: <Widget>[
-                        for (final LegalCase item in visibleCases) ...<Widget>[
-                          CaseCard(legalCase: item),
-                          const SizedBox(height: 12),
+                      const SizedBox(height: 12),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Expanded(
+                            child: ServiceCard(
+                              icon: Icons.edit_note_rounded,
+                              iconBackground: PranataColors.accentYellow,
+                              title: strings.homeLetterServiceTitle,
+                              description: strings.homeLetterServiceDescription,
+                              onTap: () => context.go('/letters'),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: ServiceCard(
+                              icon: Icons.document_scanner_outlined,
+                              iconBackground: PranataColors.secondaryLight,
+                              title: strings.homeScanServiceTitle,
+                              description: strings.homeScanServiceDescription,
+                              onTap: () => context.go('/scan'),
+                            ),
+                          ),
                         ],
-                      ],
-                    );
-                  },
-                  loading: () => const SizedBox.shrink(),
-                  error: (Object error, StackTrace stackTrace) => Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                            strings.homeLoadError,
-                            style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: 12),
+                      ServiceRowCard(
+                        title: strings.homeChatServiceTitle,
+                        description: strings.homeChatServiceDescription,
+                        onTap: () => context.go('/chat'),
+                      ),
+                      const SizedBox(height: 34),
+                      CompanionCard(
+                        label: strings.homeCompanionLabel,
+                        title: strings.homeCompanionTitle,
+                        description: strings.homeCompanionDescription,
+                      ),
+                      const SizedBox(height: 30),
+                      _SectionHeading(
+                        icon: Icons.query_stats_rounded,
+                        iconColor: PranataColors.noteAccent,
+                        title: strings.homeCasesTitle,
+                      ),
+                      const SizedBox(height: 12),
+                      CategoryChips(
+                        categories: filters,
+                        selectedId: _selectedCategory,
+                        onSelected: (String category) {
+                          setState(() => _selectedCategory = category);
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      casesAsync.when(
+                        data: (List<LegalCase> cases) {
+                          final List<LegalCase> visibleCases =
+                              _selectedCategory == 'all'
+                              ? cases
+                              : cases
+                                    .where(
+                                      (LegalCase item) =>
+                                          item.category == _selectedCategory,
+                                    )
+                                    .toList(growable: false);
+
+                          if (visibleCases.isEmpty) {
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 24),
+                              child: Text(
+                                strings.homeEmptyCases,
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                            );
+                          }
+
+                          return Column(
+                            children: <Widget>[
+                              for (final LegalCase item
+                                  in visibleCases) ...<Widget>[
+                                CaseCard(legalCase: item),
+                                const SizedBox(height: 12),
+                              ],
+                            ],
+                          );
+                        },
+                        loading: () => const SizedBox.shrink(),
+                        error: (Object error, StackTrace stackTrace) => Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Text(
+                                  strings.homeLoadError,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: () =>
+                                    ref.invalidate(caseListProvider),
+                                child: Text(strings.homeRetry),
+                              ),
+                            ],
                           ),
                         ),
-                        TextButton(
-                          onPressed: () => ref.invalidate(caseListProvider),
-                          child: Text(strings.homeRetry),
-                        ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 8),
+                      const NoteCard(),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 8),
-                const NoteCard(),
               ],
             ),
           ),

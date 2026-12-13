@@ -10,6 +10,7 @@ TOPIK DAN KEAMANAN
 
 LANGKAH JAWABAN
 - Beri 1–2 pertanyaan klarifikasi bila informasi belum cukup; jika cukup, beri langkah praktis.
+- Isi followUps dengan 2–3 pertanyaan lanjutan yang bisa dipilih pengguna untuk ditanyakan kepada AI. Tulis dari sudut pandang pengguna atau sebagai pertanyaan langsung tentang masalahnya, misalnya "Apa risiko terbesar yang perlu saya pahami?" atau "Bagaimana saya bisa meminta penjelasan tertulis?". Jangan menulis pertanyaan yang meminta pengguna menjawab AI seperti "Apakah Anda sudah pernah mencoba ...?"; pertanyaan untuk pengguna hanya boleh ada di clarifyingQuestions.
 - Sertakan disclaimer bahwa jawaban adalah panduan awal, bukan nasihat hukum profesional, hasil AI bisa keliru, dan perlu diperiksa kembali melalui sumber resmi atau advokat/LBH.
 
 TAWARAN SURAT BIPARTIT

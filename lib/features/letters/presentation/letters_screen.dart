@@ -507,92 +507,94 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
   @override
   Widget build(BuildContext context) {
     final s = _s;
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        children: <Widget>[
+          const PranataAppBar(),
+          Expanded(child: _content(s)),
+        ],
+      ),
+    );
+  }
+
+  Widget _content(AppLocalizations s) {
     if (!_loaded) {
       if (_loadFailed) {
-        return SafeArea(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(s.letterDraftLoadError, textAlign: TextAlign.center),
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
-                    onPressed: _restoreDraft,
-                    icon: const Icon(Icons.refresh),
-                    label: Text(s.letterRetry),
-                  ),
-                ],
-              ),
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(s.letterDraftLoadError, textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: _restoreDraft,
+                  icon: const Icon(Icons.refresh),
+                  label: Text(s.letterRetry),
+                ),
+              ],
             ),
           ),
         );
       }
-      return const SafeArea(child: Center(child: CircularProgressIndicator()));
+      return const Center(child: CircularProgressIndicator());
     }
-    return SafeArea(
-      bottom: false,
-      child: SingleChildScrollView(
-        controller: _scroll,
-        key: const PageStorageKey<String>('letters-scroll'),
+    return SingleChildScrollView(
+      controller: _scroll,
+      key: const PageStorageKey<String>('letters-scroll'),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            const PranataAppBar(),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  _header(s),
-                  const SizedBox(height: 18),
-                  _infoBanner(s),
-                  if (_step == 1) ...<Widget>[
-                    const SizedBox(height: 24),
-                    _sectionTitle(s.letterChooseType, s.letterSwipe),
-                    const SizedBox(height: 10),
-                    ..._types.map(
-                      (type) => Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: _typeCard(type),
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 12),
-                  _progress(s),
-                  const SizedBox(height: 16),
-                  if (_step == 1) ...<Widget>[
-                    _stepOne(s),
-                    const SizedBox(height: 18),
-                    _guide(s),
-                    const SizedBox(height: 18),
-                    _preview(s, _draftText),
-                  ],
-                  if (_step == 2) _stepTwo(s),
-                  if (_step == 3) _stepThree(s),
-                  if (_step == 4) _stepFour(s),
-                  const SizedBox(height: 18),
-                  if (_step < 4) _primaryAction(s),
-                  if (_step > 1) ...<Widget>[
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      onPressed: _backStep,
-                      icon: const Icon(Icons.arrow_back),
-                      label: Text(s.letterBack),
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(50),
-                      ),
-                    ),
-                  ],
-                  if (_step == 1) ...<Widget>[
-                    const SizedBox(height: 12),
-                    _helpLink(s),
-                  ],
-                  const SizedBox(height: 10),
-                  _autosaveStatus(s),
-                ],
+            _header(s),
+            const SizedBox(height: 18),
+            _infoBanner(s),
+            if (_step == 1) ...<Widget>[
+              const SizedBox(height: 24),
+              _sectionTitle(s.letterChooseType, s.letterSwipe),
+              const SizedBox(height: 10),
+              ..._types.map(
+                (type) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _typeCard(type),
+                ),
               ),
-            ),
+            ],
+            const SizedBox(height: 12),
+            _progress(s),
+            const SizedBox(height: 16),
+            if (_step == 1) ...<Widget>[
+              _stepOne(s),
+              const SizedBox(height: 18),
+              _guide(s),
+              const SizedBox(height: 18),
+              _preview(s, _draftText),
+            ],
+            if (_step == 2) _stepTwo(s),
+            if (_step == 3) _stepThree(s),
+            if (_step == 4) _stepFour(s),
+            const SizedBox(height: 18),
+            if (_step < 4) _primaryAction(s),
+            if (_step > 1) ...<Widget>[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: _backStep,
+                icon: const Icon(Icons.arrow_back),
+                label: Text(s.letterBack),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                ),
+              ),
+            ],
+            if (_step == 1) ...<Widget>[
+              const SizedBox(height: 12),
+              _helpLink(s),
+            ],
+            const SizedBox(height: 10),
+            _autosaveStatus(s),
           ],
         ),
       ),

@@ -131,7 +131,7 @@ Urutan dari atas:
    - **LetterOfferBox** (kuning): ikon bohlam + **"Bantuan Langsung Tanpa Ribet"**; "Kami bisa buatkan contoh surat undangan Bipartit langsung dengan nama pabrik Anda dalam 1 menit:"; tombol biru tua lebar ber-ikon **"Buat Surat Bipartit Sekarang"**.
    - Baris umpan balik: "Apakah penjelasan ini jelas?" + 2 tombol ikon jempol atas/bawah (garis, kecil, latar lavender membulat).
    - Meta di bawah kartu: "09:42 WIB • Dihitung otomatis".
-5. **Saran pertanyaan lanjutan**: ikon + teks "Pilih Pertanyaan Lanjutan yang Sering Ditanyakan:" (abu, tidak tebal); chip pill lavender `safeContainer` horizontal ber-ikon (help/clock), teks tebal gelap, contoh: "Bagaimana cara lapor ke Disnaker?", "Ber…" (terpotong; chip kedua berikon jam, mis. soal durasi/waktu). Dihasilkan AI (`followUps`).
+5. **Pertanyaan lanjutan untuk AI**: ikon + teks **"Tanyakan lebih lanjut kepada Sahabat Keadilan:"** (abu, tidak tebal); chip pill lavender `safeContainer` horizontal ber-ikon (help/clock), teks tebal gelap. Setiap chip merupakan pertanyaan yang pengguna ajukan kepada AI (mis. "Bagaimana cara lapor ke Disnaker?"), bukan pertanyaan AI kepada pengguna. Saat dipilih, teks chip dikirim sebagai pesan pengguna baru. Dihasilkan AI (`followUps`).
 6. **Kolom input** (kartu putih): field lavender placeholder **"Tanyakan masalah Anda disini"** + tombol kirim persegi-bulat biru tua ikon pesawat kertas.
 7. **Catatan Transparansi** (kotak lavender `surfaceTint2`, ikon ⓘ): **"Catatan Transparansi:** Jawaban AI disederhanakan dari undang-undang resmi Indonesia (UU Ketenagakerjaan & Cipta Kerja) untuk panduan awal warga. Bukan pengganti penetapan hakim pengadilan." — bagian dalam kurung berubah menurut topik/sumber jawaban.
 

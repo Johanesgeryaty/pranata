@@ -62,8 +62,8 @@ final class MockChatRepository implements ChatRepository {
       followUps: outOfScope
           ? const <String>[]
           : const <String>[
-              'Dokumen apa yang sebaiknya saya simpan?',
-              'Di mana saya bisa mencari pendampingan?',
+              'Dokumen apa saja yang sebaiknya saya simpan?',
+              'Bagaimana saya bisa mencari pendampingan?',
             ],
       sources: const <ChatSource>[],
       confidence: 'low',

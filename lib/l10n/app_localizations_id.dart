@@ -724,7 +724,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get chatFollowUpsTitle =>
-      'Pilih Pertanyaan Lanjutan yang Sering Ditanyakan:';
+      'Tanyakan lebih lanjut kepada Sahabat Keadilan:';
 
   @override
   String get chatInputPlaceholder => 'Tanyakan masalah Anda disini';

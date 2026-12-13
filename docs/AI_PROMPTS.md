@@ -97,8 +97,10 @@ REGULATION_CONTEXT:
 }
 ```
 
+**Aturan `followUps`:** setiap item adalah pertanyaan yang dapat dipilih pengguna untuk ditanyakan kepada AI, ditulis dari sudut pandang pengguna atau sebagai pertanyaan langsung tentang masalahnya. Jangan menulis pertanyaan yang meminta pengguna menjawab AI (misalnya "Apakah Anda sudah pernah mencoba ...?"); pertanyaan klarifikasi untuk pengguna hanya masuk ke `clarifyingQuestions`. Contoh yang benar: "Bagaimana saya bisa memulai pembicaraan dengan perusahaan?" atau "Apa risiko terbesar yang perlu saya pahami?".
+
 Pemetaan UI: `empathy` → kotak sambutan ber-smiley; `steps[]` → `NumberedStep`; `letterOffer` → kotak kuning "Bantuan Langsung Tanpa Ribet"; `followUps[]` → chip
-"Pilih Pertanyaan Lanjutan yang Sering Ditanyakan"; `sources[]` → isi tanda kurung pada "Catatan Transparansi" (mis. "UU Ketenagakerjaan & Cipta Kerja").
+"Tanyakan lebih lanjut kepada Sahabat Keadilan"; saat dipilih, teks chip dikirim sebagai pertanyaan baru pengguna kepada AI. `sources[]` → isi tanda kurung pada "Catatan Transparansi" (mis. "UU Ketenagakerjaan & Cipta Kerja").
 Aturan render UI: `confidence=low` → tampilkan banner "Jawaban ini kurang pasti, sebaiknya konsultasi ke LBH/Posbakum".
 `outOfScope=true` → hanya `empathy` + `referral`.
 

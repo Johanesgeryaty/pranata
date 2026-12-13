@@ -1393,7 +1393,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatFollowUpsTitle.
   ///
   /// In id, this message translates to:
-  /// **'Pilih Pertanyaan Lanjutan yang Sering Ditanyakan:'**
+  /// **'Tanyakan lebih lanjut kepada Sahabat Keadilan:'**
   String get chatFollowUpsTitle;
 
   /// No description provided for @chatInputPlaceholder.
