@@ -7,19 +7,20 @@ import 'package:pranata/features/letters/data/letter_prefill.dart';
 import 'package:pranata/features/letters/data/letter_pdf_generator.dart';
 import 'package:pranata/features/chat/data/chat_repository.dart';
 import 'package:pranata/features/chat/domain/chat_answer.dart';
+import 'package:pranata/features/chat/domain/document_chat_context.dart';
 import 'package:pranata/features/chat/domain/chat_repository.dart';
 import 'package:pranata/features/chat/presentation/chat_notifier.dart';
 import 'package:pranata/features/letters/data/letter_database.dart';
 
 class _DocumentContextChatRepository implements ChatRepository {
-  JsonMap? receivedContext;
+  final List<JsonMap?> receivedContexts = <JsonMap?>[];
 
   @override
   Future<ChatAnswer> send(
     List<ChatTurn> messages, {
     JsonMap? docContext,
   }) async {
-    receivedContext = docContext;
+    receivedContexts.add(docContext);
     return const ChatAnswer(
       outOfScope: false,
       category: 'perjanjian',
@@ -134,15 +135,109 @@ void main() {
       'Apa yang perlu saya periksa?',
       docContext: <String, dynamic>{
         'title': 'Contoh perjanjian',
-        'summary': 'Ada satu bagian yang perlu diperiksa.',
+        'category': 'Perjanjian',
+        'findings': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'title': 'Ada bagian yang perlu diperiksa',
+            'explanation': 'Biaya tambahan perlu diperjelas.',
+          },
+        ],
       },
     );
-    expect(repository.receivedContext?['title'], 'Contoh perjanjian');
-    expect(
-      repository.receivedContext?['summary'],
-      'Ada satu bagian yang perlu diperiksa.',
-    );
+    expect(repository.receivedContexts.last?['title'], 'Contoh perjanjian');
+    expect(repository.receivedContexts.last?['category'], 'Perjanjian');
     await database.close();
+  });
+
+  test(
+    'sesi dokumen dipakai ulang, konteks persisten, dan terkirim tiap request',
+    () async {
+      final database = LetterDatabase.forTesting(NativeDatabase.memory());
+      final repository = _DocumentContextChatRepository();
+      final context = buildDocumentChatContext(
+        title: 'Surat Perjanjian',
+        category: 'Utang dan Pinjaman',
+        counts: const <String, int>{'danger': 1, 'warning': 2, 'safe': 3},
+        findings: const <JsonMap>[
+          <String, dynamic>{
+            'title': 'Biaya tambahan perlu diperiksa',
+            'explanation': 'Ada biaya jika pembayaran terlambat.',
+            'regulationId': 'reg-draft-01',
+            'clauseQuote': 'RAHASIA - kutipan mentah',
+          },
+        ],
+      );
+      final aiContext = aiDocumentContext(context);
+      expect(aiContext, isNot(contains('counts')));
+      expect(jsonEncode(aiContext), isNot(contains('clauseQuote')));
+
+      final notifier = ChatNotifier(repository: repository, database: database);
+      await notifier.openDocumentConversation(
+        documentId: 'scan-1',
+        documentContext: context,
+      );
+      final firstSessionId = notifier.activeSessionId;
+      expect(firstSessionId, isNotNull);
+      expect(
+        repository.receivedContexts,
+        isEmpty,
+        reason: 'membuka chat tidak memanggil AI',
+      );
+      await notifier.send('Apa risiko terbesar?');
+      await notifier.send('Apa langkah aman?');
+      expect(repository.receivedContexts, hasLength(2));
+      expect(repository.receivedContexts[0], aiContext);
+      expect(repository.receivedContexts[1], aiContext);
+
+      final restored = ChatNotifier(repository: repository, database: database);
+      await restored.openDocumentConversation(documentId: 'scan-1');
+      expect(restored.activeSessionId, firstSessionId);
+      expect(restored.entries, hasLength(4));
+      expect(restored.displayDocumentContext?['title'], 'Surat Perjanjian');
+      expect(restored.documentContext, aiContext);
+      expect(repository.receivedContexts, hasLength(2));
+
+      await restored.startNewDocumentConversation();
+      final secondSessionId = restored.activeSessionId;
+      expect(secondSessionId, isNot(firstSessionId));
+      expect(restored.entries, isEmpty);
+      final reopened = ChatNotifier(repository: repository, database: database);
+      await reopened.openDocumentConversation(documentId: 'scan-1');
+      expect(reopened.activeSessionId, secondSessionId);
+      expect(reopened.documentContext, aiContext);
+
+      await reopened.detachDocumentContext();
+      expect(reopened.documentContext, isNull);
+      await reopened.send('Apa arti penjelasan terakhir?');
+      expect(repository.receivedContexts.last, isNull);
+      final activeSession = await database.loadChatSession(secondSessionId!);
+      expect(activeSession?['contextJson'], isNull);
+
+      reopened.dispose();
+      restored.dispose();
+      notifier.dispose();
+      await database.close();
+    },
+  );
+
+  test('konteks analisis menghapus field identitas yang dikenali', () {
+    final context = buildDocumentChatContext(
+      title: 'Nama: Siti Rahmawati; Alamat: Jalan Mawar No. 8',
+      category: 'Perjanjian',
+      counts: const <String, int>{},
+      findings: const <JsonMap>[
+        <String, dynamic>{
+          'title': 'Telepon: 081234567890',
+          'explanation': 'Atas nama Siti Rahmawati, Email: warga@example.test',
+        },
+      ],
+    );
+    final encoded = jsonEncode(aiDocumentContext(context));
+    expect(encoded, isNot(contains('Siti Rahmawati')));
+    expect(encoded, isNot(contains('081234567890')));
+    expect(encoded, isNot(contains('warga@example.test')));
+    expect(encoded, isNot(contains('Jalan Mawar')));
+    expect(encoded, isNot(contains('Atas nama Siti Rahmawati')));
   });
 
   test(

@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/theme/colors.dart';
 import '../../../core/widgets/pranata_app_bar.dart';
+import '../../chat/domain/document_chat_context.dart';
 import '../../../features/auth/presentation/auth_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/document_analysis.dart';
@@ -1075,19 +1076,26 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
 
   void _openAssistant(ScannedDocumentRecord record) {
     final analysis = record.analysis;
-    final summary = <String>[
-      'Kategori: ${analysis.category}',
-      'Judul: ${analysis.title}',
-      ...analysis.keyPoints.map((point) => '${point.title}: ${point.body}'),
-      ...analysis.findings.map(
-        (finding) => '${finding.title}: ${finding.explanation}',
-      ),
-    ].join('\n');
+    final documentContext = buildDocumentChatContext(
+      title: analysis.title,
+      category: analysis.category,
+      counts: analysis.indicatorSummary,
+      findings: analysis.findings
+          .map(
+            (finding) => <String, dynamic>{
+              'title': finding.title,
+              'explanation': finding.explanation,
+              if (finding.regulationId != null)
+                'regulationId': finding.regulationId,
+            },
+          )
+          .toList(growable: false),
+    );
     context.go(
       '/chat?context=doc:${Uri.encodeQueryComponent(record.id)}',
       extra: <String, dynamic>{
-        'title': analysis.title,
-        'summary': summary.substring(0, summary.length.clamp(0, 4000).toInt()),
+        'documentId': record.id,
+        'documentContext': documentContext,
       },
     );
   }

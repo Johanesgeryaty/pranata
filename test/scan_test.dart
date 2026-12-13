@@ -6,10 +6,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pranata/features/letters/data/letter_database.dart';
 import 'package:pranata/features/scan/data/document_repository.dart';
-import 'package:pranata/features/scan/domain/document_analysis.dart';
+import 'package:pranata/features/scan/domain/document_analysis.dart'
+    hide JsonMap;
 import 'package:pranata/features/scan/presentation/document_scan_controller.dart';
 import 'package:pranata/features/scan/presentation/scan_screen.dart';
+import 'package:pranata/features/chat/domain/chat_answer.dart';
+import 'package:pranata/features/chat/domain/chat_repository.dart';
+import 'package:pranata/features/chat/presentation/chat_notifier.dart';
 import 'package:pranata/l10n/app_localizations.dart';
+import 'package:pranata/app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 DocumentAnalysis _analysis({
   String documentType = 'lainnya',
@@ -43,6 +49,32 @@ DocumentAnalysis _analysis({
   'needsLawyer': true,
   'disclaimer': 'Analisis otomatis; bukan nasihat hukum.',
 });
+
+class _TrackingChatRepository implements ChatRepository {
+  int calls = 0;
+  final List<JsonMap?> contexts = <JsonMap?>[];
+
+  @override
+  Future<ChatAnswer> send(
+    List<ChatTurn> messages, {
+    JsonMap? docContext,
+  }) async {
+    calls++;
+    contexts.add(docContext);
+    return const ChatAnswer(
+      outOfScope: false,
+      category: 'perjanjian',
+      sessionTitle: 'Dokumen',
+      empathy: 'Saya memahami pertanyaan Anda.',
+      clarifyingQuestions: <String>[],
+      steps: <ChatStep>[],
+      followUps: <String>[],
+      sources: <ChatSource>[],
+      confidence: 'medium',
+      disclaimer: 'Informasi awal.',
+    );
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -148,4 +180,67 @@ void main() {
       );
     },
   );
+
+  testWidgets('tombol Cek Surat membuka chat berkonteks tanpa kirim otomatis', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(600, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({
+      'onboarding_done': true,
+      'mock_session_email': 'scan-chat@example.com',
+      'mock_session_name': 'Warga Demo',
+      'mock_session_remember': true,
+    });
+    final database = LetterDatabase.forTesting(NativeDatabase.memory());
+    final result = _analysis();
+    await database.saveScannedDocument(
+      id: 'scan-chat-doc',
+      sourceType: 'pdf',
+      category: result.category,
+      title: result.title,
+      analysis: result.toJson(),
+    );
+    final chatRepository = _TrackingChatRepository();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          letterDatabaseProvider.overrideWith((ref) {
+            ref.onDispose(database.close);
+            return database;
+          }),
+          documentRepositoryProvider.overrideWithValue(
+            MockDocumentRepository(delay: Duration.zero, result: result),
+          ),
+          chatRepositoryProvider.overrideWithValue(chatRepository),
+        ],
+        child: const PranataApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cek Surat').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.text('Tanya Asisten AI Mengenai Surat Ini'),
+    );
+    await tester.tap(find.text('Tanya Asisten AI Mengenai Surat Ini'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hasil pemeriksaan contoh'), findsOneWidget);
+    expect(find.text('Contoh dokumen'), findsOneWidget);
+    expect(find.text('🔴 1'), findsOneWidget);
+    expect(find.text('🟡 1'), findsOneWidget);
+    expect(find.text('🔵 0'), findsOneWidget);
+    expect(find.text('Apa risiko terbesar di surat ini?'), findsOneWidget);
+    expect(find.text('Percakapan baru'), findsOneWidget);
+    expect(chatRepository.calls, 0);
+
+    await tester.tap(find.byTooltip('Lepas konteks dokumen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Apa risiko terbesar di surat ini?'), findsNothing);
+    expect(find.text('Percakapan baru'), findsNothing);
+    expect(chatRepository.calls, 0);
+  });
 }

@@ -799,6 +799,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatDocumentContextFallback => 'Dokumen yang diperiksa';
 
   @override
+  String get chatRemoveDocumentContext => 'Lepas konteks dokumen';
+
+  @override
+  String get chatNewDocumentConversation => 'Percakapan baru';
+
+  @override
+  String get chatDocumentQuestionRisk => 'Apa risiko terbesar di surat ini?';
+
+  @override
+  String get chatDocumentQuestionAction => 'Apa yang sebaiknya saya lakukan?';
+
+  @override
+  String get chatDocumentQuestionExplain =>
+      'Jelaskan bagian yang perlu diperhatikan';
+
+  @override
   String get chatHistoryFailure => 'Riwayat percakapan belum dapat dimuat.';
 
   @override

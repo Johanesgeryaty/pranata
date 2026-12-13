@@ -1,0 +1,11 @@
+{
+  "title": "Surat Perjanjian Pinjaman",
+  "category": "Pinjaman dan Utang",
+  "findings": [
+    {
+      "title": "Biaya keterlambatan perlu diperiksa",
+      "explanation": "Surat mencantumkan biaya tambahan jika pembayaran terlambat.",
+      "regulationId": "reg-draft-001"
+    }
+  ]
+}

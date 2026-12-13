@@ -137,10 +137,12 @@ Urutan dari atas:
 
 **Disclaimer (tambahan wajib, tidak ada di tangkapan layar):** tiap kartu jawaban AI memuat disclaimer pendek baku (`SAFETY_AND_LEGAL.md` §2) sebagai teks kecil abu di bawah baris umpan balik — selaras gaya, tidak mengubah susunan lain.
 **Catatan implementasi:** pada tangkapan layar, input dan catatan berada di akhir konten. Implementasi boleh **mem-pin input di atas bottom nav** (perilaku chat standar) dengan tampilan sama; catatan transparansi tetap di akhir daftar pesan/di bawah input.
+**Konteks dokumen:** bila chat dibuka dari Cek Surat, tampilkan kartu di bawah PersonaHeader berisi judul dokumen, kategori, dan jumlah temuan merah/kuning/biru (ikon + angka/label), tombol ✕ untuk melepas konteks, lalu 2–3 chip pertanyaan awal khusus dokumen. Chip hanya memanggil AI jika dipilih; chat tidak mengirim pertanyaan otomatis. Sediakan aksi **"Percakapan baru"**. Sesi dan konteks disimpan bersama di Drift per akun; membuka dokumen yang sama membuka sesi terbaru untuk dokumen itu. `docContext` terstruktur dikirim setiap request selama aktif, tanpa isi mentah/foto atau identitas pengguna.
 **Perilaku:**
 - Kirim → bubble pengguna muncul → indikator mengetik → render `ChatAnswer` (JSON terstruktur, lihat `AI_PROMPTS.md` §3) ke komponen di atas.
 - Meta pengguna "Terbaca" muncul setelah server menerima; meta AI "Dihitung otomatis" (label tetap).
 - Riwayat sesi disimpan lokal; maks 12 pesan terakhir dikirim sebagai konteks.
+- Sesi dokumen memakai ID tetap per dokumen dan menyimpan konteks bersama sesi di Drift terpisah per akun. **Percakapan baru** membuat sesi lain untuk dokumen yang sama; membuka dokumen kembali memilih sesi terbaru. Setiap permintaan `chat` mengirim konteks ringkas aktif (judul, kategori, temuan, dan id regulasi bila ada), tanpa teks/foto mentah atau nama, nomor telepon, dan alamat pengguna. Melepas konteks memperbarui sesi lokal sehingga request berikutnya tidak menyertakan `docContext`.
 - "Buat Surat Bipartit Sekarang" → `/letters` tipe `bipartite_invitation` dengan `prefill` (mis. nama perusahaan bila disebut). Data awal dikirim sebagai route extra agar isi cerita tidak perlu masuk ke URL; deep link lama dengan `prefill` JSON tetap didukung.
 - Di luar lingkup / darurat → balasan khusus (lihat AI_PROMPTS).
 **State:** kosong (sapaan + 3–4 contoh pertanyaan — *belum didesain, buat sederhana & minta persetujuan*), mengetik, error + coba lagi, offline, kuota harian habis.
@@ -175,6 +177,8 @@ Satu layar scroll; **hasil analisis tampil inline** di bawah "Dokumen Terakhir D
 7. **Disclaimer (tambahan wajib, tidak ada di tangkapan layar):** di akhir kartu hasil, teks kecil abu disclaimer pendek baku (`SAFETY_AND_LEGAL.md` §2).
 
 **Alur teknis:** pilih sumber → validasi (jpg/png/pdf, ukuran) → kompres → kirim ke Edge Function → OCR → analisis (JSON) → simpan lokal → kartu hasil tampil. Detail di `ARCHITECTURE.md` & `AI_PROMPTS.md` §4.
+Kartu konteks dokumen berada di bawah PersonaHeader pada Tanya AI: judul dokumen, kategori, jumlah temuan merah/kuning/biru dengan ikon dan label, serta tombol ✕ untuk melepas konteks. Tampilkan 2–3 chip pertanyaan awal khusus dokumen (misalnya "Apa risiko terbesar di surat ini?" dan "Apa yang sebaiknya saya lakukan?"). Membuka chat tidak memanggil AI otomatis. Tombol **"Tanya Asisten AI Mengenai Surat Ini"** membuka `/chat?context=doc:<id>` dan meneruskan ID serta ringkasan analisis terstruktur lewat route extra.
+
 **Peringatan konten (jangan ditiru mentah dari mockup):**
 - Angka 1,2% vs 0,3%/hari, pernyataan "tindak pidana perampasan", dan "terdaftar resmi" hanyalah **contoh**. AI tidak dapat memverifikasi izin OJK dari selembar surat; kartu biru "aman" hanya boleh muncul bila dokumen memuat bukti (mis. nomor izin) **dan** dengan saran "cek di situs resmi OJK". Lihat `SAFETY_AND_LEGAL.md` §5.
 **State:** izin kamera ditolak, gambar buram/gelap, OCR kosong, bukan dokumen hukum, file terlalu besar, timeout, offline, kuota harian habis, daftar "Dokumen Terakhir" kosong (*belum didesain*).

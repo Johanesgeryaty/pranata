@@ -1516,6 +1516,36 @@ abstract class AppLocalizations {
   /// **'Dokumen yang diperiksa'**
   String get chatDocumentContextFallback;
 
+  /// No description provided for @chatRemoveDocumentContext.
+  ///
+  /// In id, this message translates to:
+  /// **'Lepas konteks dokumen'**
+  String get chatRemoveDocumentContext;
+
+  /// No description provided for @chatNewDocumentConversation.
+  ///
+  /// In id, this message translates to:
+  /// **'Percakapan baru'**
+  String get chatNewDocumentConversation;
+
+  /// No description provided for @chatDocumentQuestionRisk.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa risiko terbesar di surat ini?'**
+  String get chatDocumentQuestionRisk;
+
+  /// No description provided for @chatDocumentQuestionAction.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa yang sebaiknya saya lakukan?'**
+  String get chatDocumentQuestionAction;
+
+  /// No description provided for @chatDocumentQuestionExplain.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelaskan bagian yang perlu diperhatikan'**
+  String get chatDocumentQuestionExplain;
+
   /// No description provided for @chatHistoryFailure.
   ///
   /// In id, this message translates to:

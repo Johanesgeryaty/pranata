@@ -92,9 +92,20 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
                 path: '/chat',
                 builder: (BuildContext context, GoRouterState state) {
                   final extra = state.extra;
+                  final documentRoute =
+                      state.uri.queryParameters['context'] ?? '';
+                  final documentId = extra is Map<String, dynamic>
+                      ? extra['documentId'] as String?
+                      : null;
                   return ChatScreen(
+                    documentId:
+                        documentId ??
+                        (documentRoute.startsWith('doc:')
+                            ? documentRoute.substring(4)
+                            : null),
+                    sessionId: state.uri.queryParameters['session'],
                     documentContext: extra is Map<String, dynamic>
-                        ? extra
+                        ? extra['documentContext'] as Map<String, dynamic>?
                         : null,
                   );
                 },

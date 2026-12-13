@@ -78,6 +78,7 @@ final class DocumentFinding {
     required this.explanation,
     this.legalBasis,
     this.recommendation,
+    this.regulationId,
   });
 
   final String level;
@@ -86,6 +87,7 @@ final class DocumentFinding {
   final String explanation;
   final String? legalBasis;
   final String? recommendation;
+  final String? regulationId;
 
   factory DocumentFinding.fromJson(JsonMap json) => DocumentFinding(
     level: _string(json['level'], 'warning'),
@@ -98,6 +100,9 @@ final class DocumentFinding {
     recommendation: json['recommendation'] is String
         ? json['recommendation'] as String
         : null,
+    regulationId: json['regulationId'] is String
+        ? json['regulationId'] as String
+        : null,
   );
 
   JsonMap toJson() => <String, dynamic>{
@@ -107,6 +112,7 @@ final class DocumentFinding {
     'explanation': explanation,
     if (legalBasis != null) 'legalBasis': legalBasis,
     if (recommendation != null) 'recommendation': recommendation,
+    if (regulationId != null) 'regulationId': regulationId,
   };
 }
 

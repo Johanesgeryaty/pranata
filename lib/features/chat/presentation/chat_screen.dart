@@ -13,8 +13,15 @@ import 'chat_notifier.dart';
 import 'chat_widgets.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key, this.documentContext});
+  const ChatScreen({
+    super.key,
+    this.documentId,
+    this.sessionId,
+    this.documentContext,
+  });
 
+  final String? documentId;
+  final String? sessionId;
   final Map<String, dynamic>? documentContext;
 
   @override
@@ -26,6 +33,44 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   final ScrollController _scroll = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    _scheduleOpenConversation();
+  }
+
+  @override
+  void didUpdateWidget(covariant ChatScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.documentId != widget.documentId ||
+        oldWidget.sessionId != widget.sessionId ||
+        !identical(oldWidget.documentContext, widget.documentContext)) {
+      _scheduleOpenConversation();
+    }
+  }
+
+  void _scheduleOpenConversation() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _openConversation();
+    });
+  }
+
+  void _openConversation() {
+    final notifier = ref.read(chatNotifierProvider);
+    if (widget.documentId case final documentId?) {
+      unawaited(
+        notifier.openDocumentConversation(
+          documentId: documentId,
+          documentContext: widget.documentContext,
+        ),
+      );
+    } else if (widget.sessionId case final sessionId?) {
+      unawaited(notifier.openSession(sessionId));
+    } else {
+      unawaited(notifier.loadHistory());
+    }
+  }
+
+  @override
   void dispose() {
     _input.dispose();
     _scroll.dispose();
@@ -35,11 +80,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   void _send(String value) {
     if (value.trim().isEmpty) return;
     _input.clear();
-    unawaited(
-      ref
-          .read(chatNotifierProvider)
-          .send(value, docContext: widget.documentContext),
-    );
+    unawaited(ref.read(chatNotifierProvider).send(value));
   }
 
   void _scrollToLatest() {
@@ -72,6 +113,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       }
     });
     final entries = notifier.entries;
+    final displayDocumentContext = notifier.displayDocumentContext;
     ChatAnswer? latestAnswer;
     for (final entry in entries.reversed) {
       if (entry.answer != null) {
@@ -96,8 +138,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
                 children: <Widget>[
                   const PersonaHeader(),
-                  if (widget.documentContext case final document?)
-                    _documentContextCard(document),
+                  if (displayDocumentContext case final document?) ...<Widget>[
+                    _documentContextCard(document, notifier),
+                    if (entries.isEmpty && !notifier.isLoading)
+                      _documentQuestionChips(_send),
+                  ],
                   const SizedBox(height: 20),
                   Center(
                     child: Container(
@@ -169,41 +214,135 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     );
   }
 
-  Widget _documentContextCard(Map<String, dynamic> document) => Container(
+  Widget _documentContextCard(
+    Map<String, dynamic> document,
+    ChatNotifier notifier,
+  ) => Container(
     margin: const EdgeInsets.only(top: 12),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
       color: PranataColors.surfaceTint2,
       borderRadius: BorderRadius.circular(14),
     ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        const Icon(Icons.description_outlined, color: PranataColors.primary),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                document['title'] is String
-                    ? document['title'] as String
-                    : AppLocalizations.of(context).chatDocumentContextFallback,
-                style: const TextStyle(fontWeight: FontWeight.w700),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const Icon(
+              Icons.description_outlined,
+              color: PranataColors.primary,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    document['title'] is String
+                        ? document['title'] as String
+                        : AppLocalizations.of(context)
+                              .chatDocumentContextFallback,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  if (document['category'] is String)
+                    Text(
+                      document['category'] as String,
+                      style: const TextStyle(
+                        color: PranataColors.textSecondary,
+                      ),
+                    ),
+                ],
               ),
-              if (document['summary'] is String)
-                Text(
-                  document['summary'] as String,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: PranataColors.textSecondary),
-                ),
-            ],
+            ),
+            IconButton(
+              tooltip: AppLocalizations.of(context).chatRemoveDocumentContext,
+              onPressed: () async {
+                await notifier.detachDocumentContext();
+                final id = notifier.activeSessionId;
+                if (mounted && id != null) {
+                  context.go('/chat?session=${Uri.encodeQueryComponent(id)}');
+                }
+              },
+              icon: const Icon(Icons.close),
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        _documentCounts(document['counts']),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: () => unawaited(notifier.startNewDocumentConversation()),
+            icon: const Icon(Icons.add_comment_outlined),
+            label: Text(
+              AppLocalizations.of(context).chatNewDocumentConversation,
+            ),
+            style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
           ),
         ),
       ],
     ),
   );
+
+  Widget _documentCounts(Object? rawCounts) {
+    final counts = rawCounts is Map<String, dynamic>
+        ? rawCounts
+        : const <String, dynamic>{};
+    Widget item(String emoji, String label, String key, Color color) =>
+        Semantics(
+          label: '$label: ${counts[key] ?? 0}',
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Icon(Icons.circle, size: 10, color: color),
+              const SizedBox(width: 5),
+              Text('$emoji ${counts[key] ?? 0}'),
+            ],
+          ),
+        );
+    return Wrap(
+      spacing: 16,
+      runSpacing: 8,
+      children: <Widget>[
+        item('🔴', 'Merah', 'danger', PranataColors.danger),
+        item('🟡', 'Kuning', 'warning', PranataColors.caution),
+        item('🔵', 'Biru', 'safe', PranataColors.primary),
+      ],
+    );
+  }
+
+  Widget _documentQuestionChips(ValueChanged<String> onQuestion) {
+    final strings = AppLocalizations.of(context);
+    final questions = <String>[
+      strings.chatDocumentQuestionRisk,
+      strings.chatDocumentQuestionAction,
+      strings.chatDocumentQuestionExplain,
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: questions
+            .map(
+              (question) => ActionChip(
+                label: Text(question),
+                onPressed: () => onQuestion(question),
+                backgroundColor: PranataColors.safeContainer,
+                labelStyle: const TextStyle(
+                  color: PranataColors.textPrimary,
+                  fontWeight: FontWeight.w600,
+                ),
+                side: BorderSide.none,
+              ),
+            )
+            .toList(growable: false),
+      ),
+    );
+  }
 
   String _failureMessage(AppLocalizations strings, AppFailureType type) =>
       switch (type) {

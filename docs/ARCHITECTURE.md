@@ -143,7 +143,9 @@ pranata/
 
 | Function | Input (JSON) | Output |
 |---|---|---|
-| `chat` | `{messages:[{role,text}], docContext?:{title,summary}}` | `ChatAnswer` (AI_PROMPTS §3) |
+| `chat` | `{messages:[{role,text}], docContext?:{title,category,findings:[{title,explanation,regulationId?}]}}` | `ChatAnswer` (AI_PROMPTS §3) |
+
+`docContext` divalidasi dengan batas panjang per field dan jumlah temuan. Isinya ringkasan analisis saja, tidak pernah teks/foto dokumen atau nama, nomor telepon, dan alamat pengguna. App mengirimnya pada setiap request selama konteks percakapan aktif; Edge Function menyisipkannya ke masukan sebagai data dokumen tidak tepercaya, bukan instruksi. Sesi dan konteks dokumen disimpan bersama di Drift lokal per akun. Sesi awal dipilih berdasarkan ID dokumen; **Percakapan baru** membuat sesi baru untuk dokumen yang sama.
 | `analyze-document` | `{fileBase64, mimeType: image/jpeg|image/png|application/pdf, hint?}` | `DocumentAnalysis` (AI_PROMPTS §4) |
 | `polish-letter` | `{letterType, facts, rawStory}` | `{polishedStory, economicStatusSuggestion?, missingInfo[]}` |
 | `delete-account` | — (identitas dari JWT) | `{ok:true}` — menghapus pengguna via `auth.admin.deleteUser` (service role, hanya di function) |
@@ -215,7 +217,7 @@ Antarmuka: `OcrProvider { Future<OcrResult> extract(bytes, mime) }` (tetap plugg
 ## 7. Model data (domain)
 
 ```dart
-ChatSession { id, title, category, createdAt, updatedAt }
+ChatSession { id, title, category, documentId?, documentContextJson?, createdAt, updatedAt }
 ChatMessage { id, sessionId, role(user|ai), text, structured(ChatAnswer?), createdAt, feedback(up|down|null) }
 ChatAnswer  { outOfScope, category, sessionTitle, empathy, clarifyingQuestions[], steps[{title, body, legalBasis?}],
               letterOffer?{type,label,prefill}, followUps[], sources[], confidence, referral?, disclaimer }

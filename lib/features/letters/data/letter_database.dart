@@ -33,6 +33,18 @@ class LocalChatEntries extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
 
+class LocalChatSessions extends Table {
+  TextColumn get id => text()();
+  TextColumn get documentId => text().nullable()();
+  TextColumn get contextJson => text().nullable()();
+  TextColumn get title => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
 class LocalScannedDocuments extends Table {
   TextColumn get id => text()();
   TextColumn get sourceType => text()();
@@ -46,7 +58,12 @@ class LocalScannedDocuments extends Table {
 }
 
 @DriftDatabase(
-  tables: <Type>[LetterDrafts, LocalChatEntries, LocalScannedDocuments],
+  tables: <Type>[
+    LetterDrafts,
+    LocalChatEntries,
+    LocalScannedDocuments,
+    LocalChatSessions,
+  ],
 )
 class LetterDatabase extends _$LetterDatabase {
   LetterDatabase({String name = 'pranata_letters'})
@@ -65,7 +82,7 @@ class LetterDatabase extends _$LetterDatabase {
   LetterDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -73,6 +90,7 @@ class LetterDatabase extends _$LetterDatabase {
     onUpgrade: (Migrator migrator, int from, int to) async {
       if (from < 2) await migrator.createTable(localChatEntries);
       if (from < 3) await migrator.createTable(localScannedDocuments);
+      if (from < 4) await migrator.createTable(localChatSessions);
     },
   );
 
@@ -135,15 +153,87 @@ class LetterDatabase extends _$LetterDatabase {
     await (delete(letterDrafts)..where((row) => row.id.equals('current'))).go();
   }
 
-  Future<List<LocalChatEntry>> loadChatHistory({int limit = 100}) async {
-    final rows =
-        await (select(localChatEntries)
-              ..orderBy(<OrderingTerm Function($LocalChatEntriesTable)>[
-                (table) => OrderingTerm.desc(table.createdAt),
-              ])
-              ..limit(limit))
-            .get();
+  Future<List<LocalChatEntry>> loadChatHistory({
+    String? sessionId,
+    int limit = 100,
+  }) async {
+    final query = select(localChatEntries)
+      ..orderBy(<OrderingTerm Function($LocalChatEntriesTable)>[
+        (table) => OrderingTerm.desc(table.createdAt),
+      ])
+      ..limit(limit);
+    if (sessionId != null) {
+      query.where((row) => row.sessionId.equals(sessionId));
+    }
+    final rows = await query.get();
     return rows.reversed.toList(growable: false);
+  }
+
+  Future<Map<String, dynamic>?> loadChatSession(String id) async {
+    final row = await (select(
+      localChatSessions,
+    )..where((session) => session.id.equals(id))).getSingleOrNull();
+    return row == null ? null : _chatSessionMap(row);
+  }
+
+  Future<Map<String, dynamic>?> loadLatestDocumentChatSession(
+    String documentId,
+  ) async {
+    final row =
+        await (select(localChatSessions)
+              ..where((session) => session.documentId.equals(documentId))
+              ..orderBy(<OrderingTerm Function($LocalChatSessionsTable)>[
+                (session) => OrderingTerm.desc(session.updatedAt),
+                (session) => OrderingTerm.desc(session.id),
+              ])
+              ..limit(1))
+            .getSingleOrNull();
+    return row == null ? null : _chatSessionMap(row);
+  }
+
+  Map<String, dynamic> _chatSessionMap(LocalChatSession row) =>
+      <String, dynamic>{
+        'id': row.id,
+        'documentId': row.documentId,
+        'contextJson': row.contextJson,
+        'title': row.title,
+        'createdAt': row.createdAt,
+        'updatedAt': row.updatedAt,
+      };
+
+  Future<void> saveChatSession({
+    required String id,
+    required String title,
+    String? documentId,
+    String? contextJson,
+    DateTime? createdAt,
+  }) async {
+    final now = DateTime.now();
+    await into(localChatSessions).insertOnConflictUpdate(
+      LocalChatSessionsCompanion.insert(
+        id: id,
+        documentId: Value<String?>(documentId),
+        contextJson: Value<String?>(contextJson),
+        title: title,
+        createdAt: createdAt ?? now,
+        updatedAt: now,
+      ),
+    );
+  }
+
+  Future<void> updateChatSessionContext(String id, String? contextJson) async {
+    await (update(localChatSessions)..where((row) => row.id.equals(id))).write(
+      LocalChatSessionsCompanion(
+        contextJson: Value<String?>(contextJson),
+        updatedAt: Value<DateTime>(DateTime.now()),
+      ),
+    );
+  }
+
+  Future<void> touchChatSession(String id) async {
+    await (update(localChatSessions)..where((row) => row.id.equals(id))).write(
+      LocalChatSessionsCompanion(updatedAt: Value<DateTime>(DateTime.now())),
+    );
   }
 
   Future<void> saveChatEntry({
