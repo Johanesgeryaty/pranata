@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:printing/printing.dart';
 
 import '../../../core/theme/colors.dart';
 import '../../../core/theme/typography.dart';
@@ -12,6 +12,7 @@ import '../../../core/widgets/pranata_app_bar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/letter_database.dart';
 import '../data/letter_pdf_generator.dart';
+import '../data/letter_pdf_output.dart';
 import '../data/letter_prefill.dart';
 
 final class _LetterType {
@@ -94,6 +95,9 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
   bool _saving = false;
   bool _loadingPdf = false;
   bool _prefillApplied = false;
+  bool _suppressSave = false;
+  bool? _downloadSucceeded;
+  Future<void>? _pendingSave;
 
   @override
   void initState() {
@@ -121,6 +125,9 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.initialType == widget.initialType &&
         identical(oldWidget.initialPrefill, widget.initialPrefill)) {
+      return;
+    }
+    if (widget.initialType == null && widget.initialPrefill == null) {
       return;
     }
     final requestedType = widget.initialType;
@@ -284,8 +291,17 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
   }
 
   void _queueSave() {
+    if (_suppressSave) return;
     _saveTimer?.cancel();
-    _saveTimer = Timer(const Duration(milliseconds: 300), _saveDraft);
+    _saveTimer = Timer(const Duration(milliseconds: 300), () {
+      final operation = _saveDraft();
+      _pendingSave = operation;
+      unawaited(
+        operation.whenComplete(() {
+          if (identical(_pendingSave, operation)) _pendingSave = null;
+        }),
+      );
+    });
     if (mounted) setState(() {});
   }
 
@@ -1349,7 +1365,7 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
       _preview(s, _editDraft.text.isEmpty ? _draftText : _editDraft.text),
       const SizedBox(height: 16),
       FilledButton.icon(
-        onPressed: _loadingPdf ? null : () => _makePdf(s),
+        onPressed: _loadingPdf ? null : () => _makePdf(s, print: false),
         icon: _loadingPdf
             ? const SizedBox.square(
                 dimension: 18,
@@ -1367,11 +1383,53 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
       ),
       const SizedBox(height: 10),
       OutlinedButton.icon(
-        onPressed: _loadingPdf ? null : () => _makePdf(s),
+        onPressed: _loadingPdf ? null : () => _makePdf(s, print: true),
         icon: const Icon(Icons.print_outlined),
         label: Text(s.letterPrint),
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
       ),
+      if (_downloadSucceeded != null) ...<Widget>[
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: PranataColors.safeContainer,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  const Icon(Icons.check_circle, color: PranataColors.primary),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      _downloadSucceeded!
+                          ? s.letterDownloadSuccess
+                          : s.letterPrintSuccess,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: PranataColors.textPrimary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: () => _finishLetter(openHome: true),
+                child: Text(s.letterFinish),
+              ),
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: () => _finishLetter(openHome: false),
+                child: Text(s.letterCreateAgain),
+              ),
+            ],
+          ),
+        ),
+      ],
     ],
   );
 
@@ -1438,7 +1496,7 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
     ],
   );
 
-  Future<void> _makePdf(AppLocalizations s) async {
+  Future<void> _makePdf(AppLocalizations s, {required bool print}) async {
     setState(() => _loadingPdf = true);
     try {
       final content = _editDraft.text.isEmpty ? _draftText : _editDraft.text;
@@ -1449,14 +1507,60 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
             disclaimer: s.letterDisclaimer,
           )
           .timeout(const Duration(seconds: 30));
-      await Printing.layoutPdf(
-        onLayout: (_) => bytes,
-        name: 'draf-pranata.pdf',
+      final output = ref.read(letterPdfOutputProvider);
+      final succeeded = await output(
+        bytes,
+        print: print,
       ).timeout(const Duration(seconds: 30));
+      if (!mounted) return;
+      if (succeeded) {
+        setState(() => _downloadSucceeded = !print);
+      } else {
+        _show(print ? s.letterPrintCancelled : s.letterPdfOutputError);
+      }
     } catch (_) {
-      if (mounted) _showRetry(s.letterPdfError, () => _makePdf(s));
+      if (mounted) {
+        _showRetry(
+          print ? s.letterPrintError : s.letterPdfOutputError,
+          () => _makePdf(s, print: print),
+        );
+      }
     } finally {
       if (mounted) setState(() => _loadingPdf = false);
     }
+  }
+
+  Future<void> _finishLetter({required bool openHome}) async {
+    _saveTimer?.cancel();
+    _suppressSave = true;
+    final pendingSave = _pendingSave;
+    if (pendingSave != null) await pendingSave;
+    try {
+      await _database.deleteCurrentDraft().timeout(const Duration(seconds: 15));
+    } catch (_) {
+      _suppressSave = false;
+      if (mounted) {
+        _showRetry(_s.letterSaveError, () => _finishLetter(openHome: openHome));
+      }
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _typeId = _types.first.id;
+      _step = 1;
+      _sktm = 'yes';
+      _downloadSucceeded = null;
+      _prefillApplied = true;
+      _name.clear();
+      _phone.clear();
+      _story.clear();
+      _city.clear();
+      _editDraft.clear();
+      for (final controller in _custom.values) {
+        controller.clear();
+      }
+    });
+    _scrollToTopAfterLayout();
+    context.go(openHome ? '/home' : '/letters');
   }
 }

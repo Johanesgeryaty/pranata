@@ -25,6 +25,7 @@ Sejak putaran 5 (rancangan diperbaiki), tangkapan `app/` sudah sesuai keputusan;
 | K16 | Sumber utama `regulations.json` di `supabase/functions/_shared/legal/`; app memakai salinan hasil sync. |
 | K17 | **Surat Bipartit menjadi kartu kelima** di daftar "Pilih Jenis Surat", setelah Surat Kuasa Dokumen Keluarga. Tangkapan `04-buat-surat-full.png` menampilkan 4 kartu, sedangkan aplikasi kini punya 5; kedua jalur (pilih kartu langsung dan tawaran Tanya AI dengan `prefill`) didukung. |
 | K18 | **Surat Undangan Perundingan (Bipartit) bersifat umum** untuk mengajak pihak lain berunding (termasuk perusahaan, pemilik tanah, atau pihak berselisih). Form meminta nama pihak yang diundang (wajib), jabatan/hubungan (opsional), usulan waktu/tempat, dan pokok bahasan; tawaran AI untuk PHK mengisi awal “Pimpinan perusahaan” yang tetap bisa diedit. Prompt AI yang telah ter-deploy masih perlu ditinjau agar aturan tawarannya mencakup perselisihan yang masih bisa dirundingkan; jangan ubah fungsi/deploy sebelum ditinjau. |
+| K19 | Akhir alur Buat Surat dikendalikan pengguna: setelah unduhan sukses atau cetak sukses, pengguna memilih **Selesai** atau **Buat Surat Lagi**. Kedua pilihan menghapus draf aktif dan membersihkan form/prefill; Selesai membuka Beranda. Batal atau kegagalan tidak menghapus draf dan tidak memicu reset otomatis. |
 
 ## B. Tangkapan layar yang berbeda dari keputusan
 

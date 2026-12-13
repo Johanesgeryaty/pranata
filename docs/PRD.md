@@ -102,6 +102,7 @@ Prinsip dari persona: **bahasa awam, langkah konkret, tidak menakut-nakuti, tida
 - US4.3: Saya menjawab status SKTM (Sudah Punya / Belum Punya-Baru Mau Buat / Bantu Saya Buat Surat Pengantar RT/RW) dan melihat "Panduan Mengurus SKTM di Kelurahan" (3 langkah).
 - US4.4: Saya melihat **"Pratinjau Draf Surat Otomatis"** (font mesin tik) yang terisi realtime, dengan badge "Tinggal Tanda Tangan".
 - US4.5: Saya menekan "Lanjutkan & Lihat Surat Siap Unduh" lalu mengunduh PDF / mencetak (tidak ada tombol kirim WhatsApp di tampilan final); tombol "Butuh Bantuan Mengisi? Hubungi Pendamping LBH" bila kesulitan.
+- US4.6: Setelah Unduh PDF berhasil atau Cetak mengembalikan sukses, saya memilih sendiri **Selesai** (reset draf lalu Beranda) atau **Buat Surat Lagi** (reset ke awal Buat Surat). Batal/gagal tidak menghapus draf; draf yang belum selesai tetap dipulihkan saat berpindah tab.
 - **AC:** template tetap per jenis surat (AI hanya merapikan narasi kronologi & menyarankan status ekonomi); validasi input; draf bisa diedit; PDF A4
   rapi; rujukan dasar hukum dari data terverifikasi; tanggal dinamis; disclaimer pada pratinjau/PDF; sesuai `docs/design/app/04-buat-surat-full.png`.
   Langkah 2–4 mengikuti asumsi A2 di `AGENTS.md` §5.

@@ -8,9 +8,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:drift/native.dart';
 import 'package:pranata/features/letters/data/letter_database.dart';
 import 'package:pranata/features/letters/data/letter_pdf_generator.dart';
+import 'package:pranata/features/letters/data/letter_pdf_output.dart';
 import 'package:pranata/features/chat/presentation/chat_widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:pranata/features/letters/presentation/letters_screen.dart';
+import 'package:pranata/core/router/app_router.dart';
 import 'package:pranata/l10n/app_localizations.dart';
 
 Future<void> _pumpUntilLetterReady(WidgetTester tester) async {
@@ -27,6 +29,29 @@ Future<void> _pumpUntilLetterReady(WidgetTester tester) async {
     );
   }
   fail('Layar Buat Surat tidak selesai dimuat.');
+}
+
+Future<void> _openLettersAtStepFour(WidgetTester tester) async {
+  await tester.tap(find.text('Buat Surat').last);
+  await _pumpUntilLetterReady(tester);
+  await _advanceLettersToStepFour(tester);
+}
+
+Future<void> _advanceLettersToStepFour(WidgetTester tester) async {
+  await tester.ensureVisible(find.text('Lanjutkan & Lihat Surat Siap Unduh →'));
+  await tester.tap(find.text('Lanjutkan & Lihat Surat Siap Unduh →'));
+  await tester.pumpAndSettle();
+  expect(find.text('Langkah 2 dari 4'), findsOneWidget);
+  await tester.enterText(find.byType(TextField).first, 'Tangerang');
+  await tester.ensureVisible(find.text('Lanjut'));
+  await tester.tap(find.text('Lanjut').last);
+  await tester.pumpAndSettle();
+  expect(find.text('Langkah 3 dari 4'), findsOneWidget);
+  await tester.ensureVisible(find.text('Lanjut'));
+  await tester.tap(find.text('Lanjut').last);
+  await tester.pumpAndSettle();
+  expect(find.text('Langkah 4 dari 4'), findsOneWidget);
+  await tester.pump(const Duration(milliseconds: 400));
 }
 
 void main() {
@@ -391,8 +416,277 @@ void main() {
     await tester.tap(find.text('Lanjut'));
     await tester.pumpAndSettle();
     expect(find.text('Unduh PDF'), findsOneWidget);
-    expect(find.text('Cetak Surat'), findsOneWidget);
+    expect(find.text('Cetak'), findsOneWidget);
     expect(find.text('Kirim via WhatsApp'), findsNothing);
+  });
+
+  testWidgets(
+    'unduh sukses memberi pilihan dan Buat Surat Lagi menghapus draf',
+    (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues({
+        'onboarding_done': true,
+        'mock_session_email': 'letter-finish@example.com',
+        'mock_session_name': 'Warga Demo',
+        'mock_session_remember': true,
+      });
+      late LetterDatabase database;
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            letterDatabaseProvider.overrideWith((ref) {
+              database = LetterDatabase.forTesting(NativeDatabase.memory());
+              ref.onDispose(database.close);
+              return database;
+            }),
+            letterPdfOutputProvider.overrideWith(
+              (ref) =>
+                  (bytes, {required print}) async => true,
+            ),
+          ],
+          child: const PranataApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _openLettersAtStepFour(tester);
+      await tester.ensureVisible(find.text('Unduh PDF'));
+      await tester.tap(find.text('Unduh PDF'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Surat berhasil diunduh'), findsOneWidget);
+      expect(find.text('Selesai'), findsOneWidget);
+      expect(find.text('Buat Surat Lagi'), findsOneWidget);
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, 'Unduh PDF'),
+            )
+            .onPressed,
+        isNotNull,
+      );
+      expect(
+        tester
+            .widget<OutlinedButton>(
+              find.widgetWithText(OutlinedButton, 'Cetak'),
+            )
+            .onPressed,
+        isNotNull,
+      );
+      expect(await database.loadCurrentDraft(), isNotNull);
+
+      await tester.ensureVisible(find.text('Buat Surat Lagi'));
+      await tester.tap(find.text('Buat Surat Lagi'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pilih Jenis Surat'), findsOneWidget);
+      expect(find.text('Sudah Punya SKTM'), findsOneWidget);
+      expect(find.text('Surat berhasil diunduh'), findsNothing);
+      expect(await database.loadCurrentDraft(), isNull);
+      expect(
+        tester
+            .widgetList<TextField>(find.byType(TextField))
+            .take(3)
+            .every((field) => field.controller?.text.isEmpty ?? true),
+        isTrue,
+      );
+    },
+  );
+
+  testWidgets('cetak sukses lalu Selesai mereset draf dan membuka Beranda', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'onboarding_done': true,
+      'mock_session_email': 'letter-home@example.com',
+      'mock_session_name': 'Warga Demo',
+      'mock_session_remember': true,
+    });
+    late LetterDatabase database;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          letterDatabaseProvider.overrideWith((ref) {
+            database = LetterDatabase.forTesting(NativeDatabase.memory());
+            ref.onDispose(database.close);
+            return database;
+          }),
+          letterPdfOutputProvider.overrideWith(
+            (ref) =>
+                (bytes, {required print}) async => true,
+          ),
+        ],
+        child: const PranataApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _openLettersAtStepFour(tester);
+    await tester.ensureVisible(find.text('Cetak'));
+    await tester.tap(find.text('Cetak'));
+    await tester.pumpAndSettle();
+    expect(find.text('Surat dikirim ke printer'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Selesai'));
+    await tester.tap(find.text('Selesai'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Halo Warga, Apa yang Sedang Membebani Pikiran Anda?'),
+      findsOneWidget,
+    );
+    expect(await database.loadCurrentDraft(), isNull);
+    await tester.tap(find.text('Buat Surat').last);
+    await _pumpUntilLetterReady(tester);
+    expect(find.text('Langkah 1 dari 4'), findsOneWidget);
+    expect(find.text('Pilih Jenis Surat'), findsOneWidget);
+  });
+
+  testWidgets('cetak dibatalkan tidak menampilkan sukses atau menghapus draf', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'onboarding_done': true,
+      'mock_session_email': 'letter-cancel@example.com',
+      'mock_session_name': 'Warga Demo',
+      'mock_session_remember': true,
+    });
+    late LetterDatabase database;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          letterDatabaseProvider.overrideWith((ref) {
+            database = LetterDatabase.forTesting(NativeDatabase.memory());
+            ref.onDispose(database.close);
+            return database;
+          }),
+          letterPdfOutputProvider.overrideWith(
+            (ref) =>
+                (bytes, {required print}) async => false,
+          ),
+        ],
+        child: const PranataApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _openLettersAtStepFour(tester);
+    await tester.ensureVisible(find.text('Cetak'));
+    await tester.tap(find.text('Cetak'));
+    await tester.pumpAndSettle();
+    expect(find.text('Surat dikirim ke printer'), findsNothing);
+    expect(
+      find.text('Pencetakan dibatalkan. Draf Anda tetap tersimpan.'),
+      findsOneWidget,
+    );
+    expect(find.text('Langkah 4 dari 4'), findsOneWidget);
+    expect(await database.loadCurrentDraft(), isNotNull);
+  });
+
+  testWidgets('draf belum selesai tetap tersimpan saat berpindah tab', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'onboarding_done': true,
+      'mock_session_email': 'letter-unsent@example.com',
+      'mock_session_name': 'Warga Demo',
+      'mock_session_remember': true,
+    });
+    late LetterDatabase database;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          letterDatabaseProvider.overrideWith((ref) {
+            database = LetterDatabase.forTesting(NativeDatabase.memory());
+            ref.onDispose(database.close);
+            return database;
+          }),
+        ],
+        child: const PranataApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Buat Surat').last);
+    await _pumpUntilLetterReady(tester);
+    await tester.ensureVisible(
+      find.text('Lanjutkan & Lihat Surat Siap Unduh →'),
+    );
+    await tester.tap(find.text('Lanjutkan & Lihat Surat Siap Unduh →'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Tangerang');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect((await database.loadCurrentDraft())?['step'], 2);
+
+    await tester.tap(find.text('Tanya AI').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Buat Surat').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Langkah 2 dari 4'), findsOneWidget);
+    expect((await database.loadCurrentDraft())?['step'], 2);
+  });
+
+  testWidgets('reset menghapus prefill Bipartit dari jalur Tanya AI', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'onboarding_done': true,
+      'mock_session_email': 'letter-prefill-reset@example.com',
+      'mock_session_name': 'Warga Demo',
+      'mock_session_remember': true,
+    });
+    late LetterDatabase database;
+    final container = ProviderContainer(
+      overrides: [
+        letterDatabaseProvider.overrideWith((ref) {
+          database = LetterDatabase.forTesting(NativeDatabase.memory());
+          ref.onDispose(database.close);
+          return database;
+        }),
+        letterPdfOutputProvider.overrideWith(
+          (ref) =>
+              (bytes, {required print}) async => true,
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    final router = container.read(appRouterProvider);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const PranataApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    router.go(
+      '/letters?type=bipartite_invitation',
+      extra: <String, dynamic>{
+        'invitedPartyName': 'Pemilik tanah',
+        'story': 'Cerita yang dibawa dari Tanya AI',
+        'desiredOutcome': 'Kesepakatan bersama',
+      },
+    );
+    await _pumpUntilLetterReady(tester);
+    await tester.ensureVisible(
+      find.text('Lanjutkan & Lihat Surat Siap Unduh →'),
+    );
+    await tester.tap(find.text('Lanjutkan & Lihat Surat Siap Unduh →'));
+    await tester.pumpAndSettle();
+    expect(find.text('Langkah 2 dari 4'), findsOneWidget);
+    expect(find.text('Pemilik tanah'), findsOneWidget);
+    expect(find.text('Cerita yang dibawa dari Tanya AI'), findsWidgets);
+    await tester.enterText(find.byType(TextField).first, 'Tangerang');
+    await tester.ensureVisible(find.text('Lanjut'));
+    await tester.tap(find.text('Lanjut').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Lanjut'));
+    await tester.tap(find.text('Lanjut').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Langkah 4 dari 4'), findsOneWidget);
+    await tester.ensureVisible(find.text('Unduh PDF'));
+    await tester.tap(find.text('Unduh PDF'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Buat Surat Lagi'));
+    await tester.tap(find.text('Buat Surat Lagi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pilih Jenis Surat'), findsOneWidget);
+    expect(find.text('Sudah Punya SKTM'), findsOneWidget);
+    expect(find.text('Pemilik tanah'), findsNothing);
+    expect(find.text('Cerita yang dibawa dari Tanya AI'), findsNothing);
+    expect(await database.loadCurrentDraft(), isNull);
   });
 
   testWidgets('rincian dan batas kuasa wajib masuk ke draf surat keluarga', (

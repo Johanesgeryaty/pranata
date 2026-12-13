@@ -1051,7 +1051,7 @@ abstract class AppLocalizations {
   /// No description provided for @letterPrint.
   ///
   /// In id, this message translates to:
-  /// **'Cetak Surat'**
+  /// **'Cetak'**
   String get letterPrint;
 
   /// No description provided for @letterBack.
@@ -1089,6 +1089,48 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'PDF belum dapat dibuat. Coba lagi.'**
   String get letterPdfError;
+
+  /// No description provided for @letterPdfOutputError.
+  ///
+  /// In id, this message translates to:
+  /// **'PDF belum berhasil diunduh. Draf Anda tetap tersimpan.'**
+  String get letterPdfOutputError;
+
+  /// No description provided for @letterPrintError.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat belum berhasil dicetak. Draf Anda tetap tersimpan.'**
+  String get letterPrintError;
+
+  /// No description provided for @letterPrintCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Pencetakan dibatalkan. Draf Anda tetap tersimpan.'**
+  String get letterPrintCancelled;
+
+  /// No description provided for @letterDownloadSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat berhasil diunduh'**
+  String get letterDownloadSuccess;
+
+  /// No description provided for @letterPrintSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat dikirim ke printer'**
+  String get letterPrintSuccess;
+
+  /// No description provided for @letterFinish.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai'**
+  String get letterFinish;
+
+  /// No description provided for @letterCreateAgain.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat Surat Lagi'**
+  String get letterCreateAgain;
 
   /// No description provided for @letterDraftStatus.
   ///

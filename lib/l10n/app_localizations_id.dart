@@ -526,7 +526,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get letterDownloadPdf => 'Unduh PDF';
 
   @override
-  String get letterPrint => 'Cetak Surat';
+  String get letterPrint => 'Cetak';
 
   @override
   String get letterBack => 'Kembali';
@@ -547,6 +547,30 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get letterPdfError => 'PDF belum dapat dibuat. Coba lagi.';
+
+  @override
+  String get letterPdfOutputError =>
+      'PDF belum berhasil diunduh. Draf Anda tetap tersimpan.';
+
+  @override
+  String get letterPrintError =>
+      'Surat belum berhasil dicetak. Draf Anda tetap tersimpan.';
+
+  @override
+  String get letterPrintCancelled =>
+      'Pencetakan dibatalkan. Draf Anda tetap tersimpan.';
+
+  @override
+  String get letterDownloadSuccess => 'Surat berhasil diunduh';
+
+  @override
+  String get letterPrintSuccess => 'Surat dikirim ke printer';
+
+  @override
+  String get letterFinish => 'Selesai';
+
+  @override
+  String get letterCreateAgain => 'Buat Surat Lagi';
 
   @override
   String get letterDraftStatus =>

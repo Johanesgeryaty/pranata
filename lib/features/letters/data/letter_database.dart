@@ -131,6 +131,10 @@ class LetterDatabase extends _$LetterDatabase {
     );
   }
 
+  Future<void> deleteCurrentDraft() async {
+    await (delete(letterDrafts)..where((row) => row.id.equals('current'))).go();
+  }
+
   Future<List<LocalChatEntry>> loadChatHistory({int limit = 100}) async {
     final rows =
         await (select(localChatEntries)

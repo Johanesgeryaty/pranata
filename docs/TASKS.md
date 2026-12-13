@@ -41,6 +41,7 @@ Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & a
 - [x] Pratinjau realtime memakai Courier Prime, tanggal dinamis, dan autosave draf lokal dengan Drift
 - [x] Langkah 2 (detail tambahan dan kota), Langkah 3 (periksa/edit), serta Langkah 4 (unduh/cetak)
 - [x] PDF A4 memakai Courier Prime untuk simpan/cetak; tanpa tombol WhatsApp
+- [x] Langkah 4 mempertahankan Unduh PDF dan Cetak; sukses memberi pilihan eksplisit Selesai atau Buat Surat Lagi, reset hanya atas pilihan pengguna, dan draf batal/gagal tetap tersimpan
 **Selesai jika:** pengguna bisa membuat & mengunduh/mencetak PDF surat Posbakum tanpa internet; tampilan Langkah 1 sesuai `app/04-buat-surat-full.png`.
 
 ## Fase 3 — Supabase & integrasi AI
