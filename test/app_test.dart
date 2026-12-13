@@ -8,7 +8,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:drift/native.dart';
 import 'package:pranata/features/letters/data/letter_database.dart';
 import 'package:pranata/features/letters/data/letter_pdf_generator.dart';
+import 'package:pranata/features/chat/presentation/chat_widgets.dart';
 import 'package:flutter/services.dart';
+import 'package:pranata/features/letters/presentation/letters_screen.dart';
+import 'package:pranata/l10n/app_localizations.dart';
 
 Future<void> _pumpUntilLetterReady(WidgetTester tester) async {
   for (var attempt = 0; attempt < 30; attempt++) {
@@ -124,7 +127,23 @@ void main() {
 
     await tester.tap(find.text('Tanya AI').last);
     await tester.pumpAndSettle();
-    expect(find.text('Fitur ini sedang disiapkan.'), findsOneWidget);
+    expect(find.byType(PersonaHeader), findsOneWidget);
+    for (var attempt = 0; attempt < 20; attempt++) {
+      if (find
+          .text('Ada hal hukum yang ingin Anda tanyakan?')
+          .evaluate()
+          .isNotEmpty) {
+        break;
+      }
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+    }
+    expect(
+      find.text('Ada hal hukum yang ingin Anda tanyakan?'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Beranda').last);
     await tester.pumpAndSettle();
@@ -139,6 +158,139 @@ void main() {
     );
   });
 
+  testWidgets('tawaran Bipartit membawa prefill ke Langkah 2', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          letterDatabaseProvider.overrideWith((ref) {
+            final db = LetterDatabase.forTesting(NativeDatabase.memory());
+            ref.onDispose(db.close);
+            return db;
+          }),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: const LettersScreen(
+              initialType: 'bipartite_invitation',
+              initialPrefill: <String, dynamic>{
+                'story': 'Saya di-PHK dan ingin meminta penjelasan tertulis.',
+                'purpose': 'Menyepakati tindak lanjut bersama.',
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await _pumpUntilLetterReady(tester);
+    final continueButton = find.byType(FilledButton).first;
+    tester.widget<FilledButton>(continueButton).onPressed!();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.textContaining('Langkah 2 dari 4'), findsOneWidget);
+    expect(find.textContaining('Pokok bahasan perundingan'), findsOneWidget);
+    expect(
+      find.text('Saya di-PHK dan ingin meminta penjelasan tertulis.'),
+      findsOneWidget,
+    );
+    expect(find.text('Pimpinan perusahaan'), findsOneWidget);
+    expect(find.textContaining('Hasil yang diharapkan'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'Tangerang');
+    final next = find.byType(FilledButton).first;
+    tester.widget<FilledButton>(next).onPressed!();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(
+      find.textContaining('Saya di-PHK dan ingin meminta penjelasan tertulis.'),
+      findsWidgets,
+    );
+    expect(
+      find.textContaining('Menyepakati tindak lanjut bersama.'),
+      findsWidgets,
+    );
+    expect(find.text('[CERITA / HAL YANG INGIN DIBAHAS]'), findsNothing);
+    expect(find.text('[PERIKSA DAN LENGKAPI TUJUAN SURAT]'), findsNothing);
+  });
+
+  testWidgets(
+    'Bipartit tampil sebagai kartu kelima dan bisa dipilih langsung',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            letterDatabaseProvider.overrideWith((ref) {
+              final db = LetterDatabase.forTesting(NativeDatabase.memory());
+              ref.onDispose(db.close);
+              return db;
+            }),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(body: LettersScreen()),
+          ),
+        ),
+      );
+      await _pumpUntilLetterReady(tester);
+
+      for (final title in <String>[
+        'Permohonan Pengacara Gratis (Posbakum)',
+        'Pengaduan Pemotongan Gaji / PHK',
+        'Penolakan Penagihan Ilegal Pinjol',
+        'Surat Kuasa Dokumen Keluarga',
+        'Surat Undangan Perundingan (Bipartit)',
+      ]) {
+        expect(find.text(title), findsOneWidget);
+      }
+
+      final bipartiteCard = find.text('Surat Undangan Perundingan (Bipartit)');
+      await tester.ensureVisible(bipartiteCard);
+      await tester.tap(bipartiteCard);
+      await tester.pump();
+      expect(
+        find.text(
+          'Gunakan sebagai langkah pertama untuk mengajak pihak lain berunding secara damai sebelum menempuh jalur lain, misalnya perusahaan, pemilik tanah, atau pihak yang berselisih dengan Anda. Cocok saat masalahnya masih bisa dibicarakan.',
+        ),
+        findsOneWidget,
+      );
+
+      final continueButton = find.byType(FilledButton).first;
+      tester.widget<FilledButton>(continueButton).onPressed!();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.textContaining('Langkah 2 dari 4'), findsOneWidget);
+      expect(
+        tester
+            .widgetList<TextField>(find.byType(TextField))
+            .every((field) => field.controller?.text.isEmpty ?? true),
+        isTrue,
+      );
+      await tester.enterText(find.byType(TextField).first, 'Tangerang');
+      tester.widget<FilledButton>(find.byType(FilledButton).first).onPressed!();
+      await tester.pump();
+      expect(find.textContaining('Langkah 2 dari 4'), findsOneWidget);
+      expect(
+        find.text('Isi nama pihak yang ingin Anda ajak berunding.'),
+        findsOneWidget,
+      );
+      await tester.enterText(find.byType(TextField).at(1), 'Pemilik tanah');
+      tester.widget<FilledButton>(find.byType(FilledButton).first).onPressed!();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.textContaining('Langkah 3 dari 4'), findsOneWidget);
+      expect(find.textContaining('['), findsNothing);
+      expect(find.textContaining('Pemilik tanah'), findsWidgets);
+    },
+  );
   testWidgets('pengguna baru melihat onboarding dan dapat menuju login', (
     WidgetTester tester,
   ) async {

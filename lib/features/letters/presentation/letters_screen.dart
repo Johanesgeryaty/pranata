@@ -12,6 +12,7 @@ import '../../../core/widgets/pranata_app_bar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/letter_database.dart';
 import '../data/letter_pdf_generator.dart';
+import '../data/letter_prefill.dart';
 
 final class _LetterType {
   const _LetterType(
@@ -57,11 +58,19 @@ const List<_LetterType> _types = <_LetterType>[
     'letterTypeFamilySubtitle',
     'letterTypeFamilyDescription',
   ),
+  _LetterType(
+    'bipartite_invitation',
+    Icons.handshake_rounded,
+    'letterTypeBipartite',
+    'letterTypeBipartiteSubtitle',
+    'letterTypeBipartiteDescription',
+  ),
 ];
 
 class LettersScreen extends ConsumerStatefulWidget {
-  const LettersScreen({super.key, this.initialType});
+  const LettersScreen({super.key, this.initialType, this.initialPrefill});
   final String? initialType;
+  final Map<String, dynamic>? initialPrefill;
   @override
   ConsumerState<LettersScreen> createState() => _LettersScreenState();
 }
@@ -84,6 +93,7 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
   bool _loadFailed = false;
   bool _saving = false;
   bool _loadingPdf = false;
+  bool _prefillApplied = false;
 
   @override
   void initState() {
@@ -106,6 +116,28 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
     unawaited(_restoreDraft());
   }
 
+  @override
+  void didUpdateWidget(covariant LettersScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialType == widget.initialType &&
+        identical(oldWidget.initialPrefill, widget.initialPrefill)) {
+      return;
+    }
+    final requestedType = widget.initialType;
+    if (requestedType != null &&
+        (_types.any((type) => type.id == requestedType) ||
+            requestedType == 'bipartite_invitation')) {
+      _typeId = requestedType;
+      _ensureExtraControllers();
+    }
+    _prefillApplied = false;
+    if (_loaded) {
+      _applyInitialPrefill();
+      _syncDraft();
+      _queueSave();
+    }
+  }
+
   void _ensureExtraControllers() {
     for (final key in _customKeys) {
       _custom.putIfAbsent(
@@ -115,10 +147,12 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
     }
     if (_typeId == 'bipartite_invitation') {
       for (final key in <String>[
-        'company',
-        'leader',
+        'invitedPartyName',
+        'invitedPartyRole',
         'meetingDate',
         'meetingPlace',
+        'discussionPoints',
+        'desiredOutcome',
       ]) {
         _custom.putIfAbsent(
           key,
@@ -213,6 +247,8 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
                 .cast<Map<String, dynamic>>();
           });
       _syncDraft();
+      _applyInitialPrefill();
+      _syncDraft();
       if (mounted) setState(() => _loaded = true);
     } catch (_) {
       if (mounted) {
@@ -222,6 +258,29 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
         });
       }
     }
+  }
+
+  void _applyInitialPrefill() {
+    if (_prefillApplied) return;
+    final prefill = widget.initialPrefill;
+    if (prefill == null) return;
+    _ensureExtraControllers();
+    final normalized = normalizeLetterPrefill(prefill, _typeId);
+    if (normalized['name']?.isNotEmpty ?? false) {
+      _name.text = normalized['name']!;
+    }
+    if (normalized['phone']?.isNotEmpty ?? false) {
+      _phone.text = normalized['phone']!;
+    }
+    if (normalized['city']?.isNotEmpty ?? false) {
+      _city.text = normalized['city']!;
+    }
+    for (final entry in normalized.entries) {
+      _custom[entry.key]?.text = entry.value;
+    }
+    final initialStory = normalized['discussionPoints'] ?? normalized['story'];
+    if (initialStory != null) _story.text = initialStory;
+    _prefillApplied = true;
   }
 
   void _queueSave() {
@@ -285,7 +344,7 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
     final raw =
         (_template?['body'] as String?) ??
         'DRAF $title\n\n[ISI: LENGKAPI DAN PERIKSA]';
-    return raw
+    final filled = raw
         .replaceAll(
           '[KOTA]',
           _city.text.trim().isEmpty ? '[KOTA]' : _city.text.trim(),
@@ -319,9 +378,20 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
           '[RINCIAN DAN BATAS KUASA]',
           _custom['authorityLimits']?.text.trim() ?? '',
         )
-        .replaceAll('[NAMA PIMPINAN]', _custom['leader']?.text ?? '')
         .replaceAll('[TANGGAL DAN WAKTU]', _custom['meetingDate']?.text ?? '')
         .replaceAll('[TEMPAT]', _custom['meetingPlace']?.text ?? '');
+    return _typeId == 'bipartite_invitation'
+        ? resolveBipartiteTemplate(filled, <String, String>{
+            for (final key in <String>[
+              'invitedPartyName',
+              'invitedPartyRole',
+              'discussionPoints',
+              'desiredOutcome',
+            ])
+              if (_custom[key]?.text.trim().isNotEmpty ?? false)
+                key: _custom[key]!.text.trim(),
+          })
+        : filled;
   }
 
   String _localized(String key) {
@@ -339,6 +409,10 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
       'letterTypeFamily' => strings.letterTypeFamily,
       'letterTypeFamilySubtitle' => strings.letterTypeFamilySubtitle,
       'letterTypeFamilyDescription' => strings.letterTypeFamilyDescription,
+      'letterTypeBipartite' => strings.letterTypeBipartite,
+      'letterTypeBipartiteSubtitle' => strings.letterTypeBipartiteSubtitle,
+      'letterTypeBipartiteDescription' =>
+        strings.letterTypeBipartiteDescription,
       _ => key,
     };
   }
@@ -373,6 +447,12 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
         _typeId == 'family_power_of_attorney' &&
         (_custom['authorityLimits']?.text.trim().isEmpty ?? true)) {
       _show(_s.letterAuthorityLimitsValidation);
+      return;
+    }
+    if (_step == 2 &&
+        _typeId == 'bipartite_invitation' &&
+        (_custom['invitedPartyName']?.text.trim().isEmpty ?? true)) {
+      _show(_s.letterInvitedPartyRequired);
       return;
     }
     setState(() {
@@ -828,13 +908,14 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
     int maxLines = 1,
     TextInputType? keyboard,
     String? helper,
+    bool required = true,
   }) => Padding(
     padding: const EdgeInsets.only(bottom: 14),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          '$number. $label *',
+          '$number. $label${required ? ' *' : ''}',
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
         if (helper != null) ...<Widget>[
@@ -1177,15 +1258,17 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
         if (_typeId == 'bipartite_invitation') ...<Widget>[
           _labeledField(
             2,
-            s.letterCompany,
+            s.letterInvitedPartyName,
             '',
-            _custom.putIfAbsent('company', TextEditingController.new),
+            _custom.putIfAbsent('invitedPartyName', TextEditingController.new),
           ),
           _labeledField(
             3,
-            s.letterLeader,
+            s.letterInvitedPartyRole,
             '',
-            _custom.putIfAbsent('leader', TextEditingController.new),
+            _custom.putIfAbsent('invitedPartyRole', TextEditingController.new),
+            helper: s.letterInvitedPartyRoleHelp,
+            required: false,
           ),
           _labeledField(
             4,
@@ -1198,6 +1281,24 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
             s.letterMeetingPlace,
             '',
             _custom.putIfAbsent('meetingPlace', TextEditingController.new),
+          ),
+          _labeledField(
+            6,
+            s.letterDiscussionPoints,
+            '',
+            _custom.putIfAbsent('discussionPoints', TextEditingController.new),
+            maxLines: 4,
+            keyboard: TextInputType.multiline,
+            helper: s.letterDiscussionPointsHelp,
+          ),
+          _labeledField(
+            7,
+            s.letterDesiredOutcome,
+            '',
+            _custom.putIfAbsent('desiredOutcome', TextEditingController.new),
+            maxLines: 4,
+            keyboard: TextInputType.multiline,
+            helper: s.letterDesiredOutcomeHelp,
           ),
         ],
       ],

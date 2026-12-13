@@ -141,7 +141,7 @@ Urutan dari atas:
 - Kirim → bubble pengguna muncul → indikator mengetik → render `ChatAnswer` (JSON terstruktur, lihat `AI_PROMPTS.md` §3) ke komponen di atas.
 - Meta pengguna "Terbaca" muncul setelah server menerima; meta AI "Dihitung otomatis" (label tetap).
 - Riwayat sesi disimpan lokal; maks 12 pesan terakhir dikirim sebagai konteks.
-- "Buat Surat Bipartit Sekarang" → `/letters` tipe `bipartite_invitation` dengan `prefill` (mis. nama perusahaan bila disebut).
+- "Buat Surat Bipartit Sekarang" → `/letters` tipe `bipartite_invitation` dengan `prefill` (mis. nama perusahaan bila disebut). Data awal dikirim sebagai route extra agar isi cerita tidak perlu masuk ke URL; deep link lama dengan `prefill` JSON tetap didukung.
 - Di luar lingkup / darurat → balasan khusus (lihat AI_PROMPTS).
 **State:** kosong (sapaan + 3–4 contoh pertanyaan — *belum didesain, buat sederhana & minta persetujuan*), mengetik, error + coba lagi, offline, kuota harian habis.
 
@@ -197,7 +197,7 @@ Satu halaman scroll panjang.
 | `salary_phk_complaint` | tas kerja + tanda info | Pengaduan Pemotongan Gaji / PHK | Tujuan Pimpinan Perusahaan & Disnaker | *(tulis, gaya serupa)* |
 | `loan_collection_rejection` | ponsel/dokumen bertanda silang | Penolakan Penagihan Ilegal Pinjol | Merujuk UU PDP & Aturan Resmi POJK | *(tulis)* |
 | `family_power_of_attorney` | keluarga (orang tua & anak) | Surat Kuasa Dokumen Keluarga | Format sah bermeterai untuk urusan sipil | *(tulis)* |
-| `bipartite_invitation` *(tidak ada di daftar; hanya via deep link dari Tanya AI)* | jabat tangan *(usulan)* | Surat Undangan Perundingan Bipartit | Kepada pimpinan perusahaan | — |
+| `bipartite_invitation` | Jabat tangan dalam lingkaran lavender (`surfaceTint2`) dengan ikon biru tua; gaya kartu, chevron, dan centang sama seperti jenis lain | Surat Undangan Perundingan (Bipartit) | Ajak pihak terkait berunding lebih dulu | Gunakan sebagai langkah pertama untuk mengajak pihak lain berunding secara damai sebelum menempuh jalur lain, misalnya perusahaan, pemilik tanah, atau pihak yang berselisih dengan Anda. Cocok saat masalahnya masih bisa dibicarakan. |
 
 4. **Kartu langkah** (lavender `surfaceTint2`): "Langkah 1 dari 4" (biru tua, tebal) · "25% Selesai" (abu, kanan); progress bar biru tua (¼) di atas trek lavender; judul **"Data Diri & Cerita Masalah"**; kalimat bantuan abu: "Jangan panik, ceritakan dengan tenang agar kami bisa membantu Anda!" *(menggantikan kalimat mikrofon lama — K7)*
 5. **Formulir langkah 1** (label bernomor tebal, wajib bertanda `*` merah; field putih rounded tanpa bingkai tegas, ikon abu di kanan):
@@ -230,7 +230,9 @@ Satu halaman scroll panjang.
 | `salary_phk_complaint` | Nama perusahaan, jabatan, lama bekerja, jenis masalah (potong gaji/PHK), tanggal kejadian |
 | `loan_collection_rejection` | Nama aplikasi/penagih, tanggal penagihan, bentuk teror (pilih banyak) |
 | `family_power_of_attorney` | Nama pemberi & penerima kuasa, urusan, hubungan keluarga, **Rincian dan batas kuasa** (wajib, teks multi-baris): tulis apa yang boleh dan tidak boleh dilakukan penerima kuasa. Ingatkan bahwa beberapa urusan bisa mensyaratkan bentuk kuasa tertentu; tanyakan ke instansi tujuan. |
-| `bipartite_invitation` | Nama perusahaan, nama pimpinan, tanggal/jam/tempat usulan |
+| `bipartite_invitation` | **Nama pihak yang diundang** (wajib), jabatan atau hubungan dengan pembuat surat (opsional), usulan waktu dan tempat pertemuan, **Pokok bahasan perundingan** (teks multi-baris), **Hasil yang diharapkan** (teks multi-baris). `prefill.invitedPartyName`/`recipientName` mengisi nama pihak; `prefill.invitedPartyRole`/`recipientRole` mengisi jabatan atau hubungan; `prefill.meetingDate`/`meetingTime` dan `meetingPlace` mengisi usulan pertemuan; `prefill.topic`/`discussionPoints`/`story` mengisi Pokok bahasan; `prefill.desiredOutcome`/`purpose` mengisi Hasil yang diharapkan. Untuk tawaran Tanya AI pada kasus PHK, nama awal pihak yang diundang adalah “Pimpinan perusahaan” dan dapat diubah pengguna. |
+
+Surat Bipartit juga tersedia sebagai kartu kelima di daftar "Pilih Jenis Surat". Jika dipilih langsung tanpa `prefill`, semua field khusus tetap kosong untuk diisi pengguna. Template umum memakai nama pihak yang diundang dan tidak mengasumsikan perusahaan atau PHK; nilai field mengisi sapaan, rincian pertemuan, pokok bahasan, dan hasil yang diharapkan di pratinjau/PDF.
 
 **Langkah 2–4 (asumsi A2 — belum ada tangkapan layar):** *Langkah 2: Detail tambahan* (field khusus jenis surat di tabel atas, kota/alamat) · *Langkah 3: Periksa & edit surat* (draf lengkap bisa diedit; `[ISI: …]` disorot) · *Langkah 4: Unduh & Cetak* (PDF A4, cetak, catatan "Tinggal tanda tangan"; **tanpa** kirim WhatsApp). Progres: 25% → 50% → 75% → 100%. Minta persetujuan pemilik proyek sebelum mendesain visualnya.
 

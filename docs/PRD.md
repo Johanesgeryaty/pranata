@@ -96,8 +96,8 @@ Prinsip dari persona: **bahasa awam, langkah konkret, tidak menakut-nakuti, tida
   sesuai `docs/design/app/03-cek-surat-full.png`.
 
 ### F4 — Buat Surat
-- US4.1: Saya memilih jenis surat (daftar kartu vertikal, sesuai tampilan): Permohonan Pengacara Gratis (Posbakum), Pengaduan Pemotongan Gaji/PHK,
-  Penolakan Penagihan Ilegal Pinjol, Surat Kuasa Dokumen Keluarga.
+- US4.1: Saya memilih jenis surat dari daftar kartu vertikal: Permohonan Pengacara Gratis (Posbakum), Pengaduan Pemotongan Gaji/PHK,
+  Penolakan Penagihan Ilegal Pinjol, Surat Kuasa Dokumen Keluarga, atau Surat Undangan Perundingan Bipartit. Bipartit tampil sebagai kartu kelima setelah Surat Kuasa Dokumen Keluarga; tangkapan `04-buat-surat-full.png` masih menampilkan empat kartu.
 - US4.2: Saya mengisi formulir **4 langkah** dengan indikator progres. Langkah 1 "Data Diri & Cerita Masalah": nama sesuai KTP, nomor WhatsApp/HP, cerita masalah singkat (diketik; tidak ada input suara), dan pertanyaan SKTM.
 - US4.3: Saya menjawab status SKTM (Sudah Punya / Belum Punya-Baru Mau Buat / Bantu Saya Buat Surat Pengantar RT/RW) dan melihat "Panduan Mengurus SKTM di Kelurahan" (3 langkah).
 - US4.4: Saya melihat **"Pratinjau Draf Surat Otomatis"** (font mesin tik) yang terisi realtime, dengan badge "Tinggal Tanda Tangan".

@@ -670,6 +670,24 @@ abstract class AppLocalizations {
   /// **'Untuk memberi kuasa pengurusan dokumen keluarga kepada orang yang Anda percaya.'**
   String get letterTypeFamilyDescription;
 
+  /// No description provided for @letterTypeBipartite.
+  ///
+  /// In id, this message translates to:
+  /// **'Surat Undangan Perundingan (Bipartit)'**
+  String get letterTypeBipartite;
+
+  /// No description provided for @letterTypeBipartiteSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ajak pihak terkait berunding lebih dulu'**
+  String get letterTypeBipartiteSubtitle;
+
+  /// No description provided for @letterTypeBipartiteDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Gunakan sebagai langkah pertama untuk mengajak pihak lain berunding secara damai sebelum menempuh jalur lain, misalnya perusahaan, pemilik tanah, atau pihak yang berselisih dengan Anda. Cocok saat masalahnya masih bisa dibicarakan.'**
+  String get letterTypeBipartiteDescription;
+
   /// No description provided for @letterStep1Title.
   ///
   /// In id, this message translates to:
@@ -1245,6 +1263,276 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Hapus akun & semua data (belum tersedia)'**
   String get profileDeleteUnavailable;
+
+  /// No description provided for @chatPersonaName.
+  ///
+  /// In id, this message translates to:
+  /// **'Sahabat Keadilan'**
+  String get chatPersonaName;
+
+  /// No description provided for @chatPersonaStatus.
+  ///
+  /// In id, this message translates to:
+  /// **'Bahasa Santun & Awam'**
+  String get chatPersonaStatus;
+
+  /// No description provided for @chatPersonaDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Pendamping hukum pribadi. Bebas istilah rumit, langsung solusi.'**
+  String get chatPersonaDescription;
+
+  /// No description provided for @chatToday.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari Ini'**
+  String get chatToday;
+
+  /// No description provided for @chatQuestionLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pertanyaan Anda'**
+  String get chatQuestionLabel;
+
+  /// No description provided for @chatAnswerLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jawaban Sahabat Keadilan'**
+  String get chatAnswerLabel;
+
+  /// No description provided for @chatReadStatus.
+  ///
+  /// In id, this message translates to:
+  /// **'Terbaca'**
+  String get chatReadStatus;
+
+  /// No description provided for @chatCalculatedStatus.
+  ///
+  /// In id, this message translates to:
+  /// **'Dihitung otomatis'**
+  String get chatCalculatedStatus;
+
+  /// No description provided for @chatWelcome.
+  ///
+  /// In id, this message translates to:
+  /// **'Jangan panik ya, Anda tidak sendirian. Mari kita amankan hak Anda langkah demi langkah secara sederhana:'**
+  String get chatWelcome;
+
+  /// No description provided for @chatOfferHeading.
+  ///
+  /// In id, this message translates to:
+  /// **'Bantuan Langsung Tanpa Ribet'**
+  String get chatOfferHeading;
+
+  /// No description provided for @chatOfferDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Kami bisa buatkan contoh surat undangan Bipartit dengan informasi yang Anda ceritakan:'**
+  String get chatOfferDescription;
+
+  /// No description provided for @chatFeedbackQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Apakah penjelasan ini jelas?'**
+  String get chatFeedbackQuestion;
+
+  /// No description provided for @chatFeedbackHelpful.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjelasan ini membantu'**
+  String get chatFeedbackHelpful;
+
+  /// No description provided for @chatFeedbackNotHelpful.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjelasan ini belum membantu'**
+  String get chatFeedbackNotHelpful;
+
+  /// No description provided for @chatFollowUpsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih Pertanyaan Lanjutan yang Sering Ditanyakan:'**
+  String get chatFollowUpsTitle;
+
+  /// No description provided for @chatInputPlaceholder.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanyakan masalah Anda disini'**
+  String get chatInputPlaceholder;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim pertanyaan'**
+  String get chatSend;
+
+  /// No description provided for @chatEmptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada hal hukum yang ingin Anda tanyakan?'**
+  String get chatEmptyTitle;
+
+  /// No description provided for @chatEmptyDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Ceritakan dengan singkat. Hindari mengirim nomor identitas atau informasi pribadi yang tidak diperlukan.'**
+  String get chatEmptyDescription;
+
+  /// No description provided for @chatExampleOne.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya diminta berhenti bekerja. Apa langkah awal yang aman?'**
+  String get chatExampleOne;
+
+  /// No description provided for @chatExampleTwo.
+  ///
+  /// In id, this message translates to:
+  /// **'Penagih menghubungi orang lain. Apa yang sebaiknya saya lakukan?'**
+  String get chatExampleTwo;
+
+  /// No description provided for @chatExampleThree.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa yang perlu saya periksa sebelum menandatangani perjanjian?'**
+  String get chatExampleThree;
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In id, this message translates to:
+  /// **'Sahabat Keadilan sedang menyiapkan jawaban…'**
+  String get chatTyping;
+
+  /// No description provided for @chatLoadingHistory.
+  ///
+  /// In id, this message translates to:
+  /// **'Memuat riwayat percakapan…'**
+  String get chatLoadingHistory;
+
+  /// No description provided for @chatSessionFallback.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi Konsultasi'**
+  String get chatSessionFallback;
+
+  /// No description provided for @chatLowConfidence.
+  ///
+  /// In id, this message translates to:
+  /// **'Jawaban ini kurang pasti. Sebaiknya tanyakan kembali kepada LBH atau Posbakum.'**
+  String get chatLowConfidence;
+
+  /// No description provided for @chatOutOfScope.
+  ///
+  /// In id, this message translates to:
+  /// **'Pertanyaan ini berada di luar topik layanan Tanya AI.'**
+  String get chatOutOfScope;
+
+  /// No description provided for @chatFailureNetwork.
+  ///
+  /// In id, this message translates to:
+  /// **'Koneksi terputus. Periksa internet Anda lalu coba lagi.'**
+  String get chatFailureNetwork;
+
+  /// No description provided for @chatFailureTimeout.
+  ///
+  /// In id, this message translates to:
+  /// **'Jawaban belum diterima karena proses terlalu lama. Coba lagi.'**
+  String get chatFailureTimeout;
+
+  /// No description provided for @chatFailureServer.
+  ///
+  /// In id, this message translates to:
+  /// **'Jawaban belum dapat dimuat. Coba lagi sebentar.'**
+  String get chatFailureServer;
+
+  /// No description provided for @chatFailureQuotaUser.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas penggunaan harian Anda sudah tercapai. Silakan coba lagi besok.'**
+  String get chatFailureQuotaUser;
+
+  /// No description provided for @chatFailureQuotaGlobal.
+  ///
+  /// In id, this message translates to:
+  /// **'Layanan sedang ramai. Silakan coba lagi nanti.'**
+  String get chatFailureQuotaGlobal;
+
+  /// No description provided for @chatFailureBadOutput.
+  ///
+  /// In id, this message translates to:
+  /// **'Jawaban belum dapat diproses dengan baik. Silakan coba lagi.'**
+  String get chatFailureBadOutput;
+
+  /// No description provided for @chatRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get chatRetry;
+
+  /// No description provided for @chatHistoryFailure.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat percakapan belum dapat dimuat.'**
+  String get chatHistoryFailure;
+
+  /// No description provided for @chatTransparencyLead.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan Transparansi: Jawaban AI disederhanakan dari undang-undang resmi Indonesia'**
+  String get chatTransparencyLead;
+
+  /// No description provided for @chatTransparencyTail.
+  ///
+  /// In id, this message translates to:
+  /// **'untuk panduan awal warga. Bukan pengganti penetapan hakim pengadilan.'**
+  String get chatTransparencyTail;
+
+  /// No description provided for @letterDiscussionPoints.
+  ///
+  /// In id, this message translates to:
+  /// **'Pokok bahasan perundingan'**
+  String get letterDiscussionPoints;
+
+  /// No description provided for @letterDiscussionPointsHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Tuliskan hal yang ingin dibahas dalam pertemuan.'**
+  String get letterDiscussionPointsHelp;
+
+  /// No description provided for @letterDesiredOutcome.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasil yang diharapkan'**
+  String get letterDesiredOutcome;
+
+  /// No description provided for @letterDesiredOutcomeHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Tuliskan penyelesaian yang ingin Anda ajukan atau sepakati.'**
+  String get letterDesiredOutcomeHelp;
+
+  /// No description provided for @letterInvitedPartyName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pihak yang diundang'**
+  String get letterInvitedPartyName;
+
+  /// No description provided for @letterInvitedPartyRole.
+  ///
+  /// In id, this message translates to:
+  /// **'Jabatan atau hubungan dengan pembuat surat (opsional)'**
+  String get letterInvitedPartyRole;
+
+  /// No description provided for @letterInvitedPartyRoleHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: pimpinan perusahaan, pemilik tanah, atau pihak terkait lainnya.'**
+  String get letterInvitedPartyRoleHelp;
+
+  /// No description provided for @letterInvitedPartyRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi nama pihak yang ingin Anda ajak berunding.'**
+  String get letterInvitedPartyRequired;
 }
 
 class _AppLocalizationsDelegate

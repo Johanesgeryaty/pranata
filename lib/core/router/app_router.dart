@@ -9,6 +9,8 @@ import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/auth_screens.dart';
 import '../../features/auth/presentation/profile_screen.dart';
+import '../../features/chat/presentation/chat_screen.dart';
+import '../../features/letters/data/letter_prefill.dart';
 import '../../features/letters/presentation/letters_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/placeholder_tab_screen.dart';
@@ -88,13 +90,8 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: '/chat',
-                builder: (BuildContext context, GoRouterState state) {
-                  final AppLocalizations strings = AppLocalizations.of(context);
-                  return PlaceholderTabScreen(
-                    title: strings.navChat,
-                    icon: Icons.forum_outlined,
-                  );
-                },
+                builder: (BuildContext context, GoRouterState state) =>
+                    const ChatScreen(),
               ),
             ],
           ),
@@ -117,8 +114,12 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/letters',
                 builder: (BuildContext context, GoRouterState state) {
+                  final extra = state.extra;
                   return LettersScreen(
                     initialType: state.uri.queryParameters['type'],
+                    initialPrefill: extra is Map<String, dynamic>
+                        ? extra
+                        : decodePrefill(state.uri.queryParameters['prefill']),
                   );
                 },
               ),

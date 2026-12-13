@@ -1,0 +1,293 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/errors/app_failure.dart';
+import '../../../core/theme/colors.dart';
+import '../../../core/widgets/pranata_app_bar.dart';
+import '../../../l10n/app_localizations.dart';
+import '../domain/chat_answer.dart';
+import 'chat_notifier.dart';
+import 'chat_widgets.dart';
+
+class ChatScreen extends ConsumerStatefulWidget {
+  const ChatScreen({super.key});
+
+  @override
+  ConsumerState<ChatScreen> createState() => _ChatScreenState();
+}
+
+class _ChatScreenState extends ConsumerState<ChatScreen> {
+  final TextEditingController _input = TextEditingController();
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _input.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _send(String value) {
+    if (value.trim().isEmpty) return;
+    _input.clear();
+    unawaited(ref.read(chatNotifierProvider).send(value));
+  }
+
+  void _scrollToLatest() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scroll.hasClients) return;
+      _scroll.animateTo(
+        _scroll.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  void _openLetter(ChatLetterOffer offer) {
+    final type = offer.type.isEmpty ? 'bipartite_invitation' : offer.type;
+    context.go(
+      '/letters?type=${Uri.encodeQueryComponent(type)}',
+      extra: offer.prefill,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final notifier = ref.watch(chatNotifierProvider);
+    ref.listen<ChatNotifier>(chatNotifierProvider, (previous, next) {
+      if (previous?.entries.length != next.entries.length ||
+          previous?.isSending != next.isSending) {
+        _scrollToLatest();
+      }
+    });
+    final entries = notifier.entries;
+    ChatAnswer? latestAnswer;
+    for (final entry in entries.reversed) {
+      if (entry.answer != null) {
+        latestAnswer = entry.answer;
+        break;
+      }
+    }
+    final title = notifier.sessionTitle.isEmpty
+        ? strings.chatSessionFallback
+        : notifier.sessionTitle;
+
+    return Scaffold(
+      backgroundColor: PranataColors.background,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: <Widget>[
+            const PranataAppBar(),
+            Expanded(
+              child: ListView(
+                controller: _scroll,
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+                children: <Widget>[
+                  const PersonaHeader(),
+                  const SizedBox(height: 20),
+                  Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: PranataColors.safeContainer,
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: Text(
+                        '${strings.chatToday} • $title',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: PranataColors.textSecondary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  if (notifier.loadFailed && entries.isEmpty)
+                    _HistoryFailure(onRetry: notifier.loadHistory),
+                  if (notifier.isLoading && entries.isEmpty)
+                    _TypingIndicator(text: strings.chatLoadingHistory),
+                  if (!notifier.isLoading &&
+                      !notifier.loadFailed &&
+                      entries.isEmpty)
+                    _EmptyChat(onQuestion: _send),
+                  for (final entry in entries) ...<Widget>[
+                    if (entry.isUser)
+                      ChatBubbleUser(
+                        text: entry.content,
+                        time: TimeOfDay.fromDateTime(entry.createdAt)
+                            .format(context),
+                      )
+                    else
+                      ChatBubbleAi(
+                        entry: entry,
+                        onFeedback: (value) =>
+                            unawaited(notifier.setFeedback(entry.id, value)),
+                        onLetterOffer: _openLetter,
+                        onFollowUp: _send,
+                      ),
+                    const SizedBox(height: 16),
+                  ],
+                  if (notifier.isSending)
+                    _TypingIndicator(text: strings.chatTyping),
+                  if (notifier.failure case final failure?)
+                    _ChatFailure(
+                      message: _failureMessage(strings, failure),
+                      retryLabel: strings.chatRetry,
+                      onRetry: () => unawaited(notifier.retryLast()),
+                    ),
+                ],
+              ),
+            ),
+            ChatInputBar(
+              controller: _input,
+              isSending: notifier.isSending,
+              onSend: () => _send(_input.text),
+            ),
+            ChatTransparencyNote(
+              sources: latestAnswer?.sources ?? const <ChatSource>[],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _failureMessage(AppLocalizations strings, AppFailureType type) =>
+      switch (type) {
+        AppFailureType.network => strings.chatFailureNetwork,
+        AppFailureType.timeout => strings.chatFailureTimeout,
+        AppFailureType.quotaUser => strings.chatFailureQuotaUser,
+        AppFailureType.quotaGlobal => strings.chatFailureQuotaGlobal,
+        AppFailureType.badOutput => strings.chatFailureBadOutput,
+        _ => strings.chatFailureServer,
+      };
+}
+
+class _EmptyChat extends StatelessWidget {
+  const _EmptyChat({required this.onQuestion});
+  final ValueChanged<String> onQuestion;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final examples = <String>[
+      strings.chatExampleOne,
+      strings.chatExampleTwo,
+      strings.chatExampleThree,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(
+          strings.chatEmptyTitle,
+          style: Theme.of(context).textTheme.titleLarge
+              ?.copyWith(color: PranataColors.primary),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          strings.chatEmptyDescription,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: PranataColors.textSecondary),
+        ),
+        const SizedBox(height: 12),
+        for (final example in examples)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: OutlinedButton.icon(
+              onPressed: () => onQuestion(example),
+              icon: const Icon(Icons.chat_bubble_outline_rounded),
+              label: Text(example, textAlign: TextAlign.left),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+                alignment: Alignment.centerLeft,
+                foregroundColor: PranataColors.primary,
+                backgroundColor: PranataColors.surfaceTint2,
+                side: BorderSide.none,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _TypingIndicator extends StatelessWidget {
+  const _TypingIndicator({required this.text});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: PranataColors.surface,
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      children: <Widget>[
+        const SizedBox.square(
+          dimension: 18,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text)),
+      ],
+    ),
+  );
+}
+
+class _ChatFailure extends StatelessWidget {
+  const _ChatFailure({
+    required this.message,
+    required this.retryLabel,
+    required this.onRetry,
+  });
+  final String message;
+  final String retryLabel;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: PranataColors.dangerContainer,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Row(
+      children: <Widget>[
+        const Icon(Icons.error_outline_rounded, color: PranataColors.danger),
+        const SizedBox(width: 8),
+        Expanded(child: Text(message)),
+        TextButton(onPressed: onRetry, child: Text(retryLabel)),
+      ],
+    ),
+  );
+}
+
+class _HistoryFailure extends StatelessWidget {
+  const _HistoryFailure({required this.onRetry});
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    return _ChatFailure(
+      message: strings.chatHistoryFailure,
+      retryLabel: strings.chatRetry,
+      onRetry: onRetry,
+    );
+  }
+}

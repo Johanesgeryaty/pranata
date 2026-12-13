@@ -35,7 +35,7 @@ Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & a
 **Selesai jika:** alur onboarding → daftar/masuk (mock) → Beranda berjalan; tanpa sesi tab utama tidak bisa dibuka; tampilan cocok `app/06`–`10`.
 
 ## Fase 2 — Buat Surat (tanpa AI dulu)
-- [x] Template surat empat jenis + bipartit via deep link di assets/legal/letter_templates; semua status draft, tanpa rujukan hukum yang belum diverifikasi
+- [x] Template lima jenis surat (Bipartit tersedia sebagai kartu kelima dan tetap mendukung prefill dari Tanya AI) di assets/legal/letter_templates; semua status draft, tanpa rujukan hukum yang belum diverifikasi
 - [x] Layar pilih jenis, StepProgress, form Langkah 1 (LabeledTextField, SKTM RadioCard), dan validasi
 - [x] Field khusus tiap jenis surat dan panduan SKTM dengan catatan persyaratan lokal dapat berbeda
 - [x] Pratinjau realtime memakai Courier Prime, tanggal dinamis, dan autosave draf lokal dengan Drift
@@ -59,10 +59,10 @@ Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & a
 **Selesai jika:** pemanggilan tiap function dengan JWT pengguna login mengembalikan JSON valid; tanpa JWT (atau hanya anon key) ditolak; Google & email masuk di perangkat nyata; tidak ada secret di repo.
 
 ## Fase 4 — Tanya AI (klien)
-- [ ] `PersonaHeader`, `ChatBubbleUser/Ai`, `NumberedStep`, `LetterOfferBox`, `FeedbackRow`, `FollowUpChips`, `ChatInputBar`, catatan transparansi
-- [ ] Repository (Mock + Remote), `ChatNotifier`, riwayat lokal (drift)
-- [ ] Render `ChatAnswer`; tombol tawaran surat → Buat Surat dengan `prefill`
-- [ ] State: kosong (contoh pertanyaan), mengetik, error, offline, kuota habis, out-of-scope, confidence rendah
+- [x] `PersonaHeader`, `ChatBubbleUser/Ai`, `NumberedStep`, `LetterOfferBox`, `FeedbackRow`, `FollowUpChips`, `ChatInputBar`, catatan transparansi
+- [x] Repository (Mock + Remote), `ChatNotifier`, riwayat lokal (drift) terpisah per akun
+- [x] Render `ChatAnswer`; tombol tawaran surat → Buat Surat dengan `prefill`
+- [x] State: kosong (contoh pertanyaan), mengetik, error, offline, kuota habis, out-of-scope, confidence rendah
 **Selesai jika:** alur "PHK tanpa pesangon" → langkah → tawaran Bipartit → surat terisi, sesuai `app/02-tanya-ai-full.png`.
 
 ## Fase 5 — Cek Surat (klien)

@@ -23,6 +23,8 @@ Sejak putaran 5 (rancangan diperbaiki), tangkapan `app/` sudah sesuai keputusan;
 | K14 | **Login Facebook dihapus** (tampilan putaran 5): hanya email + kata sandi dan Google. |
 | K15 | **Buat Surat 4 langkah** ("Langkah 1 dari 4 · 25% Selesai"); isi Langkah 2–4 masih asumsi A2. |
 | K16 | Sumber utama `regulations.json` di `supabase/functions/_shared/legal/`; app memakai salinan hasil sync. |
+| K17 | **Surat Bipartit menjadi kartu kelima** di daftar "Pilih Jenis Surat", setelah Surat Kuasa Dokumen Keluarga. Tangkapan `04-buat-surat-full.png` menampilkan 4 kartu, sedangkan aplikasi kini punya 5; kedua jalur (pilih kartu langsung dan tawaran Tanya AI dengan `prefill`) didukung. |
+| K18 | **Surat Undangan Perundingan (Bipartit) bersifat umum** untuk mengajak pihak lain berunding (termasuk perusahaan, pemilik tanah, atau pihak berselisih). Form meminta nama pihak yang diundang (wajib), jabatan/hubungan (opsional), usulan waktu/tempat, dan pokok bahasan; tawaran AI untuk PHK mengisi awal “Pimpinan perusahaan” yang tetap bisa diedit. Prompt AI yang telah ter-deploy masih perlu ditinjau agar aturan tawarannya mencakup perselisihan yang masih bisa dirundingkan; jangan ubah fungsi/deploy sebelum ditinjau. |
 
 ## B. Tangkapan layar yang berbeda dari keputusan
 
@@ -31,6 +33,7 @@ Semua selisih putaran sebelumnya **sudah diperbaiki di rancangan** (putaran 5): 
 | Tangkapan | Catatan | Yang berlaku |
 |---|---|---|
 | `07-onboarding-2.png` | Tertulis "anda" (huruf kecil) | "Anda" (EYD, K8) |
+| `04-buat-surat-full.png` | Tangkapan menampilkan 4 kartu dan label Bipartit lama; aplikasi kini menampilkan 5 kartu dengan judul “Surat Undangan Perundingan (Bipartit)” sebagai kartu terakhir (K17–K18) | Daftar aplikasi memakai teks dan form umum K18; tangkapan tetap menjadi acuan visual empat kartu lainnya |
 | *(tidak ada)* | Layar Ganti Kata Sandi & Langkah 2–4 Buat Surat belum punya tangkapan | Dirancang minimal (`SCREENS.md` §0A.D, §4) |
 
 ## C. Kesesuaian layar (hasil cek)

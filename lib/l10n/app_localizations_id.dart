@@ -321,6 +321,17 @@ class AppLocalizationsId extends AppLocalizations {
       'Untuk memberi kuasa pengurusan dokumen keluarga kepada orang yang Anda percaya.';
 
   @override
+  String get letterTypeBipartite => 'Surat Undangan Perundingan (Bipartit)';
+
+  @override
+  String get letterTypeBipartiteSubtitle =>
+      'Ajak pihak terkait berunding lebih dulu';
+
+  @override
+  String get letterTypeBipartiteDescription =>
+      'Gunakan sebagai langkah pertama untuk mengajak pihak lain berunding secara damai sebelum menempuh jalur lain, misalnya perusahaan, pemilik tanah, atau pihak yang berselisih dengan Anda. Cocok saat masalahnya masih bisa dibicarakan.';
+
+  @override
   String get letterStep1Title => 'Data Diri & Cerita Masalah';
 
   @override
@@ -641,4 +652,162 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get profileDeleteUnavailable =>
       'Hapus akun & semua data (belum tersedia)';
+
+  @override
+  String get chatPersonaName => 'Sahabat Keadilan';
+
+  @override
+  String get chatPersonaStatus => 'Bahasa Santun & Awam';
+
+  @override
+  String get chatPersonaDescription =>
+      'Pendamping hukum pribadi. Bebas istilah rumit, langsung solusi.';
+
+  @override
+  String get chatToday => 'Hari Ini';
+
+  @override
+  String get chatQuestionLabel => 'Pertanyaan Anda';
+
+  @override
+  String get chatAnswerLabel => 'Jawaban Sahabat Keadilan';
+
+  @override
+  String get chatReadStatus => 'Terbaca';
+
+  @override
+  String get chatCalculatedStatus => 'Dihitung otomatis';
+
+  @override
+  String get chatWelcome =>
+      'Jangan panik ya, Anda tidak sendirian. Mari kita amankan hak Anda langkah demi langkah secara sederhana:';
+
+  @override
+  String get chatOfferHeading => 'Bantuan Langsung Tanpa Ribet';
+
+  @override
+  String get chatOfferDescription =>
+      'Kami bisa buatkan contoh surat undangan Bipartit dengan informasi yang Anda ceritakan:';
+
+  @override
+  String get chatFeedbackQuestion => 'Apakah penjelasan ini jelas?';
+
+  @override
+  String get chatFeedbackHelpful => 'Penjelasan ini membantu';
+
+  @override
+  String get chatFeedbackNotHelpful => 'Penjelasan ini belum membantu';
+
+  @override
+  String get chatFollowUpsTitle =>
+      'Pilih Pertanyaan Lanjutan yang Sering Ditanyakan:';
+
+  @override
+  String get chatInputPlaceholder => 'Tanyakan masalah Anda disini';
+
+  @override
+  String get chatSend => 'Kirim pertanyaan';
+
+  @override
+  String get chatEmptyTitle => 'Ada hal hukum yang ingin Anda tanyakan?';
+
+  @override
+  String get chatEmptyDescription =>
+      'Ceritakan dengan singkat. Hindari mengirim nomor identitas atau informasi pribadi yang tidak diperlukan.';
+
+  @override
+  String get chatExampleOne =>
+      'Saya diminta berhenti bekerja. Apa langkah awal yang aman?';
+
+  @override
+  String get chatExampleTwo =>
+      'Penagih menghubungi orang lain. Apa yang sebaiknya saya lakukan?';
+
+  @override
+  String get chatExampleThree =>
+      'Apa yang perlu saya periksa sebelum menandatangani perjanjian?';
+
+  @override
+  String get chatTyping => 'Sahabat Keadilan sedang menyiapkan jawaban…';
+
+  @override
+  String get chatLoadingHistory => 'Memuat riwayat percakapan…';
+
+  @override
+  String get chatSessionFallback => 'Sesi Konsultasi';
+
+  @override
+  String get chatLowConfidence =>
+      'Jawaban ini kurang pasti. Sebaiknya tanyakan kembali kepada LBH atau Posbakum.';
+
+  @override
+  String get chatOutOfScope =>
+      'Pertanyaan ini berada di luar topik layanan Tanya AI.';
+
+  @override
+  String get chatFailureNetwork =>
+      'Koneksi terputus. Periksa internet Anda lalu coba lagi.';
+
+  @override
+  String get chatFailureTimeout =>
+      'Jawaban belum diterima karena proses terlalu lama. Coba lagi.';
+
+  @override
+  String get chatFailureServer =>
+      'Jawaban belum dapat dimuat. Coba lagi sebentar.';
+
+  @override
+  String get chatFailureQuotaUser =>
+      'Batas penggunaan harian Anda sudah tercapai. Silakan coba lagi besok.';
+
+  @override
+  String get chatFailureQuotaGlobal =>
+      'Layanan sedang ramai. Silakan coba lagi nanti.';
+
+  @override
+  String get chatFailureBadOutput =>
+      'Jawaban belum dapat diproses dengan baik. Silakan coba lagi.';
+
+  @override
+  String get chatRetry => 'Coba lagi';
+
+  @override
+  String get chatHistoryFailure => 'Riwayat percakapan belum dapat dimuat.';
+
+  @override
+  String get chatTransparencyLead =>
+      'Catatan Transparansi: Jawaban AI disederhanakan dari undang-undang resmi Indonesia';
+
+  @override
+  String get chatTransparencyTail =>
+      'untuk panduan awal warga. Bukan pengganti penetapan hakim pengadilan.';
+
+  @override
+  String get letterDiscussionPoints => 'Pokok bahasan perundingan';
+
+  @override
+  String get letterDiscussionPointsHelp =>
+      'Tuliskan hal yang ingin dibahas dalam pertemuan.';
+
+  @override
+  String get letterDesiredOutcome => 'Hasil yang diharapkan';
+
+  @override
+  String get letterDesiredOutcomeHelp =>
+      'Tuliskan penyelesaian yang ingin Anda ajukan atau sepakati.';
+
+  @override
+  String get letterInvitedPartyName => 'Nama pihak yang diundang';
+
+  @override
+  String get letterInvitedPartyRole =>
+      'Jabatan atau hubungan dengan pembuat surat (opsional)';
+
+  @override
+  String get letterInvitedPartyRoleHelp =>
+      'Contoh: pimpinan perusahaan, pemilik tanah, atau pihak terkait lainnya.';
+
+  @override
+  String get letterInvitedPartyRequired =>
+      'Isi nama pihak yang ingin Anda ajak berunding.';
 }

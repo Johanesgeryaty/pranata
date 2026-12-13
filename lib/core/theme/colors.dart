@@ -6,11 +6,13 @@ abstract final class PranataColors {
   static const Color primaryGradientEnd = Color(0xFF026491);
   static const Color secondaryLight = Color(0xFFC8E6FF);
   static const Color iconBlueSoft = Color(0xFFD3E4FF);
+  static const Color userBubble = Color(0xFF7CC9FD);
   static const Color accentYellow = Color(0xFFFFE082);
   static const Color background = Color(0xFFFAF8FF);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color surfaceTint = Color(0xFFF2F3FF);
   static const Color surfaceTint2 = Color(0xFFEAEDFF);
+  static const Color safeContainer = Color(0xFFE2E7FF);
   static const Color textPrimary = Color(0xFF131B2E);
   static const Color textSecondary = Color(0xFF424750);
   static const Color danger = Color(0xFFBA1A1A);

@@ -20,7 +20,20 @@ class LetterDrafts extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
 
-@DriftDatabase(tables: <Type>[LetterDrafts])
+class LocalChatEntries extends Table {
+  TextColumn get id => text()();
+  TextColumn get sessionId => text()();
+  TextColumn get role => text()();
+  TextColumn get content => text()();
+  TextColumn get answerJson => text().nullable()();
+  IntColumn get feedback => integer().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+@DriftDatabase(tables: <Type>[LetterDrafts, LocalChatEntries])
 class LetterDatabase extends _$LetterDatabase {
   LetterDatabase({String name = 'pranata_letters'})
     : super(
@@ -38,7 +51,15 @@ class LetterDatabase extends _$LetterDatabase {
   LetterDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (Migrator migrator) => migrator.createAll(),
+    onUpgrade: (Migrator migrator, int from, int to) async {
+      if (from < 2) await migrator.createTable(localChatEntries);
+    },
+  );
 
   Future<Map<String, dynamic>?> loadCurrentDraft() async {
     final row = await (select(
@@ -62,6 +83,43 @@ class LetterDatabase extends _$LetterDatabase {
         payload: jsonEncode(data),
         updatedAt: DateTime.now(),
       ),
+    );
+  }
+
+  Future<List<LocalChatEntry>> loadChatHistory({int limit = 100}) async {
+    final rows =
+        await (select(localChatEntries)
+              ..orderBy(<OrderingTerm Function($LocalChatEntriesTable)>[
+                (table) => OrderingTerm.desc(table.createdAt),
+              ])
+              ..limit(limit))
+            .get();
+    return rows.reversed.toList(growable: false);
+  }
+
+  Future<void> saveChatEntry({
+    required String id,
+    required String sessionId,
+    required String role,
+    required String content,
+    String? answerJson,
+    DateTime? createdAt,
+  }) async {
+    await into(localChatEntries).insertOnConflictUpdate(
+      LocalChatEntriesCompanion.insert(
+        id: id,
+        sessionId: sessionId,
+        role: role,
+        content: content,
+        answerJson: Value<String?>(answerJson),
+        createdAt: createdAt ?? DateTime.now(),
+      ),
+    );
+  }
+
+  Future<void> saveChatFeedback(String id, int? value) async {
+    await (update(localChatEntries)..where((row) => row.id.equals(id))).write(
+      LocalChatEntriesCompanion(feedback: Value<int?>(value)),
     );
   }
 }
