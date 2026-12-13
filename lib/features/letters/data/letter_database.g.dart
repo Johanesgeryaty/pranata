@@ -781,6 +781,423 @@ class LocalChatEntriesCompanion extends UpdateCompanion<LocalChatEntry> {
   }
 }
 
+class $LocalScannedDocumentsTable extends LocalScannedDocuments
+    with TableInfo<$LocalScannedDocumentsTable, LocalScannedDocument> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalScannedDocumentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceTypeMeta = const VerificationMeta(
+    'sourceType',
+  );
+  @override
+  late final GeneratedColumn<String> sourceType = GeneratedColumn<String>(
+    'source_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _analysisJsonMeta = const VerificationMeta(
+    'analysisJson',
+  );
+  @override
+  late final GeneratedColumn<String> analysisJson = GeneratedColumn<String>(
+    'analysis_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    sourceType,
+    category,
+    title,
+    analysisJson,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_scanned_documents';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalScannedDocument> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('source_type')) {
+      context.handle(
+        _sourceTypeMeta,
+        sourceType.isAcceptableOrUnknown(data['source_type']!, _sourceTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceTypeMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('analysis_json')) {
+      context.handle(
+        _analysisJsonMeta,
+        analysisJson.isAcceptableOrUnknown(
+          data['analysis_json']!,
+          _analysisJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_analysisJsonMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalScannedDocument map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalScannedDocument(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      sourceType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_type'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      analysisJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}analysis_json'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalScannedDocumentsTable createAlias(String alias) {
+    return $LocalScannedDocumentsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalScannedDocument extends DataClass
+    implements Insertable<LocalScannedDocument> {
+  final String id;
+  final String sourceType;
+  final String category;
+  final String title;
+  final String analysisJson;
+  final DateTime createdAt;
+  const LocalScannedDocument({
+    required this.id,
+    required this.sourceType,
+    required this.category,
+    required this.title,
+    required this.analysisJson,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['source_type'] = Variable<String>(sourceType);
+    map['category'] = Variable<String>(category);
+    map['title'] = Variable<String>(title);
+    map['analysis_json'] = Variable<String>(analysisJson);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  LocalScannedDocumentsCompanion toCompanion(bool nullToAbsent) {
+    return LocalScannedDocumentsCompanion(
+      id: Value(id),
+      sourceType: Value(sourceType),
+      category: Value(category),
+      title: Value(title),
+      analysisJson: Value(analysisJson),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory LocalScannedDocument.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalScannedDocument(
+      id: serializer.fromJson<String>(json['id']),
+      sourceType: serializer.fromJson<String>(json['sourceType']),
+      category: serializer.fromJson<String>(json['category']),
+      title: serializer.fromJson<String>(json['title']),
+      analysisJson: serializer.fromJson<String>(json['analysisJson']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'sourceType': serializer.toJson<String>(sourceType),
+      'category': serializer.toJson<String>(category),
+      'title': serializer.toJson<String>(title),
+      'analysisJson': serializer.toJson<String>(analysisJson),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  LocalScannedDocument copyWith({
+    String? id,
+    String? sourceType,
+    String? category,
+    String? title,
+    String? analysisJson,
+    DateTime? createdAt,
+  }) => LocalScannedDocument(
+    id: id ?? this.id,
+    sourceType: sourceType ?? this.sourceType,
+    category: category ?? this.category,
+    title: title ?? this.title,
+    analysisJson: analysisJson ?? this.analysisJson,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  LocalScannedDocument copyWithCompanion(LocalScannedDocumentsCompanion data) {
+    return LocalScannedDocument(
+      id: data.id.present ? data.id.value : this.id,
+      sourceType: data.sourceType.present
+          ? data.sourceType.value
+          : this.sourceType,
+      category: data.category.present ? data.category.value : this.category,
+      title: data.title.present ? data.title.value : this.title,
+      analysisJson: data.analysisJson.present
+          ? data.analysisJson.value
+          : this.analysisJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalScannedDocument(')
+          ..write('id: $id, ')
+          ..write('sourceType: $sourceType, ')
+          ..write('category: $category, ')
+          ..write('title: $title, ')
+          ..write('analysisJson: $analysisJson, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, sourceType, category, title, analysisJson, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalScannedDocument &&
+          other.id == this.id &&
+          other.sourceType == this.sourceType &&
+          other.category == this.category &&
+          other.title == this.title &&
+          other.analysisJson == this.analysisJson &&
+          other.createdAt == this.createdAt);
+}
+
+class LocalScannedDocumentsCompanion
+    extends UpdateCompanion<LocalScannedDocument> {
+  final Value<String> id;
+  final Value<String> sourceType;
+  final Value<String> category;
+  final Value<String> title;
+  final Value<String> analysisJson;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const LocalScannedDocumentsCompanion({
+    this.id = const Value.absent(),
+    this.sourceType = const Value.absent(),
+    this.category = const Value.absent(),
+    this.title = const Value.absent(),
+    this.analysisJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalScannedDocumentsCompanion.insert({
+    required String id,
+    required String sourceType,
+    required String category,
+    required String title,
+    required String analysisJson,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       sourceType = Value(sourceType),
+       category = Value(category),
+       title = Value(title),
+       analysisJson = Value(analysisJson),
+       createdAt = Value(createdAt);
+  static Insertable<LocalScannedDocument> custom({
+    Expression<String>? id,
+    Expression<String>? sourceType,
+    Expression<String>? category,
+    Expression<String>? title,
+    Expression<String>? analysisJson,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (sourceType != null) 'source_type': sourceType,
+      if (category != null) 'category': category,
+      if (title != null) 'title': title,
+      if (analysisJson != null) 'analysis_json': analysisJson,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalScannedDocumentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? sourceType,
+    Value<String>? category,
+    Value<String>? title,
+    Value<String>? analysisJson,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return LocalScannedDocumentsCompanion(
+      id: id ?? this.id,
+      sourceType: sourceType ?? this.sourceType,
+      category: category ?? this.category,
+      title: title ?? this.title,
+      analysisJson: analysisJson ?? this.analysisJson,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (sourceType.present) {
+      map['source_type'] = Variable<String>(sourceType.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (analysisJson.present) {
+      map['analysis_json'] = Variable<String>(analysisJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalScannedDocumentsCompanion(')
+          ..write('id: $id, ')
+          ..write('sourceType: $sourceType, ')
+          ..write('category: $category, ')
+          ..write('title: $title, ')
+          ..write('analysisJson: $analysisJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LetterDatabase extends GeneratedDatabase {
   _$LetterDatabase(QueryExecutor e) : super(e);
   $LetterDatabaseManager get managers => $LetterDatabaseManager(this);
@@ -788,6 +1205,8 @@ abstract class _$LetterDatabase extends GeneratedDatabase {
   late final $LocalChatEntriesTable localChatEntries = $LocalChatEntriesTable(
     this,
   );
+  late final $LocalScannedDocumentsTable localScannedDocuments =
+      $LocalScannedDocumentsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -795,6 +1214,7 @@ abstract class _$LetterDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     letterDrafts,
     localChatEntries,
+    localScannedDocuments,
   ];
 }
 
@@ -1249,6 +1669,260 @@ typedef $$LocalChatEntriesTableProcessedTableManager =
       LocalChatEntry,
       PrefetchHooks Function()
     >;
+typedef $$LocalScannedDocumentsTableCreateCompanionBuilder =
+    LocalScannedDocumentsCompanion Function({
+      required String id,
+      required String sourceType,
+      required String category,
+      required String title,
+      required String analysisJson,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$LocalScannedDocumentsTableUpdateCompanionBuilder =
+    LocalScannedDocumentsCompanion Function({
+      Value<String> id,
+      Value<String> sourceType,
+      Value<String> category,
+      Value<String> title,
+      Value<String> analysisJson,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$LocalScannedDocumentsTableFilterComposer
+    extends Composer<_$LetterDatabase, $LocalScannedDocumentsTable> {
+  $$LocalScannedDocumentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceType => $composableBuilder(
+    column: $table.sourceType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get analysisJson => $composableBuilder(
+    column: $table.analysisJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalScannedDocumentsTableOrderingComposer
+    extends Composer<_$LetterDatabase, $LocalScannedDocumentsTable> {
+  $$LocalScannedDocumentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceType => $composableBuilder(
+    column: $table.sourceType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get analysisJson => $composableBuilder(
+    column: $table.analysisJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalScannedDocumentsTableAnnotationComposer
+    extends Composer<_$LetterDatabase, $LocalScannedDocumentsTable> {
+  $$LocalScannedDocumentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceType => $composableBuilder(
+    column: $table.sourceType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get analysisJson => $composableBuilder(
+    column: $table.analysisJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$LocalScannedDocumentsTableTableManager
+    extends
+        RootTableManager<
+          _$LetterDatabase,
+          $LocalScannedDocumentsTable,
+          LocalScannedDocument,
+          $$LocalScannedDocumentsTableFilterComposer,
+          $$LocalScannedDocumentsTableOrderingComposer,
+          $$LocalScannedDocumentsTableAnnotationComposer,
+          $$LocalScannedDocumentsTableCreateCompanionBuilder,
+          $$LocalScannedDocumentsTableUpdateCompanionBuilder,
+          (
+            LocalScannedDocument,
+            BaseReferences<
+              _$LetterDatabase,
+              $LocalScannedDocumentsTable,
+              LocalScannedDocument
+            >,
+          ),
+          LocalScannedDocument,
+          PrefetchHooks Function()
+        > {
+  $$LocalScannedDocumentsTableTableManager(
+    _$LetterDatabase db,
+    $LocalScannedDocumentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalScannedDocumentsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$LocalScannedDocumentsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$LocalScannedDocumentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> sourceType = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> analysisJson = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalScannedDocumentsCompanion(
+                id: id,
+                sourceType: sourceType,
+                category: category,
+                title: title,
+                analysisJson: analysisJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String sourceType,
+                required String category,
+                required String title,
+                required String analysisJson,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => LocalScannedDocumentsCompanion.insert(
+                id: id,
+                sourceType: sourceType,
+                category: category,
+                title: title,
+                analysisJson: analysisJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $LocalScannedDocumentsTable,
+                    LocalScannedDocument
+                  >(table),
+                  BaseReferences<
+                    _$LetterDatabase,
+                    $LocalScannedDocumentsTable,
+                    LocalScannedDocument
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalScannedDocumentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LetterDatabase,
+      $LocalScannedDocumentsTable,
+      LocalScannedDocument,
+      $$LocalScannedDocumentsTableFilterComposer,
+      $$LocalScannedDocumentsTableOrderingComposer,
+      $$LocalScannedDocumentsTableAnnotationComposer,
+      $$LocalScannedDocumentsTableCreateCompanionBuilder,
+      $$LocalScannedDocumentsTableUpdateCompanionBuilder,
+      (
+        LocalScannedDocument,
+        BaseReferences<
+          _$LetterDatabase,
+          $LocalScannedDocumentsTable,
+          LocalScannedDocument
+        >,
+      ),
+      LocalScannedDocument,
+      PrefetchHooks Function()
+    >;
 
 class $LetterDatabaseManager {
   final _$LetterDatabase _db;
@@ -1257,4 +1931,6 @@ class $LetterDatabaseManager {
       $$LetterDraftsTableTableManager(_db, _db.letterDrafts);
   $$LocalChatEntriesTableTableManager get localChatEntries =>
       $$LocalChatEntriesTableTableManager(_db, _db.localChatEntries);
+  $$LocalScannedDocumentsTableTableManager get localScannedDocuments =>
+      $$LocalScannedDocumentsTableTableManager(_db, _db.localScannedDocuments);
 }

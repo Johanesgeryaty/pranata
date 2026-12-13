@@ -10,7 +10,10 @@ final class MockChatRepository implements ChatRepository {
   const MockChatRepository();
 
   @override
-  Future<ChatAnswer> send(List<ChatTurn> messages) async {
+  Future<ChatAnswer> send(
+    List<ChatTurn> messages, {
+    JsonMap? docContext,
+  }) async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
     final question = messages.last.text;
     final normalized = question.toLowerCase();
@@ -77,7 +80,10 @@ final class SupabaseChatRepository implements ChatRepository {
   final SupabaseClient _client;
 
   @override
-  Future<ChatAnswer> send(List<ChatTurn> messages) async {
+  Future<ChatAnswer> send(
+    List<ChatTurn> messages, {
+    JsonMap? docContext,
+  }) async {
     try {
       final response = await _client.functions
           .invoke(
@@ -91,6 +97,7 @@ final class SupabaseChatRepository implements ChatRepository {
                     },
                   )
                   .toList(),
+              'docContext': ?docContext,
             },
           )
           .timeout(const Duration(seconds: 55));

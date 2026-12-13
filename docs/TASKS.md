@@ -66,11 +66,11 @@ Jika menemukan ambiguitas → tanyakan langsung ke pemilik proyek (keputusan & a
 **Selesai jika:** alur "PHK tanpa pesangon" → langkah → tawaran Bipartit → surat terisi, sesuai `app/02-tanya-ai-full.png`.
 
 ## Fase 5 — Cek Surat (klien)
-- [ ] `UploadPanel`, `BottomSheetPicker` (Galeri/Google Drive/File Saya), kamera, izin, kompres, validasi
-- [ ] Panggil `analyze-document`, simpan hasil lokal, kartu "Dokumen Terakhir Diperiksa" (hasil inline)
-- [ ] Hasil: `RiskIndicatorCard` (danger/caution/safe), `AccordionTile` (kewajiban, risiko + callout, rekomendasi), tombol "Tanya Asisten AI Mengenai Surat Ini"
-- [ ] Consent privasi sekali jalan (sebelum unggah pertama; jujur soal Gemini free tier)
-- [ ] State: izin ditolak, buram, OCR kosong, bukan dokumen hukum, timeout, kuota habis
+- [x] `UploadPanel`, `BottomSheetPicker` (Galeri/Google Drive/File Saya), kamera, izin, kompres, validasi
+- [x] Panggil `analyze-document`, simpan hasil lokal, kartu "Dokumen Terakhir Diperiksa" (hasil inline)
+- [x] Hasil: `RiskIndicatorCard` (danger/caution/safe), `AccordionTile` (kewajiban, risiko + callout, rekomendasi), tombol "Tanya Asisten AI Mengenai Surat Ini"
+- [x] Consent privasi sekali jalan (sebelum unggah pertama; jujur soal Gemini free tier)
+- [x] State: izin ditolak, buram, OCR kosong, bukan dokumen hukum, timeout, kuota habis
 **Selesai jika:** foto kontrak pinjol uji → hasil 🔴🟡🔵 + hal pokok + rekomendasi, sesuai `app/03-cek-surat-full.png`.
 
 ## Fase 6 — Profil, privasi, polishing

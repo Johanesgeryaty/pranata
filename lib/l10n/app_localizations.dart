@@ -1468,6 +1468,12 @@ abstract class AppLocalizations {
   /// **'Coba lagi'**
   String get chatRetry;
 
+  /// No description provided for @chatDocumentContextFallback.
+  ///
+  /// In id, this message translates to:
+  /// **'Dokumen yang diperiksa'**
+  String get chatDocumentContextFallback;
+
   /// No description provided for @chatHistoryFailure.
   ///
   /// In id, this message translates to:
@@ -1533,6 +1539,372 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Isi nama pihak yang ingin Anda ajak berunding.'**
   String get letterInvitedPartyRequired;
+
+  /// No description provided for @scanBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemeriksa Dokumen Terbuka'**
+  String get scanBadge;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindai & Cek Surat Berbahaya'**
+  String get scanTitle;
+
+  /// No description provided for @scanSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Periksa kontrak kerja, surat utang pinjol, atau somasi. Kenali jebakan bahasa hukum rumit secara instan.'**
+  String get scanSubtitle;
+
+  /// No description provided for @scanUploadTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto atau Masukkan Surat Anda'**
+  String get scanUploadTitle;
+
+  /// No description provided for @scanUploadHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Pastikan tulisan di lembaran surat terlihat terang, tidak buram, dan mudah terbaca.'**
+  String get scanUploadHelp;
+
+  /// No description provided for @scanCameraButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil Foto Surat dengan Ponsel'**
+  String get scanCameraButton;
+
+  /// No description provided for @scanPickFileButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih dari Galeri atau File PDF'**
+  String get scanPickFileButton;
+
+  /// No description provided for @scanPrivacyNotice.
+  ///
+  /// In id, this message translates to:
+  /// **'Dokumen dikirim ke Google Gemini melalui Pranata untuk dianalisis. Ketentuan layanan gratis Google dapat mengatur penggunaan konten. Tutup data pribadi yang tidak diperlukan sebelum mengunggah.'**
+  String get scanPrivacyNotice;
+
+  /// No description provided for @scanConsentTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebelum memeriksa dokumen'**
+  String get scanConsentTitle;
+
+  /// No description provided for @scanConsentAction.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya mengerti, lanjutkan'**
+  String get scanConsentAction;
+
+  /// No description provided for @scanConsentCancel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get scanConsentCancel;
+
+  /// No description provided for @scanPermissionCameraTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Akses kamera'**
+  String get scanPermissionCameraTitle;
+
+  /// No description provided for @scanPermissionCameraHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Kamera hanya dibuka setelah Anda memilih Ambil Foto. Foto sementara dipakai untuk pemeriksaan dan tidak disimpan di riwayat.'**
+  String get scanPermissionCameraHelp;
+
+  /// No description provided for @scanPermissionMediaTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih dokumen'**
+  String get scanPermissionMediaTitle;
+
+  /// No description provided for @scanPermissionMediaHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Pranata akan membuka pemilih sistem agar Anda memilih sendiri foto atau PDF. Berkas asli tidak disimpan di riwayat.'**
+  String get scanPermissionMediaHelp;
+
+  /// No description provided for @scanPermissionContinue.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjut'**
+  String get scanPermissionContinue;
+
+  /// No description provided for @scanPermissionDenied.
+  ///
+  /// In id, this message translates to:
+  /// **'Akses tidak diberikan. Anda dapat memilih berkas lewat File Saya atau mencoba lagi melalui pengaturan perangkat.'**
+  String get scanPermissionDenied;
+
+  /// No description provided for @scanPickerTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil Foto dari'**
+  String get scanPickerTitle;
+
+  /// No description provided for @scanGallery.
+  ///
+  /// In id, this message translates to:
+  /// **'Galeri'**
+  String get scanGallery;
+
+  /// No description provided for @scanDrive.
+  ///
+  /// In id, this message translates to:
+  /// **'Google Drive'**
+  String get scanDrive;
+
+  /// No description provided for @scanFiles.
+  ///
+  /// In id, this message translates to:
+  /// **'File Saya'**
+  String get scanFiles;
+
+  /// No description provided for @scanRecentTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Dokumen Terakhir Diperiksa'**
+  String get scanRecentTitle;
+
+  /// No description provided for @scanEmptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada dokumen diperiksa'**
+  String get scanEmptyTitle;
+
+  /// No description provided for @scanEmptyBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil foto atau pilih PDF untuk melihat ringkasan hal yang perlu Anda periksa.'**
+  String get scanEmptyBody;
+
+  /// No description provided for @scanLoadingHistory.
+  ///
+  /// In id, this message translates to:
+  /// **'Memuat riwayat dokumen…'**
+  String get scanLoadingHistory;
+
+  /// No description provided for @scanHistoryError.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat dokumen belum dapat dimuat.'**
+  String get scanHistoryError;
+
+  /// No description provided for @scanRetry.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get scanRetry;
+
+  /// No description provided for @scanAnalyzing.
+  ///
+  /// In id, this message translates to:
+  /// **'Sedang memeriksa dokumen…'**
+  String get scanAnalyzing;
+
+  /// No description provided for @scanPreparing.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyiapkan berkas dengan aman…'**
+  String get scanPreparing;
+
+  /// No description provided for @scanJustNow.
+  ///
+  /// In id, this message translates to:
+  /// **'Baru saja'**
+  String get scanJustNow;
+
+  /// No description provided for @scanMinutesAgo.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} menit yang lalu'**
+  String scanMinutesAgo(int count);
+
+  /// No description provided for @scanHoursAgo.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} jam yang lalu'**
+  String scanHoursAgo(int count);
+
+  /// No description provided for @scanDaysAgo.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} hari yang lalu'**
+  String scanDaysAgo(int count);
+
+  /// No description provided for @scanDone.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai Dianalisis'**
+  String get scanDone;
+
+  /// No description provided for @scanCategory.
+  ///
+  /// In id, this message translates to:
+  /// **'Kategori'**
+  String get scanCategory;
+
+  /// No description provided for @scanIndicators.
+  ///
+  /// In id, this message translates to:
+  /// **'Lampu Indikator Keamanan Dokumen'**
+  String get scanIndicators;
+
+  /// No description provided for @scanDangerCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} Titik Berbahaya'**
+  String scanDangerCount(int count);
+
+  /// No description provided for @scanDanger.
+  ///
+  /// In id, this message translates to:
+  /// **'Berbahaya'**
+  String get scanDanger;
+
+  /// No description provided for @scanWarning.
+  ///
+  /// In id, this message translates to:
+  /// **'Perlu diperiksa'**
+  String get scanWarning;
+
+  /// No description provided for @scanSafe.
+  ///
+  /// In id, this message translates to:
+  /// **'Tertulis dalam dokumen'**
+  String get scanSafe;
+
+  /// No description provided for @scanNoFindings.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada temuan yang dapat ditampilkan. Periksa kembali isi dokumen secara langsung.'**
+  String get scanNoFindings;
+
+  /// No description provided for @scanThreeThings.
+  ///
+  /// In id, this message translates to:
+  /// **'3 Hal Pokok yang Wajib Anda Tahu'**
+  String get scanThreeThings;
+
+  /// No description provided for @scanEverydayLanguage.
+  ///
+  /// In id, this message translates to:
+  /// **'Bahasa Sehari-hari'**
+  String get scanEverydayLanguage;
+
+  /// No description provided for @scanRecommendations.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekomendasi Tindakan Kami'**
+  String get scanRecommendations;
+
+  /// No description provided for @scanAskAssistant.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanya Asisten AI Mengenai Surat Ini'**
+  String get scanAskAssistant;
+
+  /// No description provided for @scanDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Informasi ini adalah panduan dan pemahaman awal, bukan nasihat hukum profesional. Hasil AI bisa keliru — mohon periksa kembali melalui sumber resmi atau advokat/LBH.'**
+  String get scanDisclaimer;
+
+  /// No description provided for @scanNotDocumentTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Berkas ini tampaknya bukan dokumen hukum'**
+  String get scanNotDocumentTitle;
+
+  /// No description provided for @scanNotDocumentBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemeriksaan surat dirancang untuk dokumen hukum atau perjanjian. Pilih berkas lain bila perlu.'**
+  String get scanNotDocumentBody;
+
+  /// No description provided for @scanUnreadableTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebagian tulisan sulit dibaca'**
+  String get scanUnreadableTitle;
+
+  /// No description provided for @scanUnreadableBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto mungkin buram atau kurang terang. Jangan mengandalkan bagian yang tidak terbaca; ambil foto yang lebih jelas lalu periksa lagi.'**
+  String get scanUnreadableBody;
+
+  /// No description provided for @scanNetworkError.
+  ///
+  /// In id, this message translates to:
+  /// **'Koneksi terputus. Periksa internet Anda lalu coba lagi.'**
+  String get scanNetworkError;
+
+  /// No description provided for @scanTimeoutError.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemeriksaan terlalu lama. Coba lagi dengan dokumen yang lebih kecil atau jelas.'**
+  String get scanTimeoutError;
+
+  /// No description provided for @scanQuotaUserError.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas pemeriksaan harian Anda sudah tercapai. Silakan coba lagi besok.'**
+  String get scanQuotaUserError;
+
+  /// No description provided for @scanQuotaGlobalError.
+  ///
+  /// In id, this message translates to:
+  /// **'Layanan sedang ramai. Silakan coba lagi nanti.'**
+  String get scanQuotaGlobalError;
+
+  /// No description provided for @scanTooLargeError.
+  ///
+  /// In id, this message translates to:
+  /// **'Berkas terlalu besar. Pilih PDF di bawah 4 MB atau foto yang lebih kecil.'**
+  String get scanTooLargeError;
+
+  /// No description provided for @scanUnsupportedError.
+  ///
+  /// In id, this message translates to:
+  /// **'Jenis berkas tidak didukung. Pilih foto JPG/PNG atau PDF.'**
+  String get scanUnsupportedError;
+
+  /// No description provided for @scanServerError.
+  ///
+  /// In id, this message translates to:
+  /// **'Dokumen belum dapat diperiksa. Coba lagi sebentar.'**
+  String get scanServerError;
+
+  /// No description provided for @scanCameraError.
+  ///
+  /// In id, this message translates to:
+  /// **'Kamera belum dapat dibuka. Periksa izin kamera lalu coba lagi.'**
+  String get scanCameraError;
+
+  /// No description provided for @scanReferralTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pertimbangkan pendampingan'**
+  String get scanReferralTitle;
+
+  /// No description provided for @scanReferralBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanyakan kepada LBH atau Posbakum bila risikonya besar atau Anda masih ragu.'**
+  String get scanReferralBody;
+
+  /// No description provided for @scanCancel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup'**
+  String get scanCancel;
 }
 
 class _AppLocalizationsDelegate

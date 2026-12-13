@@ -42,6 +42,7 @@ final class ChatNotifier extends ChangeNotifier {
   late final LetterDatabase _database;
   final List<ChatEntry> _entries = <ChatEntry>[];
   int _sequence = 0;
+  JsonMap? _lastDocumentContext;
 
   List<ChatEntry> get entries => List<ChatEntry>.unmodifiable(_entries);
   bool isLoading = true;
@@ -87,10 +88,11 @@ final class ChatNotifier extends ChangeNotifier {
     }
   }
 
-  Future<void> send(String text) async {
+  Future<void> send(String text, {JsonMap? docContext}) async {
     final content = text.trim();
     if (content.isEmpty || isSending) return;
     failure = null;
+    _lastDocumentContext = docContext;
     final sessionId = _entries.isEmpty
         ? _newId('session')
         : _entries.last.sessionId;
@@ -144,7 +146,10 @@ final class ChatNotifier extends ChangeNotifier {
             ),
           )
           .toList(growable: false);
-      final answer = await _repository.send(turns);
+      final answer = await _repository.send(
+        turns,
+        docContext: _lastDocumentContext,
+      );
       final response = ChatEntry(
         id: _newId('ai'),
         sessionId: pendingUser.sessionId,

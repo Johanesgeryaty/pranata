@@ -10,10 +10,10 @@ import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/auth_screens.dart';
 import '../../features/auth/presentation/profile_screen.dart';
 import '../../features/chat/presentation/chat_screen.dart';
+import '../../features/scan/presentation/scan_screen.dart';
 import '../../features/letters/data/letter_prefill.dart';
 import '../../features/letters/presentation/letters_screen.dart';
 import '../../l10n/app_localizations.dart';
-import '../widgets/placeholder_tab_screen.dart';
 import '../widgets/pranata_bottom_nav.dart';
 
 final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
@@ -90,8 +90,14 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: '/chat',
-                builder: (BuildContext context, GoRouterState state) =>
-                    const ChatScreen(),
+                builder: (BuildContext context, GoRouterState state) {
+                  final extra = state.extra;
+                  return ChatScreen(
+                    documentContext: extra is Map<String, dynamic>
+                        ? extra
+                        : null,
+                  );
+                },
               ),
             ],
           ),
@@ -99,13 +105,8 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: '/scan',
-                builder: (BuildContext context, GoRouterState state) {
-                  final AppLocalizations strings = AppLocalizations.of(context);
-                  return PlaceholderTabScreen(
-                    title: strings.navScan,
-                    icon: Icons.document_scanner_outlined,
-                  );
-                },
+                builder: (BuildContext context, GoRouterState state) =>
+                    const ScanScreen(),
               ),
             ],
           ),

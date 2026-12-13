@@ -7,6 +7,8 @@ enum AppFailureType {
   quotaUser,
   quotaGlobal,
   unreadable,
+  fileTooLarge,
+  unsupportedFile,
   outOfScope,
   badOutput,
   invalidCredentials,
@@ -40,6 +42,8 @@ String appFailureMessage(AppLocalizations strings, Object error) {
     AppFailureType.unreadable ||
     AppFailureType.outOfScope ||
     AppFailureType.badOutput ||
+    AppFailureType.fileTooLarge ||
+    AppFailureType.unsupportedFile ||
     AppFailureType.unknown => strings.authUnknownError,
   };
 }

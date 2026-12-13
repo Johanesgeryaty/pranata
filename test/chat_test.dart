@@ -6,8 +6,34 @@ import 'package:flutter/services.dart';
 import 'package:pranata/features/letters/data/letter_prefill.dart';
 import 'package:pranata/features/letters/data/letter_pdf_generator.dart';
 import 'package:pranata/features/chat/data/chat_repository.dart';
+import 'package:pranata/features/chat/domain/chat_answer.dart';
+import 'package:pranata/features/chat/domain/chat_repository.dart';
 import 'package:pranata/features/chat/presentation/chat_notifier.dart';
 import 'package:pranata/features/letters/data/letter_database.dart';
+
+class _DocumentContextChatRepository implements ChatRepository {
+  JsonMap? receivedContext;
+
+  @override
+  Future<ChatAnswer> send(
+    List<ChatTurn> messages, {
+    JsonMap? docContext,
+  }) async {
+    receivedContext = docContext;
+    return const ChatAnswer(
+      outOfScope: false,
+      category: 'perjanjian',
+      sessionTitle: 'Dokumen',
+      empathy: 'Saya memahami pertanyaan Anda.',
+      clarifyingQuestions: <String>[],
+      steps: <ChatStep>[],
+      followUps: <String>[],
+      sources: <ChatSource>[],
+      confidence: 'low',
+      disclaimer: 'Informasi awal.',
+    );
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -97,6 +123,25 @@ void main() {
     expect(rows.single.sessionId, 'session-1');
     expect(rows.single.feedback, 1);
     expect(rows.single.answerJson, contains('Sesi demo'));
+    await database.close();
+  });
+
+  test('ChatNotifier meneruskan konteks dokumen ke repository', () async {
+    final database = LetterDatabase.forTesting(NativeDatabase.memory());
+    final repository = _DocumentContextChatRepository();
+    final notifier = ChatNotifier(repository: repository, database: database);
+    await notifier.send(
+      'Apa yang perlu saya periksa?',
+      docContext: <String, dynamic>{
+        'title': 'Contoh perjanjian',
+        'summary': 'Ada satu bagian yang perlu diperiksa.',
+      },
+    );
+    expect(repository.receivedContext?['title'], 'Contoh perjanjian');
+    expect(
+      repository.receivedContext?['summary'],
+      'Ada satu bagian yang perlu diperiksa.',
+    );
     await database.close();
   });
 

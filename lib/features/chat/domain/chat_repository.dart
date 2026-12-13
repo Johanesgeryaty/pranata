@@ -7,5 +7,5 @@ final class ChatTurn {
 }
 
 abstract interface class ChatRepository {
-  Future<ChatAnswer> send(List<ChatTurn> messages);
+  Future<ChatAnswer> send(List<ChatTurn> messages, {JsonMap? docContext});
 }

@@ -13,7 +13,9 @@ import 'chat_notifier.dart';
 import 'chat_widgets.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key});
+  const ChatScreen({super.key, this.documentContext});
+
+  final Map<String, dynamic>? documentContext;
 
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
@@ -33,7 +35,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   void _send(String value) {
     if (value.trim().isEmpty) return;
     _input.clear();
-    unawaited(ref.read(chatNotifierProvider).send(value));
+    unawaited(
+      ref
+          .read(chatNotifierProvider)
+          .send(value, docContext: widget.documentContext),
+    );
   }
 
   void _scrollToLatest() {
@@ -90,6 +96,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
                 children: <Widget>[
                   const PersonaHeader(),
+                  if (widget.documentContext case final document?)
+                    _documentContextCard(document),
                   const SizedBox(height: 20),
                   Center(
                     child: Container(
@@ -160,6 +168,42 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       ),
     );
   }
+
+  Widget _documentContextCard(Map<String, dynamic> document) => Container(
+    margin: const EdgeInsets.only(top: 12),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: PranataColors.surfaceTint2,
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        const Icon(Icons.description_outlined, color: PranataColors.primary),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                document['title'] is String
+                    ? document['title'] as String
+                    : AppLocalizations.of(context).chatDocumentContextFallback,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              if (document['summary'] is String)
+                Text(
+                  document['summary'] as String,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: PranataColors.textSecondary),
+                ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 
   String _failureMessage(AppLocalizations strings, AppFailureType type) =>
       switch (type) {

@@ -772,6 +772,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get chatRetry => 'Coba lagi';
 
   @override
+  String get chatDocumentContextFallback => 'Dokumen yang diperiksa';
+
+  @override
   String get chatHistoryFailure => 'Riwayat percakapan belum dapat dimuat.';
 
   @override
@@ -810,4 +813,215 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get letterInvitedPartyRequired =>
       'Isi nama pihak yang ingin Anda ajak berunding.';
+
+  @override
+  String get scanBadge => 'Pemeriksa Dokumen Terbuka';
+
+  @override
+  String get scanTitle => 'Pindai & Cek Surat Berbahaya';
+
+  @override
+  String get scanSubtitle =>
+      'Periksa kontrak kerja, surat utang pinjol, atau somasi. Kenali jebakan bahasa hukum rumit secara instan.';
+
+  @override
+  String get scanUploadTitle => 'Foto atau Masukkan Surat Anda';
+
+  @override
+  String get scanUploadHelp =>
+      'Pastikan tulisan di lembaran surat terlihat terang, tidak buram, dan mudah terbaca.';
+
+  @override
+  String get scanCameraButton => 'Ambil Foto Surat dengan Ponsel';
+
+  @override
+  String get scanPickFileButton => 'Pilih dari Galeri atau File PDF';
+
+  @override
+  String get scanPrivacyNotice =>
+      'Dokumen dikirim ke Google Gemini melalui Pranata untuk dianalisis. Ketentuan layanan gratis Google dapat mengatur penggunaan konten. Tutup data pribadi yang tidak diperlukan sebelum mengunggah.';
+
+  @override
+  String get scanConsentTitle => 'Sebelum memeriksa dokumen';
+
+  @override
+  String get scanConsentAction => 'Saya mengerti, lanjutkan';
+
+  @override
+  String get scanConsentCancel => 'Batal';
+
+  @override
+  String get scanPermissionCameraTitle => 'Akses kamera';
+
+  @override
+  String get scanPermissionCameraHelp =>
+      'Kamera hanya dibuka setelah Anda memilih Ambil Foto. Foto sementara dipakai untuk pemeriksaan dan tidak disimpan di riwayat.';
+
+  @override
+  String get scanPermissionMediaTitle => 'Pilih dokumen';
+
+  @override
+  String get scanPermissionMediaHelp =>
+      'Pranata akan membuka pemilih sistem agar Anda memilih sendiri foto atau PDF. Berkas asli tidak disimpan di riwayat.';
+
+  @override
+  String get scanPermissionContinue => 'Lanjut';
+
+  @override
+  String get scanPermissionDenied =>
+      'Akses tidak diberikan. Anda dapat memilih berkas lewat File Saya atau mencoba lagi melalui pengaturan perangkat.';
+
+  @override
+  String get scanPickerTitle => 'Ambil Foto dari';
+
+  @override
+  String get scanGallery => 'Galeri';
+
+  @override
+  String get scanDrive => 'Google Drive';
+
+  @override
+  String get scanFiles => 'File Saya';
+
+  @override
+  String get scanRecentTitle => 'Dokumen Terakhir Diperiksa';
+
+  @override
+  String get scanEmptyTitle => 'Belum ada dokumen diperiksa';
+
+  @override
+  String get scanEmptyBody =>
+      'Ambil foto atau pilih PDF untuk melihat ringkasan hal yang perlu Anda periksa.';
+
+  @override
+  String get scanLoadingHistory => 'Memuat riwayat dokumen…';
+
+  @override
+  String get scanHistoryError => 'Riwayat dokumen belum dapat dimuat.';
+
+  @override
+  String get scanRetry => 'Coba lagi';
+
+  @override
+  String get scanAnalyzing => 'Sedang memeriksa dokumen…';
+
+  @override
+  String get scanPreparing => 'Menyiapkan berkas dengan aman…';
+
+  @override
+  String get scanJustNow => 'Baru saja';
+
+  @override
+  String scanMinutesAgo(int count) {
+    return '$count menit yang lalu';
+  }
+
+  @override
+  String scanHoursAgo(int count) {
+    return '$count jam yang lalu';
+  }
+
+  @override
+  String scanDaysAgo(int count) {
+    return '$count hari yang lalu';
+  }
+
+  @override
+  String get scanDone => 'Selesai Dianalisis';
+
+  @override
+  String get scanCategory => 'Kategori';
+
+  @override
+  String get scanIndicators => 'Lampu Indikator Keamanan Dokumen';
+
+  @override
+  String scanDangerCount(int count) {
+    return '$count Titik Berbahaya';
+  }
+
+  @override
+  String get scanDanger => 'Berbahaya';
+
+  @override
+  String get scanWarning => 'Perlu diperiksa';
+
+  @override
+  String get scanSafe => 'Tertulis dalam dokumen';
+
+  @override
+  String get scanNoFindings =>
+      'Tidak ada temuan yang dapat ditampilkan. Periksa kembali isi dokumen secara langsung.';
+
+  @override
+  String get scanThreeThings => '3 Hal Pokok yang Wajib Anda Tahu';
+
+  @override
+  String get scanEverydayLanguage => 'Bahasa Sehari-hari';
+
+  @override
+  String get scanRecommendations => 'Rekomendasi Tindakan Kami';
+
+  @override
+  String get scanAskAssistant => 'Tanya Asisten AI Mengenai Surat Ini';
+
+  @override
+  String get scanDisclaimer =>
+      'Informasi ini adalah panduan dan pemahaman awal, bukan nasihat hukum profesional. Hasil AI bisa keliru — mohon periksa kembali melalui sumber resmi atau advokat/LBH.';
+
+  @override
+  String get scanNotDocumentTitle => 'Berkas ini tampaknya bukan dokumen hukum';
+
+  @override
+  String get scanNotDocumentBody =>
+      'Pemeriksaan surat dirancang untuk dokumen hukum atau perjanjian. Pilih berkas lain bila perlu.';
+
+  @override
+  String get scanUnreadableTitle => 'Sebagian tulisan sulit dibaca';
+
+  @override
+  String get scanUnreadableBody =>
+      'Foto mungkin buram atau kurang terang. Jangan mengandalkan bagian yang tidak terbaca; ambil foto yang lebih jelas lalu periksa lagi.';
+
+  @override
+  String get scanNetworkError =>
+      'Koneksi terputus. Periksa internet Anda lalu coba lagi.';
+
+  @override
+  String get scanTimeoutError =>
+      'Pemeriksaan terlalu lama. Coba lagi dengan dokumen yang lebih kecil atau jelas.';
+
+  @override
+  String get scanQuotaUserError =>
+      'Batas pemeriksaan harian Anda sudah tercapai. Silakan coba lagi besok.';
+
+  @override
+  String get scanQuotaGlobalError =>
+      'Layanan sedang ramai. Silakan coba lagi nanti.';
+
+  @override
+  String get scanTooLargeError =>
+      'Berkas terlalu besar. Pilih PDF di bawah 4 MB atau foto yang lebih kecil.';
+
+  @override
+  String get scanUnsupportedError =>
+      'Jenis berkas tidak didukung. Pilih foto JPG/PNG atau PDF.';
+
+  @override
+  String get scanServerError =>
+      'Dokumen belum dapat diperiksa. Coba lagi sebentar.';
+
+  @override
+  String get scanCameraError =>
+      'Kamera belum dapat dibuka. Periksa izin kamera lalu coba lagi.';
+
+  @override
+  String get scanReferralTitle => 'Pertimbangkan pendampingan';
+
+  @override
+  String get scanReferralBody =>
+      'Tanyakan kepada LBH atau Posbakum bila risikonya besar atau Anda masih ragu.';
+
+  @override
+  String get scanCancel => 'Tutup';
 }
