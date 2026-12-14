@@ -430,6 +430,8 @@ void main() {
         'mock_session_remember': true,
       });
       late LetterDatabase database;
+      String? requestedFileName;
+      LetterPdfAction? requestedAction;
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -439,8 +441,11 @@ void main() {
               return database;
             }),
             letterPdfOutputProvider.overrideWith(
-              (ref) =>
-                  (bytes, {required print}) async => true,
+              (ref) => (bytes, {required action, required fileName}) async {
+                requestedFileName = fileName;
+                requestedAction = action;
+                return LetterPdfOutputResult.savedToDownloads;
+              },
             ),
           ],
           child: const PranataApp(),
@@ -453,6 +458,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Surat berhasil diunduh'), findsOneWidget);
+      expect(find.text('Surat tersimpan di folder Downloads'), findsOneWidget);
+      expect(requestedAction, LetterPdfAction.download);
+      expect(
+        requestedFileName,
+        matches(RegExp(r'^Pranata_posbakum_request_\d{8}-\d{4}\.pdf$')),
+      );
       expect(find.text('Selesai'), findsOneWidget);
       expect(find.text('Buat Surat Lagi'), findsOneWidget);
       expect(
@@ -471,6 +482,7 @@ void main() {
             .onPressed,
         isNotNull,
       );
+      expect(find.text('Bagikan'), findsOneWidget);
       expect(await database.loadCurrentDraft(), isNotNull);
 
       await tester.ensureVisible(find.text('Buat Surat Lagi'));
@@ -510,7 +522,8 @@ void main() {
           }),
           letterPdfOutputProvider.overrideWith(
             (ref) =>
-                (bytes, {required print}) async => true,
+                (bytes, {required action, required fileName}) async =>
+                    LetterPdfOutputResult.printed,
           ),
         ],
         child: const PranataApp(),
@@ -557,7 +570,8 @@ void main() {
           }),
           letterPdfOutputProvider.overrideWith(
             (ref) =>
-                (bytes, {required print}) async => false,
+                (bytes, {required action, required fileName}) async =>
+                    LetterPdfOutputResult.cancelled,
           ),
         ],
         child: const PranataApp(),
@@ -574,6 +588,60 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Langkah 4 dari 4'), findsOneWidget);
+    expect(await database.loadCurrentDraft(), isNotNull);
+  });
+
+  testWidgets('bagikan terpisah dan unduh gagal mempertahankan draf', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'onboarding_done': true,
+      'mock_session_email': 'letter-share-fail@example.com',
+      'mock_session_name': 'Warga Demo',
+      'mock_session_remember': true,
+    });
+    late LetterDatabase database;
+    final actions = <LetterPdfAction>[];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          letterDatabaseProvider.overrideWith((ref) {
+            database = LetterDatabase.forTesting(NativeDatabase.memory());
+            ref.onDispose(database.close);
+            return database;
+          }),
+          letterPdfOutputProvider.overrideWith(
+            (ref) => (bytes, {required action, required fileName}) async {
+              actions.add(action);
+              return action == LetterPdfAction.share
+                  ? LetterPdfOutputResult.shared
+                  : LetterPdfOutputResult.failed;
+            },
+          ),
+        ],
+        child: const PranataApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _openLettersAtStepFour(tester);
+    await tester.ensureVisible(find.text('Bagikan'));
+    await tester.tap(find.text('Bagikan'));
+    await tester.pumpAndSettle();
+    expect(find.text('Menu berbagi dibuka.'), findsOneWidget);
+    expect(actions, <LetterPdfAction>[LetterPdfAction.share]);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Unduh PDF'));
+    await tester.tap(find.text('Unduh PDF'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('PDF belum berhasil diunduh. Draf Anda tetap tersimpan.'),
+      findsOneWidget,
+    );
+    expect(find.text('Surat berhasil diunduh'), findsNothing);
+    expect(find.text('Langkah 4 dari 4'), findsOneWidget);
+    expect(actions.last, LetterPdfAction.download);
     expect(await database.loadCurrentDraft(), isNotNull);
   });
 
@@ -638,7 +706,8 @@ void main() {
         }),
         letterPdfOutputProvider.overrideWith(
           (ref) =>
-              (bytes, {required print}) async => true,
+              (bytes, {required action, required fileName}) async =>
+                  LetterPdfOutputResult.savedToDownloads,
         ),
       ],
     );

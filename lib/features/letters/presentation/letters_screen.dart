@@ -1367,7 +1367,9 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
       _preview(s, _editDraft.text.isEmpty ? _draftText : _editDraft.text),
       const SizedBox(height: 16),
       FilledButton.icon(
-        onPressed: _loadingPdf ? null : () => _makePdf(s, print: false),
+        onPressed: _loadingPdf
+            ? null
+            : () => _makePdf(s, action: LetterPdfAction.download),
         icon: _loadingPdf
             ? const SizedBox.square(
                 dimension: 18,
@@ -1385,10 +1387,21 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
       ),
       const SizedBox(height: 10),
       OutlinedButton.icon(
-        onPressed: _loadingPdf ? null : () => _makePdf(s, print: true),
+        onPressed: _loadingPdf
+            ? null
+            : () => _makePdf(s, action: LetterPdfAction.print),
         icon: const Icon(Icons.print_outlined),
         label: Text(s.letterPrint),
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+      ),
+      const SizedBox(height: 8),
+      TextButton.icon(
+        onPressed: _loadingPdf
+            ? null
+            : () => _makePdf(s, action: LetterPdfAction.share),
+        icon: const Icon(Icons.share_outlined),
+        label: Text(s.letterSharePdf),
+        style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
       ),
       if (_downloadSucceeded != null) ...<Widget>[
         const SizedBox(height: 16),
@@ -1498,7 +1511,10 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
     ],
   );
 
-  Future<void> _makePdf(AppLocalizations s, {required bool print}) async {
+  Future<void> _makePdf(
+    AppLocalizations s, {
+    required LetterPdfAction action,
+  }) async {
     setState(() => _loadingPdf = true);
     try {
       final content = _editDraft.text.isEmpty ? _draftText : _editDraft.text;
@@ -1512,19 +1528,46 @@ class _LettersScreenState extends ConsumerState<LettersScreen> {
       final output = ref.read(letterPdfOutputProvider);
       final succeeded = await output(
         bytes,
-        print: print,
+        action: action,
+        fileName: letterPdfFileName(_typeId, DateTime.now()),
       ).timeout(const Duration(seconds: 30));
       if (!mounted) return;
-      if (succeeded) {
-        setState(() => _downloadSucceeded = !print);
-      } else {
-        _show(print ? s.letterPrintCancelled : s.letterPdfOutputError);
+      switch (succeeded) {
+        case LetterPdfOutputResult.savedToDownloads:
+          _show(s.letterSavedDownloads);
+          setState(() => _downloadSucceeded = true);
+        case LetterPdfOutputResult.savedToSelectedLocation:
+          _show(s.letterSavedSelectedLocation);
+          setState(() => _downloadSucceeded = true);
+        case LetterPdfOutputResult.printed:
+          setState(() => _downloadSucceeded = false);
+        case LetterPdfOutputResult.shared:
+          _show(s.letterShareOpened);
+        case LetterPdfOutputResult.cancelled:
+          _show(
+            action == LetterPdfAction.print
+                ? s.letterPrintCancelled
+                : s.letterDownloadCancelled,
+          );
+        case LetterPdfOutputResult.failed:
+          _showRetry(
+            action == LetterPdfAction.print
+                ? s.letterPrintError
+                : action == LetterPdfAction.share
+                ? s.letterShareError
+                : s.letterPdfOutputError,
+            () => _makePdf(s, action: action),
+          );
       }
     } catch (_) {
       if (mounted) {
         _showRetry(
-          print ? s.letterPrintError : s.letterPdfOutputError,
-          () => _makePdf(s, print: print),
+          action == LetterPdfAction.print
+              ? s.letterPrintError
+              : action == LetterPdfAction.share
+              ? s.letterShareError
+              : s.letterPdfOutputError,
+          () => _makePdf(s, action: action),
         );
       }
     } finally {

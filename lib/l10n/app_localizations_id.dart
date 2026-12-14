@@ -529,6 +529,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get letterPrint => 'Cetak';
 
   @override
+  String get letterSharePdf => 'Bagikan';
+
+  @override
   String get letterBack => 'Kembali';
 
   @override
@@ -551,6 +554,24 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get letterPdfOutputError =>
       'PDF belum berhasil diunduh. Draf Anda tetap tersimpan.';
+
+  @override
+  String get letterDownloadCancelled =>
+      'Unduhan dibatalkan. Draf Anda tetap tersimpan.';
+
+  @override
+  String get letterSavedDownloads => 'Surat tersimpan di folder Downloads';
+
+  @override
+  String get letterSavedSelectedLocation =>
+      'Surat tersimpan di lokasi yang Anda pilih.';
+
+  @override
+  String get letterShareOpened => 'Menu berbagi dibuka.';
+
+  @override
+  String get letterShareError =>
+      'Surat belum berhasil dibagikan. Draf Anda tetap tersimpan.';
 
   @override
   String get letterPrintError =>

@@ -6,6 +6,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   app_links
   file_selector_windows
   printing
+  public_file_saver
   url_launcher_windows
 )
 

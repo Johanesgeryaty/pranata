@@ -1054,6 +1054,9 @@ abstract class AppLocalizations {
   /// **'Cetak'**
   String get letterPrint;
 
+  /// Label for sharing a PDF copy.
+  String get letterSharePdf;
+
   /// No description provided for @letterBack.
   ///
   /// In id, this message translates to:
@@ -1095,6 +1098,16 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'PDF belum berhasil diunduh. Draf Anda tetap tersimpan.'**
   String get letterPdfOutputError;
+
+  String get letterDownloadCancelled;
+
+  String get letterSavedDownloads;
+
+  String get letterSavedSelectedLocation;
+
+  String get letterShareOpened;
+
+  String get letterShareError;
 
   /// No description provided for @letterPrintError.
   ///
